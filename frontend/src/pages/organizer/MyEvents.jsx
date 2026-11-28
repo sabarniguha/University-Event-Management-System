@@ -7,6 +7,7 @@ import useFetch from '../../hooks/useFetch.js';
 import DashboardShell from '../../components/DashboardShell.jsx';
 import { Badge, ConfirmDialog, DataTable, EmptyState, ErrorBox, Tabs } from '../../components/common/Ui.jsx';
 import { errMsg, fmtDate } from '../../utils/format.js';
+import CoOrganizingList from '../../components/events/CoOrganizingList.jsx';
 
 const TABS = [['ALL', 'All'], ['DRAFT', 'Draft'], ['PENDING_APPROVAL', 'Pending'], ['PUBLISHED', 'Published'], ['COMPLETED', 'Completed'], ['REJECTED', 'Rejected'], ['CANCELLED', 'Cancelled']];
 
@@ -55,6 +56,7 @@ export default function MyEvents() {
         ))}
       </DataTable>
       <ConfirmDialog open={Boolean(target)} onClose={() => setTarget(null)} danger busy={busy} title="Delete this event?" message={target ? `"${target.title}" and all its registrations will be permanently removed.` : ''} confirmLabel="Delete event" onConfirm={remove} />
+      <CoOrganizingList />
     </DashboardShell>
   );
 }

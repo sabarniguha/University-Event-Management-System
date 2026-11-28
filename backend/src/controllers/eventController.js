@@ -416,6 +416,8 @@ const deleteEvent = asyncHandler(async (req, res) => {
   if (!existing) throw new HttpError(404, 'Event not found');
   if (!canManageEvent(req.user, existing)) throw new HttpError(403, 'You do not manage this event');
 
+  // Co-organisers can run the event but only its owner (or an admin) can delete it.
+  if (existing.organizerId !== req.user.id && req.user.role !== 'ADMIN') throw new HttpError(403, 'Only the event owner can delete this event');
   await prisma.event.delete({ where: { id } });
   await audit(req, 'event.delete', 'Event', id, { title: existing.title });
   res.json({ message: 'Event deleted' });
