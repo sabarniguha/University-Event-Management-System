@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Star, Trash2, Pencil } from 'lucide-react';
+import { Star, Trash2, Pencil, Settings2 } from 'lucide-react';
 import api from '../../services/api.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import useFetch from '../../hooks/useFetch.js';
@@ -50,6 +50,7 @@ export default function EventManagement() {
             <td className="td">
               <div className="flex justify-end gap-1">
                 <button className="btn-ghost btn-sm" title={e.featured ? 'Remove from featured' : 'Feature on home page'} onClick={() => feature(e)}><Star className={`h-4 w-4 ${e.featured ? 'fill-amber-400 text-amber-500' : ''}`} /></button>
+                <Link to={`/organizer/events/${e.id}/registrations`} className="btn-ghost btn-sm" title="Manage: registrations, attendance, budget, co-organisers, repeat" aria-label="Manage event"><Settings2 className="h-4 w-4" /></Link>
                 <Link to={`/organizer/events/${e.id}/edit`} className="btn-ghost btn-sm" title="Edit"><Pencil className="h-4 w-4" /></Link>
                 <button className="btn-ghost btn-sm text-red-600" title="Delete" onClick={() => setTarget(e)}><Trash2 className="h-4 w-4" /></button>
               </div>
