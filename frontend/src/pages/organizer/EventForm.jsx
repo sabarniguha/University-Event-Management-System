@@ -9,6 +9,7 @@ import ImageUpload from '../../components/forms/ImageUpload.jsx';
 import ListEditor from '../../components/forms/ListEditor.jsx';
 import { Badge, ErrorBox, Loader } from '../../components/common/Ui.jsx';
 import { DEPARTMENTS, EVENT_TYPES, errMsg, toLocalInput } from '../../utils/format.js';
+import VenueClashWarning from '../../components/events/VenueClashWarning.jsx';
 
 const EMPTY = {
   title: '', description: '', category: 'General', eventType: '', bannerUrl: '', startsAt: '', endsAt: '', registrationDeadline: '',
@@ -133,6 +134,7 @@ export default function EventForm() {
             </div>
             <div><label className="label" htmlFor="venue">Venue</label><input id="venue" className="input" required minLength={2} value={form.venue} onChange={set('venue')} placeholder={form.mode === 'ONLINE' ? 'e.g. Google Meet' : ''} /></div>
           </div>
+          <VenueClashWarning venue={form.venue} mode={form.mode} startsAt={form.startsAt} endsAt={form.endsAt} excludeId={editing ? Number(id) : undefined} />
           <div>
             <label className="label" htmlFor="reg">Registration link (Google Form)</label>
             <input id="reg" type="url" className="input" value={form.registrationUrl} onChange={set('registrationUrl')} placeholder="https://forms.gle/..." />
