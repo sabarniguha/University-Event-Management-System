@@ -55,7 +55,8 @@ test('preview lists every date and marks the original', async () => {
 
 test('preview also refuses an event that has already ended, so the organiser finds out before creating', async () => {
   const past = { ...source, startsAt: new Date(Date.now() - 3 * 864e5), endsAt: new Date(Date.now() - 2 * 864e5) };
-  require.cache[require.resolve(R('utils/access.js'))].exports.loadManagedEvent = async () => past;
-  await assert.rejects(run(c.preview, { query: { eventId: '1', frequency: 'WEEKLY', count: '3' } }), /already ended/);
-  require.cache[require.resolve(R('utils/access.js'))].exports.loadManagedEvent = async () => source;
+  stub('utils/access.js', { loadManagedEvent: async () => past, canManageEvent: () => true });
+  delete require.cache[R('controllers/eventSeriesController.js')];
+  const fresh = require(R('controllers/eventSeriesController.js'));
+  await assert.rejects(run(fresh.preview, { query: { eventId: '1', frequency: 'WEEKLY', count: '3' } }), /already ended/);
 });
