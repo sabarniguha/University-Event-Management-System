@@ -256,6 +256,7 @@ Migrations are additive and run on start (`prisma migrate deploy`); existing use
 | `20261130000000_event_qa` | event questions and answers |
 | `20261201000000_waitlist_claim` | optional waitlist claim window per event |
 | `20261202000000_volunteer_hours` | confirmed volunteer hours |
+| `20261203000000_event_budget` | event budget lines |
 | `20261123000000_certificate_name_remarks` | optional name and remarks on certificates (existing ones unchanged) |
 | `20261124000000_certificate_positions` | optional Winner / runner-up result on certificates |
 
@@ -396,6 +397,9 @@ After an event ends, the organiser (or an admin) opens **Event staff** for it an
 
 ### Home-page AI assistant
 Visitors (no sign-in needed) see an **Ask AI** button on the home page. It answers questions about upcoming public events, categories and how to register, log in or become an organiser. It only knows what the public site shows (published upcoming events and a how-it-works guide), never any person's account data, and it can explain but not act. It uses the same `GROQ_API_KEY` as the signed-in assistant and stays hidden when the key is missing. Limits: 12 questions per visitor per 10 minutes, and a site-wide daily budget of 300 (change with `PUBLIC_ASSISTANT_DAILY_LIMIT`). Endpoints: `GET /api/public-assistant/status`, `POST /api/public-assistant/chat`. No database change.
+
+### Sponsor and budget tracking
+On **Manage Registrations**, each event has a **Budget** button (organiser or admin). Add income lines (Sponsorship, Grant, Donation, Merchandise, Other) and expense lines (Venue, Food, Prizes, Printing and marketing, Equipment, Travel, Honorarium, Decor, Other) in whole rupees. Online fee income is added automatically from paid payments (refunded ones are excluded). The page shows income, expenses, surplus or deficit and cost per registered attendee. If an event has budget lines, a **Budget** section is added to its report, just before the AI insights. Admins get **Event Budgets** in the menu: income, sponsorship, spend and net per event and in total. Adds the `EventBudgetItem` table (migration `20261203000000_event_budget`). Endpoints under `/api/budget`.
 
 ## Security and privacy
 

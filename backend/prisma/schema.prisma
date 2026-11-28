@@ -198,6 +198,7 @@ model Event {
   questions     EventQuestion[]
   assets        EventAsset[]
   volunteerHours VolunteerHours[]
+  budgetItems EventBudgetItem[]
 
   @@index([status, startsAt])
   @@index([organizerId])
@@ -657,4 +658,22 @@ model VolunteerHours {
 
   @@unique([eventId, userId])
   @@index([userId])
+}
+
+// One line in an event's budget. kind is INCOME or EXPENSE; amount is whole rupees.
+model EventBudgetItem {
+  id          Int      @id @default(autoincrement())
+  eventId     Int
+  kind        String
+  category    String
+  label       String
+  amount      Int
+  note        String?
+  createdById Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
 }

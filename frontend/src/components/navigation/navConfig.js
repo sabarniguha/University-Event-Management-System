@@ -53,6 +53,7 @@ export const NAV = {
     { to: '/admin/certificates', label: 'Certificates', icon: Award },
     { to: '/admin/analytics', label: 'Reports & Analytics', icon: BarChart3 },
     { to: '/admin/ratings', label: 'Event Ratings', icon: Star },
+    { to: '/admin/budget', label: 'Event Budgets', icon: Wallet },
     { to: '/admin/reports', label: 'Reports (PDF)', icon: FileText },
     { to: '/announcements', label: 'Announcements', icon: Megaphone },
     { to: '/admin/notifications', label: 'System Notifications', icon: Bell },

@@ -1,3 +1,4 @@
+import BudgetSection from '../../components/reports/BudgetSection.jsx';
 import AiInsights from '../../components/reports/AiInsights.jsx';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Download, Printer } from 'lucide-react';
@@ -166,6 +167,8 @@ function Document({ d }) {
           </Table>
         )}
       </Section>
+
+      <BudgetSection eventId={d.event.id} />
 
       <AiInsights kind="event" d={d} />
 

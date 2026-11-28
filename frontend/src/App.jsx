@@ -42,6 +42,8 @@ const EventDiscounts = page(() => import('./pages/organizer/EventDiscounts.jsx')
 const EventMessages = page(() => import('./pages/organizer/EventMessages.jsx'));
 const LiveCheckin = page(() => import('./pages/organizer/LiveCheckin.jsx'));
 const Volunteer = page(() => import('./pages/student/Volunteer.jsx'));
+const EventBudget = page(() => import('./pages/organizer/EventBudget.jsx'));
+const AdminBudget = page(() => import('./pages/admin/AdminBudget.jsx'));
 const VolunteerCertificate = page(() => import('./pages/student/VolunteerCertificate.jsx'));
 const EventTeams = page(() => import('./pages/organizer/EventTeams.jsx'));
 const NotFound = page(() => import('./pages/public/NotFound.jsx'));
@@ -162,6 +164,7 @@ export default function App() {
               <Route path="/organizer/events/:id/discounts" element={<EventDiscounts />} />
               <Route path="/organizer/events/:id/screen" element={<ScreenCheckin />} />
               <Route path="/organizer/events/:id/live" element={<LiveCheckin />} />
+              <Route path="/organizer/events/:id/budget" element={<EventBudget />} />
               <Route path="/organizer/events/:id/gallery" element={<EventGallery />} />
               <Route path="/organizer/certificates" element={<OrganizerCertificates />} />
               <Route path="/organizer/certificates/view/:certificateId" element={<CertificateView />} />
@@ -184,6 +187,7 @@ export default function App() {
               <Route path="/admin/certificates/view/:certificateId" element={<CertificateView />} />
               <Route path="/admin/analytics" element={<AdminAnalytics />} />
               <Route path="/admin/ratings" element={<EventRatings />} />
+              <Route path="/admin/budget" element={<AdminBudget />} />
               <Route path="/admin/reports" element={<ReportsPage />} />
               <Route path="/admin/reports/event/:id" element={<EventReportPage />} />
               <Route path="/admin/notifications" element={<SystemNotifications />} />
