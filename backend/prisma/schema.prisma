@@ -136,6 +136,7 @@ model User {
   surveyAnswers         EventAnswer[]
   volunteerHours VolunteerHours[]
   coOrganizing EventCoOrganizer[]
+  eventSeries EventSeries[]
 
   @@index([role])
   @@index([isActive])
@@ -201,9 +202,12 @@ model Event {
   volunteerHours VolunteerHours[]
   budgetItems EventBudgetItem[]
   coOrganizers EventCoOrganizer[]
+  seriesId Int?
+  series EventSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)
 
   @@index([status, startsAt])
   @@index([organizerId])
+  @@index([seriesId])
   @@index([category])
 }
 
@@ -693,4 +697,17 @@ model EventCoOrganizer {
 
   @@unique([eventId, userId])
   @@index([userId])
+}
+
+// A group of repeating events (for example a weekly club meeting). Each occurrence is a normal event.
+model EventSeries {
+  id        Int      @id @default(autoincrement())
+  ownerId   Int
+  title     String
+  frequency String
+  count     Int
+  createdAt DateTime @default(now())
+
+  owner  User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  events Event[]
 }

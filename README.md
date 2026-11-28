@@ -258,6 +258,7 @@ Migrations are additive and run on start (`prisma migrate deploy`); existing use
 | `20261202000000_volunteer_hours` | confirmed volunteer hours |
 | `20261203000000_event_budget` | event budget lines |
 | `20261204000000_co_organisers` | co-organisers per event |
+| `20261205000000_event_series` | recurring events (series) |
 | `20261123000000_certificate_name_remarks` | optional name and remarks on certificates (existing ones unchanged) |
 | `20261124000000_certificate_positions` | optional Winner / runner-up result on certificates |
 
@@ -407,6 +408,9 @@ While creating or editing an offline or hybrid event, the form warns right under
 
 ### Co-organisers
 The owner of an event (or an admin) opens **Manage Registrations**, then **Co-organisers**, and adds other organiser accounts by email (up to 10). A co-organiser gets a notification and can then manage that event exactly like the owner: registrations, attendance, certificates, messages, staff, promo codes, budget, teams, gallery and editing it. Only the owner or an admin can delete the event or add and remove co-organisers; a co-organiser can remove themselves. Events someone co-organises are listed under **Events I co-organise** on My events. Student accounts cannot be co-organisers (use Event staff for them). The access check was extended in one place (`utils/access.js`) and a small in-memory list (`utils/coOrganizers.js`, loaded at start-up and re-read every minute) keeps it fast. Organiser-wide overview pages (payments, analytics, attendance overview, summary reports) still list only the events a person owns. Adds the `EventCoOrganizer` table (migration `20261204000000_co_organisers`).
+
+### Recurring events
+On **Manage Registrations**, **Repeat** turns an upcoming event into a series: every week, every two weeks, or every month (same date, clamped for short months), for 2 to 26 events in total. A preview lists every date first and warns when the venue is already used at one of them. The chosen event stays as number 1 and the rest are created as **drafts** with the same details, fee, capacity, settings and shifted deadlines; each date is a normal event with its own registrations, attendance and certificates, and can be edited on its own. **Publish all drafts** sends them live (or for admin approval when the platform requires it, same as a single event); **Discard drafts** undoes the unpublished ones. An event can belong to one series. Adds the `EventSeries` table and `Event.seriesId` (migration `20261205000000_event_series`). Endpoints under `/api/event-series`.
 
 ## Security and privacy
 
