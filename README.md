@@ -401,6 +401,9 @@ Visitors (no sign-in needed) see an **Ask AI** button on the home page. It answe
 ### Sponsor and budget tracking
 On **Manage Registrations**, each event has a **Budget** button (organiser or admin). Add income lines (Sponsorship, Grant, Donation, Merchandise, Other) and expense lines (Venue, Food, Prizes, Printing and marketing, Equipment, Travel, Honorarium, Decor, Other) in whole rupees. Online fee income is added automatically from paid payments (refunded ones are excluded). The page shows income, expenses, surplus or deficit and cost per registered attendee. If an event has budget lines, a **Budget** section is added to its report, just before the AI insights. Admins get **Event Budgets** in the menu: income, sponsorship, spend and net per event and in total. Adds the `EventBudgetItem` table (migration `20261203000000_event_budget`). Endpoints under `/api/budget`.
 
+### Venue clash warning
+While creating or editing an offline or hybrid event, the form warns right under the venue field if another published event (or one waiting for approval) already uses the same venue at an overlapping time, naming the event, its organiser and the time. Venue names are compared ignoring capital letters and extra spaces. It is only a warning: the organiser can still save. Online events are not checked, and the event being edited is ignored. Endpoint: `GET /api/event-clash`. No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
