@@ -31,6 +31,7 @@ const preview = asyncHandler(async (req, res) => {
   const { eventId, frequency, count } = planSchema.parse(req.query);
   const event = await loadManagedEvent(eventId, req.user);
   if (event.seriesId) throw new HttpError(409, 'This event is already part of a series');
+  if (event.endsAt < new Date()) throw new HttpError(400, 'This event has already ended. Pick an upcoming event to repeat.');
   const dates = occurrences(event, frequency, count);
   const rows = [];
   for (let i = 0; i < dates.length; i += 1) {
