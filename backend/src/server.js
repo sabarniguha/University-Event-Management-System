@@ -6,6 +6,7 @@ const { startReminderJob } = require('./utils/reminders');
 const { startHourReminderJob } = require('./utils/reminders1h');
 const { startRatePromptJob } = require('./utils/ratePrompts');
 const { startClaimJob } = require('./utils/waitlistClaims');
+const coOrganizers = require('./utils/coOrganizers');
 const { ensureDemoAccounts } = require('./utils/demo');
 
 const PORT = Number(process.env.PORT) || 5000;
@@ -27,6 +28,7 @@ const server = app.listen(PORT, () => {
   startHourReminderJob();
   startRatePromptJob();
   startClaimJob();
+  coOrganizers.startRefresh(prisma);
 });
 
 const shutdown = async () => {

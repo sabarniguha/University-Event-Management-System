@@ -257,6 +257,7 @@ Migrations are additive and run on start (`prisma migrate deploy`); existing use
 | `20261201000000_waitlist_claim` | optional waitlist claim window per event |
 | `20261202000000_volunteer_hours` | confirmed volunteer hours |
 | `20261203000000_event_budget` | event budget lines |
+| `20261204000000_co_organisers` | co-organisers per event |
 | `20261123000000_certificate_name_remarks` | optional name and remarks on certificates (existing ones unchanged) |
 | `20261124000000_certificate_positions` | optional Winner / runner-up result on certificates |
 
@@ -403,6 +404,9 @@ On **Manage Registrations**, each event has a **Budget** button (organiser or ad
 
 ### Venue clash warning
 While creating or editing an offline or hybrid event, the form warns right under the venue field if another published event (or one waiting for approval) already uses the same venue at an overlapping time, naming the event, its organiser and the time. Venue names are compared ignoring capital letters and extra spaces. It is only a warning: the organiser can still save. Online events are not checked, and the event being edited is ignored. Endpoint: `GET /api/event-clash`. No database change.
+
+### Co-organisers
+The owner of an event (or an admin) opens **Manage Registrations**, then **Co-organisers**, and adds other organiser accounts by email (up to 10). A co-organiser gets a notification and can then manage that event exactly like the owner: registrations, attendance, certificates, messages, staff, promo codes, budget, teams, gallery and editing it. Only the owner or an admin can delete the event or add and remove co-organisers; a co-organiser can remove themselves. Events someone co-organises are listed under **Events I co-organise** on My events. Student accounts cannot be co-organisers (use Event staff for them). The access check was extended in one place (`utils/access.js`) and a small in-memory list (`utils/coOrganizers.js`, loaded at start-up and re-read every minute) keeps it fast. Organiser-wide overview pages (payments, analytics, attendance overview, summary reports) still list only the events a person owns. Adds the `EventCoOrganizer` table (migration `20261204000000_co_organisers`).
 
 ## Security and privacy
 

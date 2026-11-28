@@ -135,6 +135,7 @@ model User {
   teamsLed              EventTeam[]       @relation("TeamLeader")
   surveyAnswers         EventAnswer[]
   volunteerHours VolunteerHours[]
+  coOrganizing EventCoOrganizer[]
 
   @@index([role])
   @@index([isActive])
@@ -199,6 +200,7 @@ model Event {
   assets        EventAsset[]
   volunteerHours VolunteerHours[]
   budgetItems EventBudgetItem[]
+  coOrganizers EventCoOrganizer[]
 
   @@index([status, startsAt])
   @@index([organizerId])
@@ -676,4 +678,19 @@ model EventBudgetItem {
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@index([eventId])
+}
+
+// An organiser who can manage one event together with its owner (registrations, attendance, certificates and so on).
+model EventCoOrganizer {
+  id        Int      @id @default(autoincrement())
+  eventId   Int
+  userId    Int
+  addedById Int?
+  createdAt DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@index([userId])
 }
