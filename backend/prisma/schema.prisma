@@ -204,6 +204,7 @@ model Event {
   coOrganizers EventCoOrganizer[]
   seriesId Int?
   series EventSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)
+  updates EventUpdate[]
 
   @@index([status, startsAt])
   @@index([organizerId])
@@ -710,4 +711,18 @@ model EventSeries {
 
   owner  User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   events Event[]
+}
+
+// A saved copy of each message sent about an event, shown as a timeline on the event page.
+model EventUpdate {
+  id         Int      @id @default(autoincrement())
+  eventId    Int
+  authorName String
+  subject    String
+  message    String
+  createdAt  DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, createdAt])
 }
