@@ -437,6 +437,10 @@ Every message an organiser or admin sends from an event's Messages page is now a
 
 Students already had points and badges. Now organisers and admins have badges too, worked out from real records: organisers earn First Event, Seasoned Host, Veteran Host, Crowd Puller, Fan Favourite and All-rounder; admins earn First Approval, Gatekeeper, Steady Hand, Town Crier and Organiser Mentor. The new "Badges and Leaderboard" page (`/organizer/recognition`, `/admin/recognition`) also lists the top organisers and the most active students, with a department filter. Students get the same department filter under their leaderboard. Names are shortened except for admins. Endpoints: `GET /api/recognition/me`, `/organisers`, `/students?department=`. No database change.
 
+### Saved events and calendars
+
+Students get a **Save** button on every published event page and a **My Calendar** page: a month view of events they registered for, are waitlisted for or saved, with overlapping events flagged. Organisers and admins get a **Campus Calendar** with every event on campus; events at the same venue at the same time are flagged, and quiet months are easy to spot. New table `SavedEvent` (migration `20261207000000_saved_events`); endpoints under `/api/saved` (`/calendar?from=&to=` is limited to 70 days).
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
