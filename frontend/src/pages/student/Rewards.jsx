@@ -2,6 +2,7 @@ import { Lock, Medal, Trophy } from 'lucide-react';
 import useFetch from '../../hooks/useFetch.js';
 import DashboardShell, { StatCard } from '../../components/DashboardShell.jsx';
 import { Badge, EmptyState, ErrorBox, Loader } from '../../components/common/Ui.jsx';
+import ActiveStudents from '../../components/recognition/ActiveStudents.jsx';
 
 // Points, badges and the leaderboard. Everything is calculated from real attendance, feedback and team records.
 export default function Rewards() {
@@ -54,6 +55,7 @@ export default function Rewards() {
         )}
         <p className="mt-3 text-xs text-slate-400">Names are shortened on the leaderboard.</p>
       </div>
+      <ActiveStudents title="Leaderboard by department" />
     </DashboardShell>
   );
 }
