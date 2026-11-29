@@ -48,6 +48,7 @@ const EventSeries = page(() => import('./pages/organizer/EventSeries.jsx'));
 const StudentProgress = page(() => import('./pages/student/Progress.jsx'));
 const OrganizerProgress = page(() => import('./pages/organizer/Progress.jsx'));
 const AdminProgress = page(() => import('./pages/admin/Progress.jsx'));
+const Recognition = page(() => import('./pages/shared/Recognition.jsx'));
 const AdminBudget = page(() => import('./pages/admin/AdminBudget.jsx'));
 const VolunteerCertificate = page(() => import('./pages/student/VolunteerCertificate.jsx'));
 const EventTeams = page(() => import('./pages/organizer/EventTeams.jsx'));
@@ -178,6 +179,7 @@ export default function App() {
               <Route path="/organizer/certificates/view/:certificateId" element={<CertificateView />} />
               <Route path="/organizer/analytics" element={<OrganizerAnalytics />} />
               <Route path="/organizer/progress" element={<OrganizerProgress />} />
+              <Route path="/organizer/recognition" element={<Recognition />} />
               <Route path="/organizer/reports" element={<ReportsPage />} />
               <Route path="/organizer/reports/event/:id" element={<EventReportPage />} />
             </Route>
@@ -196,6 +198,7 @@ export default function App() {
               <Route path="/admin/certificates/view/:certificateId" element={<CertificateView />} />
               <Route path="/admin/analytics" element={<AdminAnalytics />} />
               <Route path="/admin/progress" element={<AdminProgress />} />
+              <Route path="/admin/recognition" element={<Recognition />} />
               <Route path="/admin/ratings" element={<EventRatings />} />
               <Route path="/admin/budget" element={<AdminBudget />} />
               <Route path="/admin/reports" element={<ReportsPage />} />

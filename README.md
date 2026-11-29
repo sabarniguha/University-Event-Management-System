@@ -433,6 +433,10 @@ Each progress page (student, organiser, admin) now also shows pie charts for the
 
 Every message an organiser or admin sends from an event's Messages page is now also saved and shown on the public event page under "Latest updates" (newest first), so students who missed the notification can still see it. New table `EventUpdate` (migration `20261206000000_event_updates`); `GET /api/event-updates/event/:eventId`.
 
+### Badges and leaderboard for everyone
+
+Students already had points and badges. Now organisers and admins have badges too, worked out from real records: organisers earn First Event, Seasoned Host, Veteran Host, Crowd Puller, Fan Favourite and All-rounder; admins earn First Approval, Gatekeeper, Steady Hand, Town Crier and Organiser Mentor. The new "Badges and Leaderboard" page (`/organizer/recognition`, `/admin/recognition`) also lists the top organisers and the most active students, with a department filter. Students get the same department filter under their leaderboard. Names are shortened except for admins. Endpoints: `GET /api/recognition/me`, `/organisers`, `/students?department=`. No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
