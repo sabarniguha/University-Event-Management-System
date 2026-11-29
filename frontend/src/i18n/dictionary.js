@@ -27,6 +27,7 @@ const hi = {
   'Organisers I follow': 'मैं जिन आयोजकों को फ़ॉलो करता/करती हूँ', 'My profile': 'मेरी प्रोफ़ाइल', 'Your details are used for event eligibility and on certificates.': 'आपकी जानकारी इवेंट पात्रता और सर्टिफ़िकेट में उपयोग होती है।',
   'Appearance, notifications and security.': 'रूप-रंग, सूचनाएँ और सुरक्षा।', 'Event check-in': 'इवेंट चेक-इन', 'Event staff duty': 'इवेंट स्टाफ़ ड्यूटी',
   'Event Budgets': 'इवेंट बजट', 'Event budgets': 'इवेंट बजट', 'Volunteer hours': 'स्वयंसेवा घंटे', 'Event Ratings': 'इवेंट रेटिंग', 'Event ratings': 'इवेंट रेटिंग',
+  'Find your event': 'अपना इवेंट खोजें', 'Jump straight to what suits you': 'सीधे अपनी पसंद पर जाएँ', Today: 'आज', 'This week': 'इस हफ़्ते', 'Free events': 'मुफ़्त इवेंट', Online: 'ऑनलाइन', 'Top rated': 'सर्वश्रेष्ठ रेटिंग', Calendar: 'कैलेंडर',
   Language: 'भाषा',
 };
 
@@ -49,6 +50,7 @@ const bn = {
   'Organisers I follow': 'আমি যাদের অনুসরণ করি', 'My profile': 'আমার প্রোফাইল', 'Your details are used for event eligibility and on certificates.': 'আপনার তথ্য ইভেন্টের যোগ্যতা ও সার্টিফিকেটে ব্যবহৃত হয়।',
   'Appearance, notifications and security.': 'চেহারা, বিজ্ঞপ্তি ও নিরাপত্তা।', 'Event check-in': 'ইভেন্ট চেক-ইন',
   'Event Budgets': 'ইভেন্ট বাজেট', 'Event budgets': 'ইভেন্ট বাজেট', 'Volunteer hours': 'স্বেচ্ছাসেবক ঘণ্টা', 'Event Ratings': 'ইভেন্ট রেটিং', 'Event ratings': 'ইভেন্ট রেটিং',
+  'Find your event': 'আপনার ইভেন্ট খুঁজুন', 'Jump straight to what suits you': 'সরাসরি আপনার পছন্দে যান', Today: 'আজ', 'This week': 'এই সপ্তাহে', 'Free events': 'বিনামূল্যের ইভেন্ট', Online: 'অনলাইন', 'Top rated': 'সেরা রেটিং', Calendar: 'ক্যালেন্ডার',
   Language: 'ভাষা',
 };
 

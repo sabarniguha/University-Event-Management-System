@@ -412,6 +412,9 @@ The owner of an event (or an admin) opens **Manage Registrations**, then **Co-or
 ### Recurring events
 On **Manage Registrations**, **Repeat** turns an upcoming event into a series: every week, every two weeks, or every month (same date, clamped for short months), for 2 to 26 events in total. A preview lists every date first and warns when the venue is already used at one of them. The chosen event stays as number 1 and the rest are created as **drafts** with the same details, fee, capacity, settings and shifted deadlines; each date is a normal event with its own registrations, attendance and certificates, and can be edited on its own. **Publish all drafts** sends them live (or for admin approval when the platform requires it, same as a single event); **Discard drafts** undoes the unpublished ones. An event can belong to one series. Adds the `EventSeries` table and `Event.seriesId` (migration `20261205000000_event_series`). Endpoints under `/api/event-series`.
 
+### Home page: Find your event
+A new section on the home page, between Upcoming events and Browse by category. A countdown strip shows the next event ("Starts in 2 days 4 h", or "Happening now"). Tabs below it: **Today**, **This week**, **Free events**, **Online**, **Top rated** and **Calendar** (the month grid from Explore). Each tab shows up to 6 event cards with a "See all" link that opens Explore with the matching filter. **Top rated** lists the best-rated events (by students who attended), with the star rating on each card; it uses the public endpoint `GET /api/home/top-rated` (cached for 5 minutes). Tab names are translated in Hindi and Bengali. No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

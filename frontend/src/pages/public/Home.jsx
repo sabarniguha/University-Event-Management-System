@@ -12,6 +12,7 @@ import { CardSkeletons, EmptyState } from '../../components/common/Ui.jsx';
 import { errMsg } from '../../utils/format.js';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import PublicAssistantWidget from '../../components/assistant/PublicAssistantWidget.jsx';
+import HomeSpotlight from '../../components/events/HomeSpotlight.jsx';
 
 const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.4 } };
 
@@ -161,6 +162,8 @@ export default function Home() {
       <Section title="Upcoming events" subtitle="Happening soon on campus" to="/events" tinted>
         <EventRow path="/events" params={{ sort: 'upcoming', limit: 6 }} emptyText="No upcoming events yet. Check back soon, or ask an organiser to publish one." />
       </Section>
+
+      <HomeSpotlight />
 
       <Section title="Browse by category" to="/categories">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
