@@ -441,6 +441,10 @@ Students already had points and badges. Now organisers and admins have badges to
 
 Students get a **Save** button on every published event page and a **My Calendar** page: a month view of events they registered for, are waitlisted for or saved, with overlapping events flagged. Organisers and admins get a **Campus Calendar** with every event on campus; events at the same venue at the same time are flagged, and quiet months are easy to spot. New table `SavedEvent` (migration `20261207000000_saved_events`); endpoints under `/api/saved` (`/calendar?from=&to=` is limited to 70 days).
 
+### Event recaps and highlights
+
+Photos and sponsors were already supported. After an event ends, its organiser, a co-organiser or an admin can write a short **recap** and up to five highlights from the event page. It shows above the photo gallery, and the latest recaps appear on the home page under "Recent highlights" with a cover photo, turnout and rating. New table `EventRecap` (migration `20261208000000_event_recaps`); endpoints under `/api/recaps`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
