@@ -137,6 +137,7 @@ model User {
   volunteerHours VolunteerHours[]
   coOrganizing EventCoOrganizer[]
   savedEvents SavedEvent[]
+  pollVotes EventPollVote[]
   eventSeries EventSeries[]
 
   @@index([role])
@@ -207,6 +208,7 @@ model Event {
   series EventSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)
   updates EventUpdate[]
   savedBy SavedEvent[]
+  polls EventPoll[]
   recap EventRecap?
 
   @@index([status, startsAt])
@@ -755,4 +757,34 @@ model EventRecap {
   updatedAt  DateTime @updatedAt
 
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+// A quick poll an organiser runs during an event. Registered students vote once.
+model EventPoll {
+  id         Int       @id @default(autoincrement())
+  eventId    Int
+  question   String
+  options    String[]
+  open       Boolean   @default(true)
+  authorName String
+  createdAt  DateTime  @default(now())
+  closedAt   DateTime?
+
+  event Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  votes EventPollVote[]
+
+  @@index([eventId, createdAt])
+}
+
+model EventPollVote {
+  id        Int      @id @default(autoincrement())
+  pollId    Int
+  userId    Int
+  choice    Int
+  createdAt DateTime @default(now())
+
+  poll EventPoll @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([pollId, userId])
 }

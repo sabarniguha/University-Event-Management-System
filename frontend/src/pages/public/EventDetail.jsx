@@ -7,6 +7,7 @@ import EventQA from '../../components/events/EventQA.jsx';
 import EventUpdatesTimeline from '../../components/events/EventUpdatesTimeline.jsx';
 import PromoBox from '../../components/events/PromoBox.jsx';
 import FollowButton from '../../components/events/FollowButton.jsx';
+import EventPolls from '../../components/events/EventPolls.jsx';
 import EventRecap from '../../components/events/EventRecap.jsx';
 import SaveEventButton from '../../components/events/SaveEventButton.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -307,6 +308,8 @@ export default function EventDetail() {
           )}
 
           {published && <EventUpdatesTimeline eventId={event.id} />}
+
+          {published && <EventPolls eventId={event.id} />}
 
           {published && <EventQA eventId={event.id} />}
 
