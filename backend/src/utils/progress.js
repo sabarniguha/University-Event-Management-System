@@ -90,4 +90,28 @@ function streak(series) {
   return n;
 }
 
-module.exports = { GRANULARITIES, makeBuckets, bucketIndex, tally, compare, averages, streak };
+// ---- pie chart data: [{ label, count }] ----------------------------------------------------------
+
+// Counts values, biggest first, keeping the top `max` and folding the rest into "Others".
+function share(values, max = 6, blank = 'Not set') {
+  const m = new Map();
+  for (const v of values) { const k = (v === null || v === undefined || String(v).trim() === '') ? blank : String(v).trim(); m.set(k, (m.get(k) || 0) + 1); }
+  const rows = [...m.entries()].map(([label, count]) => ({ label, count })).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  if (rows.length <= max) return rows;
+  const rest = rows.slice(max - 1).reduce((a, r) => a + r.count, 0);
+  return [...rows.slice(0, max - 1), { label: 'Others', count: rest }];
+}
+
+// What became of registrations: attended, missed (event over, not marked present) or still to come.
+// regs: { endsAt, status: 'PRESENT' | 'ABSENT' | null }
+function outcome(regs, now = new Date()) {
+  let attended = 0; let missed = 0; let upcoming = 0;
+  for (const r of regs) {
+    if (r.status === 'PRESENT') attended += 1;
+    else if (new Date(r.endsAt) > now) upcoming += 1;
+    else missed += 1;
+  }
+  return [{ label: 'Attended', count: attended }, { label: 'Missed', count: missed }, { label: 'Upcoming', count: upcoming }].filter((r) => r.count > 0);
+}
+
+module.exports = { GRANULARITIES, makeBuckets, bucketIndex, tally, compare, averages, streak, share, outcome };

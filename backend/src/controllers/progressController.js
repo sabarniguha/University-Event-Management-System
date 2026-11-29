@@ -70,6 +70,42 @@ function insights(gran, metrics) {
   return out.slice(0, 6);
 }
 
+// Pie chart data for the same period. Same scoping as the numbers above: own figures only, or the whole platform for admins.
+const pie = (key, title, data) => ({ key, title, data });
+async function pies(user, from, now) {
+  const since = { createdAt: T(now, from) };
+  const regSelect = { event: { select: { category: true, title: true, endsAt: true } }, attendance: { select: { status: true } }, user: { select: { department: true } } };
+  const asOutcome = (rows) => P.outcome(rows.map((r) => ({ endsAt: r.event.endsAt, status: r.attendance ? r.attendance.status : null })), now);
+
+  if (user.role === 'ADMIN') {
+    const [regs, roles, events] = await Promise.all([
+      prisma.registration.findMany({ where: { status: 'REGISTERED', ...since }, select: regSelect, take: CAP }),
+      prisma.user.groupBy({ by: ['role'], _count: { _all: true } }),
+      prisma.event.findMany({ where: { status: 'PUBLISHED', startsAt: T(now, from) }, select: { category: true }, take: CAP }),
+    ]);
+    return [
+      pie('outcome', 'Registration outcomes', asOutcome(regs)),
+      pie('events', 'Events by category', P.share(events.map((e) => e.category))),
+      pie('departments', 'Registrations by student department', P.share(regs.map((r) => r.user.department))),
+      pie('roles', 'Users by role (all time)', roles.map((r) => ({ label: r.role.charAt(0) + r.role.slice(1).toLowerCase(), count: r._count._all })).filter((r) => r.count > 0)),
+    ];
+  }
+  if (user.role === 'ORGANIZER') {
+    const regs = await prisma.registration.findMany({ where: { status: 'REGISTERED', event: { organizerId: user.id }, ...since }, select: regSelect, take: CAP });
+    return [
+      pie('outcome', 'Registration outcomes', asOutcome(regs)),
+      pie('events', 'Registrations by event', P.share(regs.map((r) => r.event.title))),
+      pie('departments', 'Attendees by department', P.share(regs.map((r) => r.user.department))),
+      pie('categories', 'Registrations by category', P.share(regs.map((r) => r.event.category))),
+    ];
+  }
+  const regs = await prisma.registration.findMany({ where: { userId: user.id, status: 'REGISTERED', ...since }, select: regSelect, take: CAP });
+  return [
+    pie('outcome', 'My registration outcomes', asOutcome(regs)),
+    pie('categories', 'Events by category', P.share(regs.map((r) => r.event.category))),
+  ];
+}
+
 // GET /api/progress?granularity=daily|weekly|monthly|yearly - the signed-in person's own progress, whatever their role
 const progress = asyncHandler(async (req, res) => {
   const gran = String(req.query.granularity || 'weekly').toLowerCase();
@@ -82,7 +118,7 @@ const progress = asyncHandler(async (req, res) => {
   else if (req.user.role === 'ORGANIZER') { metrics = await eventMetrics({ organizerId: req.user.id }, buckets, from, now); audience = 'organiser'; }
   else { metrics = await studentMetrics(req.user, buckets, from, now); audience = 'student'; }
 
-  const result = { granularity: gran, span: P.GRANULARITIES[gran].span, unit: word(gran), audience, labels: buckets.map((b) => b.label), metrics, insights: insights(gran, metrics) };
+  const result = { granularity: gran, span: P.GRANULARITIES[gran].span, unit: word(gran), audience, labels: buckets.map((b) => b.label), metrics, insights: insights(gran, metrics), pies: await pies(req.user, from, now) };
   if (audience === 'student') {
     const a = metrics.find((m) => m.key === 'attended');
     result.streak = { periods: P.streak(a.series), unit: word(gran) };
