@@ -7,6 +7,7 @@ import EventQA from '../../components/events/EventQA.jsx';
 import EventUpdatesTimeline from '../../components/events/EventUpdatesTimeline.jsx';
 import PromoBox from '../../components/events/PromoBox.jsx';
 import FollowButton from '../../components/events/FollowButton.jsx';
+import EventRecap from '../../components/events/EventRecap.jsx';
 import SaveEventButton from '../../components/events/SaveEventButton.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import useFetch from '../../hooks/useFetch.js';
@@ -308,6 +309,8 @@ export default function EventDetail() {
           {published && <EventUpdatesTimeline eventId={event.id} />}
 
           {published && <EventQA eventId={event.id} />}
+
+          {published && <EventRecap eventId={event.id} />}
 
           <GalleryStrip eventId={event.id} />
 

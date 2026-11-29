@@ -13,6 +13,7 @@ import { errMsg } from '../../utils/format.js';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import PublicAssistantWidget from '../../components/assistant/PublicAssistantWidget.jsx';
 import HomeSpotlight from '../../components/events/HomeSpotlight.jsx';
+import RecentHighlights from '../../components/events/RecentHighlights.jsx';
 import CampusLocation from '../../components/events/CampusLocation.jsx';
 
 const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.4 } };
@@ -165,6 +166,7 @@ export default function Home() {
       </Section>
 
       <HomeSpotlight />
+      <RecentHighlights />
 
       <Section title="Browse by category" to="/categories">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

@@ -207,6 +207,7 @@ model Event {
   series EventSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)
   updates EventUpdate[]
   savedBy SavedEvent[]
+  recap EventRecap?
 
   @@index([status, startsAt])
   @@index([organizerId])
@@ -741,4 +742,17 @@ model SavedEvent {
 
   @@unique([userId, eventId])
   @@index([eventId])
+}
+
+// A short write-up and highlights added by the organiser after an event has finished.
+model EventRecap {
+  id         Int      @id @default(autoincrement())
+  eventId    Int      @unique
+  summary    String
+  highlights String[] @default([])
+  authorName String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 }
