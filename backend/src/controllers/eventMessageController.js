@@ -48,6 +48,7 @@ const send = asyncHandler(async (req, res) => {
   const title = `${event.title}: ${subject}`.slice(0, 200);
   await notify(prisma, ids, { title, message, link: `/events/${event.id}`, type: 'EVENT_MESSAGE' });
   emailUsers(ids, { subject: title, text: message, link: `/events/${event.id}` });
+  try { prisma.eventUpdate.create({ data: { eventId: event.id, authorName: req.user.name || 'Organiser', subject, message } }).catch(() => {}); } catch (e) { /* the timeline is a bonus; never block the message */ }
   await audit(req, 'event.message', 'Event', event.id, { recipients: ids.length, audience: body.audience });
   res.status(201).json({ sent: ids.length, emailed: mailConfigured() });
 });

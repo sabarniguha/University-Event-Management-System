@@ -429,6 +429,10 @@ The server decides what each person sees from their own account (`GET /api/progr
 
 Each progress page (student, organiser, admin) now also shows pie charts for the selected period, under the bar chart. Students see their registration outcomes (attended, missed, upcoming) and events by category. Organisers see outcomes, registrations by event, attendees by department and registrations by category. Admins see outcomes, events by category, registrations by student department and users by role. The data comes from the `pies` field of `GET /api/progress`; nothing else changed.
 
+### Event updates timeline
+
+Every message an organiser or admin sends from an event's Messages page is now also saved and shown on the public event page under "Latest updates" (newest first), so students who missed the notification can still see it. New table `EventUpdate` (migration `20261206000000_event_updates`); `GET /api/event-updates/event/:eventId`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
