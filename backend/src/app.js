@@ -65,11 +65,12 @@ app.use(
       useDefaults: true,
       directives: {
         'img-src': ["'self'", 'data:', 'https:'],
+        // The campus map on the home page is a Google Maps embed; Razorpay's checkout frames are added when payments are on.
+        'frame-src': ["'self'", 'https://www.google.com', ...(razorpayUtil.enabled() ? ['https://api.razorpay.com', 'https://checkout.razorpay.com'] : [])],
         // Razorpay checkout (only allowed when online payments are configured).
         ...(razorpayUtil.enabled()
           ? {
               'script-src': ["'self'", 'https://checkout.razorpay.com'],
-              'frame-src': ["'self'", 'https://api.razorpay.com', 'https://checkout.razorpay.com'],
               'connect-src': ["'self'", 'https://lumberjack.razorpay.com', 'https://api.razorpay.com'],
             }
           : {}),

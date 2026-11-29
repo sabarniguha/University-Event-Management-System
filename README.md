@@ -415,6 +415,9 @@ On **Manage Registrations**, **Repeat** turns an upcoming event into a series: e
 ### Home page: Find your event
 A new section on the home page, between Upcoming events and Browse by category. A countdown strip shows the next event ("Starts in 2 days 4 h", or "Happening now"). Tabs below it: **Today**, **This week**, **Free events**, **Online**, **Top rated** and **Calendar** (the month grid from Explore). Each tab shows up to 6 event cards with a "See all" link that opens Explore with the matching filter. **Top rated** lists the best-rated events (by students who attended), with the star rating on each card; it uses the public endpoint `GET /api/home/top-rated` (cached for 5 minutes). Tab names are translated in Hindi and Bengali. No database change.
 
+### Campus location and directions (home page)
+A **Find us on campus** section on the home page, above the FAQ, with the University of Engineering & Management, Kolkata (address, map pin and phone from the university's contact page, `uem.edu.in/uem-kolkata/contact-us`). Switch between the New Town campus and the two Salt Lake (Sector V) city offices, pick how you are travelling (car, bike, bus/metro, walk) and **Get directions** opens Google Maps with that mode, starting from your current location. **Use my location** (only when you tap it) shows how far you are in a straight line and sends your position as the starting point. Also: copy address, share the map link, call. The map is a Google Maps embed, so the security policy allows `https://www.google.com` frames (`backend/src/app.js`, alongside Razorpay's frames when payments are on). To show a different campus, edit `PLACES` in `frontend/src/components/events/CampusLocation.jsx`. No database change and no API key.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

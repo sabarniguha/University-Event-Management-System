@@ -13,6 +13,7 @@ import { errMsg } from '../../utils/format.js';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import PublicAssistantWidget from '../../components/assistant/PublicAssistantWidget.jsx';
 import HomeSpotlight from '../../components/events/HomeSpotlight.jsx';
+import CampusLocation from '../../components/events/CampusLocation.jsx';
 
 const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.4 } };
 
@@ -258,6 +259,8 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      <CampusLocation />
 
       <Section title="Frequently asked questions" tinted>
         <div className="mx-auto max-w-3xl space-y-3">
