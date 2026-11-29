@@ -445,6 +445,10 @@ Students get a **Save** button on every published event page and a **My Calendar
 
 Photos and sponsors were already supported. After an event ends, its organiser, a co-organiser or an admin can write a short **recap** and up to five highlights from the event page. It shows above the photo gallery, and the latest recaps appear on the home page under "Recent highlights" with a cover photo, turnout and rating. New table `EventRecap` (migration `20261208000000_event_recaps`); endpoints under `/api/recaps`.
 
+### Live polls
+
+Questions and answers were already built; polls are new. On a published event's page an organiser, co-organiser or admin can start a poll (2 to 6 options). Students registered for the event are notified and can vote once from their phone. Results update live every few seconds for organisers; students see the numbers after voting, and everyone once the poll is closed. New tables `EventPoll` and `EventPollVote` (migration `20261209000000_event_polls`); endpoints under `/api/polls`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
