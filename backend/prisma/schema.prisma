@@ -136,6 +136,7 @@ model User {
   surveyAnswers         EventAnswer[]
   volunteerHours VolunteerHours[]
   coOrganizing EventCoOrganizer[]
+  savedEvents SavedEvent[]
   eventSeries EventSeries[]
 
   @@index([role])
@@ -205,6 +206,7 @@ model Event {
   seriesId Int?
   series EventSeries? @relation(fields: [seriesId], references: [id], onDelete: SetNull)
   updates EventUpdate[]
+  savedBy SavedEvent[]
 
   @@index([status, startsAt])
   @@index([organizerId])
@@ -725,4 +727,18 @@ model EventUpdate {
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@index([eventId, createdAt])
+}
+
+// An event a user bookmarked to come back to.
+model SavedEvent {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  eventId   Int
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+  @@index([eventId])
 }

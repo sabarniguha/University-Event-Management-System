@@ -7,6 +7,7 @@ import EventQA from '../../components/events/EventQA.jsx';
 import EventUpdatesTimeline from '../../components/events/EventUpdatesTimeline.jsx';
 import PromoBox from '../../components/events/PromoBox.jsx';
 import FollowButton from '../../components/events/FollowButton.jsx';
+import SaveEventButton from '../../components/events/SaveEventButton.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import useFetch from '../../hooks/useFetch.js';
 import QrCode from '../../components/tickets/QrCode.jsx';
@@ -247,6 +248,7 @@ export default function EventDetail() {
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
               <span>Organised by {event.organizer.name}</span>
               <FollowButton organizerId={event.organizer.id} />
+              {published && <SaveEventButton eventId={event.id} />}
               {rating.count > 0 && <span className="flex items-center gap-1"><StarRating value={rating.average} size="text-base" /> {rating.average} ({rating.count})</span>}
             </div>
           </div>

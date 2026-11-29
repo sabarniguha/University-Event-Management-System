@@ -49,6 +49,7 @@ const StudentProgress = page(() => import('./pages/student/Progress.jsx'));
 const OrganizerProgress = page(() => import('./pages/organizer/Progress.jsx'));
 const AdminProgress = page(() => import('./pages/admin/Progress.jsx'));
 const Recognition = page(() => import('./pages/shared/Recognition.jsx'));
+const MyCalendar = page(() => import('./pages/shared/MyCalendar.jsx'));
 const AdminBudget = page(() => import('./pages/admin/AdminBudget.jsx'));
 const VolunteerCertificate = page(() => import('./pages/student/VolunteerCertificate.jsx'));
 const EventTeams = page(() => import('./pages/organizer/EventTeams.jsx'));
@@ -144,6 +145,7 @@ export default function App() {
               <Route path="/student/transcript" element={<StudentTranscriptPage />} />
               <Route path="/student/volunteer" element={<Volunteer />} />
               <Route path="/student/progress" element={<StudentProgress />} />
+              <Route path="/student/calendar" element={<MyCalendar />} />
               <Route path="/student/volunteer/certificate" element={<VolunteerCertificate />} />
               <Route path="/student/certificates/:certificateId" element={<CertificateView />} />
             </Route>
@@ -179,6 +181,7 @@ export default function App() {
               <Route path="/organizer/certificates/view/:certificateId" element={<CertificateView />} />
               <Route path="/organizer/analytics" element={<OrganizerAnalytics />} />
               <Route path="/organizer/progress" element={<OrganizerProgress />} />
+              <Route path="/organizer/calendar" element={<MyCalendar />} />
               <Route path="/organizer/recognition" element={<Recognition />} />
               <Route path="/organizer/reports" element={<ReportsPage />} />
               <Route path="/organizer/reports/event/:id" element={<EventReportPage />} />
@@ -198,6 +201,7 @@ export default function App() {
               <Route path="/admin/certificates/view/:certificateId" element={<CertificateView />} />
               <Route path="/admin/analytics" element={<AdminAnalytics />} />
               <Route path="/admin/progress" element={<AdminProgress />} />
+              <Route path="/admin/calendar" element={<MyCalendar />} />
               <Route path="/admin/recognition" element={<Recognition />} />
               <Route path="/admin/ratings" element={<EventRatings />} />
               <Route path="/admin/budget" element={<AdminBudget />} />
