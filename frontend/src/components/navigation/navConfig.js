@@ -1,5 +1,5 @@
 import {
-  Award, BarChart3, Bell, CalendarDays, CheckCircle2, ClipboardList, History, LayoutDashboard,
+  Award, BarChart3, TrendingUp, Bell, CalendarDays, CheckCircle2, ClipboardList, History, LayoutDashboard,
   Megaphone, PlusCircle, QrCode, ScanLine, ScrollText, Search, Settings, ShieldCheck, Star, Tag, Ticket, Trophy, User, UserCheck, UserCog, Users, Wallet, FileText } from 'lucide-react';
 
 // One list per role. Every entry points at a real page (see App.jsx).
@@ -16,6 +16,7 @@ export const NAV = {
     { to: '/student/following', label: 'Following', icon: Users },
     { to: '/staff', label: 'Event staff duty', icon: Users },
     { to: '/student/volunteer', label: 'Volunteer hours', icon: Award },
+    { to: '/student/progress', label: 'My Progress', icon: TrendingUp },
     { to: '/student/reports', label: 'My Report (PDF)', icon: FileText },
     { to: '/student/transcript', label: 'Activity Transcript', icon: FileText },
     { to: '/notifications', label: 'Notifications', icon: Bell },
@@ -34,6 +35,7 @@ export const NAV = {
     { to: '/organizer/scan', label: 'Scan Tickets (Camera)', icon: QrCode },
     { to: '/organizer/certificates', label: 'Certificates', icon: Award },
     { to: '/organizer/analytics', label: 'Analytics', icon: BarChart3 },
+    { to: '/organizer/progress', label: 'Progress Analysis', icon: TrendingUp },
     { to: '/organizer/reports', label: 'Reports (PDF)', icon: FileText },
     { to: '/announcements', label: 'Announcements', icon: Megaphone },
     { to: '/notifications', label: 'Notifications', icon: Bell },
@@ -52,6 +54,7 @@ export const NAV = {
     { to: '/admin/scan', label: 'Scan Tickets', icon: QrCode },
     { to: '/admin/certificates', label: 'Certificates', icon: Award },
     { to: '/admin/analytics', label: 'Reports & Analytics', icon: BarChart3 },
+    { to: '/admin/progress', label: 'Progress Analysis', icon: TrendingUp },
     { to: '/admin/ratings', label: 'Event Ratings', icon: Star },
     { to: '/admin/budget', label: 'Event Budgets', icon: Wallet },
     { to: '/admin/reports', label: 'Reports (PDF)', icon: FileText },

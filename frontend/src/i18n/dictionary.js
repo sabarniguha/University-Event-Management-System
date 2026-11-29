@@ -29,6 +29,7 @@ const hi = {
   'Event Budgets': 'इवेंट बजट', 'Event budgets': 'इवेंट बजट', 'Volunteer hours': 'स्वयंसेवा घंटे', 'Event Ratings': 'इवेंट रेटिंग', 'Event ratings': 'इवेंट रेटिंग',
   'Find your event': 'अपना इवेंट खोजें', 'Jump straight to what suits you': 'सीधे अपनी पसंद पर जाएँ', Today: 'आज', 'This week': 'इस हफ़्ते', 'Free events': 'मुफ़्त इवेंट', Online: 'ऑनलाइन', 'Top rated': 'सर्वश्रेष्ठ रेटिंग', Calendar: 'कैलेंडर',
   'Find us on campus': 'कैंपस में हमें खोजें', 'UEM Kolkata, with directions from wherever you are': 'UEM कोलकाता, आप जहाँ भी हों वहाँ से रास्ता', 'How are you travelling?': 'आप कैसे आ रहे हैं?', 'Get directions': 'रास्ता देखें',
+  'My Progress': 'मेरी प्रगति', 'Progress Analysis': 'प्रगति विश्लेषण', 'My progress': 'मेरी प्रगति', 'Progress analysis': 'प्रगति विश्लेषण',
   Language: 'भाषा',
 };
 
@@ -53,6 +54,7 @@ const bn = {
   'Event Budgets': 'ইভেন্ট বাজেট', 'Event budgets': 'ইভেন্ট বাজেট', 'Volunteer hours': 'স্বেচ্ছাসেবক ঘণ্টা', 'Event Ratings': 'ইভেন্ট রেটিং', 'Event ratings': 'ইভেন্ট রেটিং',
   'Find your event': 'আপনার ইভেন্ট খুঁজুন', 'Jump straight to what suits you': 'সরাসরি আপনার পছন্দে যান', Today: 'আজ', 'This week': 'এই সপ্তাহে', 'Free events': 'বিনামূল্যের ইভেন্ট', Online: 'অনলাইন', 'Top rated': 'সেরা রেটিং', Calendar: 'ক্যালেন্ডার',
   'Find us on campus': 'ক্যাম্পাসে আমাদের খুঁজুন', 'UEM Kolkata, with directions from wherever you are': 'UEM কলকাতা, আপনি যেখানেই থাকুন সেখান থেকে পথনির্দেশ', 'How are you travelling?': 'আপনি কীভাবে আসছেন?', 'Get directions': 'পথনির্দেশ দেখুন',
+  'My Progress': 'আমার অগ্রগতি', 'Progress Analysis': 'অগ্রগতি বিশ্লেষণ', 'My progress': 'আমার অগ্রগতি', 'Progress analysis': 'অগ্রগতি বিশ্লেষণ',
   Language: 'ভাষা',
 };
 

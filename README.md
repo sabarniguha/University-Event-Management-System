@@ -418,6 +418,13 @@ A new section on the home page, between Upcoming events and Browse by category. 
 ### Campus location and directions (home page)
 A **Find us on campus** section on the home page, above the FAQ, with the University of Engineering & Management, Kolkata (address, map pin and phone from the university's contact page, `uem.edu.in/uem-kolkata/contact-us`). Switch between the New Town campus and the two Salt Lake (Sector V) city offices, pick how you are travelling (car, bike, bus/metro, walk) and **Get directions** opens Google Maps with that mode, starting from your current location. **Use my location** (only when you tap it) shows how far you are in a straight line and sends your position as the starting point. Also: copy address, share the map link, call. The map is a Google Maps embed, so the security policy allows `https://www.google.com` frames (`backend/src/app.js`, alongside Razorpay's frames when payments are on). To show a different campus, edit `PLACES` in `frontend/src/components/events/CampusLocation.jsx`. No database change and no API key.
 
+### Progress analysis (daily, weekly, monthly, yearly)
+Every role has its own **Progress** page in the menu: **My Progress** (students), **Progress Analysis** (organisers and admins). Four tabs switch the period: **Daily** (last 30 days), **Weekly** (12 weeks, Monday to Sunday), **Monthly** (12 months) and **Yearly** (5 years), all in India time. Each metric is a card with this period so far, the total, and the change against the previous period (up or down in percent); click a card to chart it, and a plain-language reading of the numbers sits below.
+- **Students:** events registered for, events attended, certificates earned, volunteer hours, and an attendance streak (periods in a row with at least one event attended).
+- **Organisers:** their own events held, registrations, check-ins, certificates issued, fee income (rupees) and average rating.
+- **Admins:** the same for the whole platform plus new users.
+The server decides what each person sees from their own account (`GET /api/progress?granularity=daily|weekly|monthly|yearly`), so nobody can look at someone else's figures. The existing Analytics and Reports pages are unchanged. No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
