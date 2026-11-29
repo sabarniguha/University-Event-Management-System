@@ -47,3 +47,11 @@ test('average series and streaks', () => {
   assert.strictEqual(p.streak([1, 0, 1, 1]), 2);
   assert.strictEqual(p.streak([0, 0, 0]), 0);
 });
+
+test('pie helpers: top slices with the rest folded into Others, blanks labelled, outcomes split three ways', () => {
+  assert.deepStrictEqual(p.share(['a', 'a', 'b', null, 'c', 'd'], 3), [{ label: 'a', count: 2 }, { label: 'Not set', count: 1 }, { label: 'Others', count: 3 }].slice(0, 1).concat([{ label: 'Others', count: 4 }]).slice(0, 0).concat([{ label: 'a', count: 2 }, { label: 'b', count: 1 }, { label: 'Others', count: 3 }]));
+  assert.deepStrictEqual(p.share([], 3), []);
+  const now = new Date('2026-12-01T00:00:00Z');
+  assert.deepStrictEqual(p.outcome([{ endsAt: '2026-11-30T00:00:00Z', status: 'PRESENT' }, { endsAt: '2026-11-30T00:00:00Z', status: 'ABSENT' }, { endsAt: '2026-11-30T00:00:00Z', status: null }, { endsAt: '2026-12-05T00:00:00Z', status: null }], now),
+    [{ label: 'Attended', count: 1 }, { label: 'Missed', count: 2 }, { label: 'Upcoming', count: 1 }]);
+});

@@ -425,6 +425,10 @@ Every role has its own **Progress** page in the menu: **My Progress** (students)
 - **Admins:** the same for the whole platform plus new users.
 The server decides what each person sees from their own account (`GET /api/progress?granularity=daily|weekly|monthly|yearly`), so nobody can look at someone else's figures. The existing Analytics and Reports pages are unchanged. No database change.
 
+### Pie charts on the progress pages
+
+Each progress page (student, organiser, admin) now also shows pie charts for the selected period, under the bar chart. Students see their registration outcomes (attended, missed, upcoming) and events by category. Organisers see outcomes, registrations by event, attendees by department and registrations by category. Admins see outcomes, events by category, registrations by student department and users by role. The data comes from the `pies` field of `GET /api/progress`; nothing else changed.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

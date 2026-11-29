@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Flame, Minus } from 'lucide-react';
 import api from '../../services/api.js';
 import { ErrorBox, Loader } from '../common/Ui.jsx';
-import { BarsChart, TrendChart } from '../charts/Charts.jsx';
+import { BarsChart, DonutChart, TrendChart } from '../charts/Charts.jsx';
 import { errMsg } from '../../utils/format.js';
 
 const GRANS = [['daily', 'Daily'], ['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly']];
@@ -73,6 +73,14 @@ export default function ProgressAnalysis({ who }) {
           {m && (m.unit === 'rating'
             ? <TrendChart title={`${m.label} per ${d.unit}`} subtitle={d.span} data={data} name={m.label} />
             : <BarsChart title={`${m.label} per ${d.unit}`} subtitle={`${d.span}. Pick another card above to change the chart.`} data={data} name={m.label} />)}
+
+          {Array.isArray(d.pies) && d.pies.some((p) => p.data.length > 0) && (
+            <div className="grid gap-4 md:grid-cols-2">
+              {d.pies.filter((p) => p.data.length > 0).map((p) => (
+                <DonutChart key={p.key} title={p.title} subtitle={d.span} data={p.data} />
+              ))}
+            </div>
+          )}
 
           <section className="card">
             <h2 className="mb-2 font-semibold text-slate-900">What the numbers say{who ? ` about ${who}` : ''}</h2>
