@@ -45,4 +45,25 @@ async function pushToUsers(userIds, { title, message, link }) {
   }
 }
 
-module.exports = { enabled, publicKey, pushToUsers };
+// Like pushToUsers for one user, but reports what happened per device so the Settings "Send a test" button can say so.
+async function pushDiagnose(userId, { title, message, link }) {
+  const out = { devices: 0, delivered: 0, removed: 0, errors: [] };
+  if (!enabled()) return { ...out, errors: ['Push keys are not set on the server'] };
+  const wp = webpush();
+  if (!wp) return { ...out, errors: ['The push library is not available on the server'] };
+  const subs = await prisma.pushSubscription.findMany({ where: { userId }, take: 20 });
+  out.devices = subs.length;
+  const payload = JSON.stringify({ title: trim(title, 80), body: trim(message, 160), url: link && String(link).startsWith('/') ? link : '/notifications' });
+  await Promise.all(subs.map(async (s) => {
+    try {
+      await wp.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 600 });
+      out.delivered += 1;
+    } catch (e) {
+      if (e && (e.statusCode === 404 || e.statusCode === 410)) { out.removed += 1; await prisma.pushSubscription.deleteMany({ where: { id: s.id } }).catch(() => {}); }
+      else out.errors.push(`The push service answered ${(e && (e.statusCode || e.message)) || 'with an error'}`);
+    }
+  }));
+  return out;
+}
+
+module.exports = { enabled, publicKey, pushToUsers, pushDiagnose };

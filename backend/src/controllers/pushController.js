@@ -2,7 +2,7 @@ const { z } = require('zod');
 const prisma = require('../utils/prismaClient');
 const HttpError = require('../utils/httpError');
 const asyncHandler = require('../utils/asyncHandler');
-const { enabled, publicKey, pushToUsers } = require('../utils/push');
+const { enabled, publicKey, pushToUsers, pushDiagnose } = require('../utils/push');
 
 const subSchema = z.object({
   endpoint: z.string().url().max(1000).regex(/^https:\/\//, 'Push endpoints must be https'),
@@ -37,8 +37,8 @@ const unsubscribe = asyncHandler(async (req, res) => {
 // POST /api/push/test - sends a test notification to my devices
 const test = asyncHandler(async (req, res) => {
   if (!enabled()) throw new HttpError(404, 'Browser notifications are not switched on for this site');
-  await pushToUsers(req.user.id, { title: 'UniEvents', message: 'Browser notifications are working on this device.', link: '/notifications' });
-  res.json({ sent: true });
+  const result = await pushDiagnose(req.user.id, { title: 'UniEvents', message: 'Browser notifications are working on this device.', link: '/notifications' });
+  res.json({ sent: result.delivered > 0, ...result });
 });
 
 module.exports = { config, status, subscribe, unsubscribe, test };
