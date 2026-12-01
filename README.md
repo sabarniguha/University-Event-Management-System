@@ -457,6 +457,10 @@ Press **Ctrl+K** (or Cmd+K, or `/`) on any page, or use the search icon in the t
 
 After someone's first login, a short skippable tour (student, organiser or admin version) explains the main pages and offers "Take me there" links. It is remembered per account in the browser and can be replayed from the Help Center. Frontend only.
 
+### Printable event poster
+
+Every published event page has a "Printable poster with QR" link (`/events/:id/poster`): an A4 poster with the banner, date, venue, fee and a large QR code that opens the event page. Use Print or Save as PDF. Frontend only.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

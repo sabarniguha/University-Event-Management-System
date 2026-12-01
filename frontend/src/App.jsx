@@ -17,6 +17,7 @@ const Explore = page(() => import('./pages/public/Explore.jsx'));
 const EventDetail = page(() => import('./pages/public/EventDetail.jsx'));
 const Categories = page(() => import('./pages/public/Categories.jsx'));
 const About = page(() => import('./pages/public/About.jsx'));
+const EventPoster = page(() => import('./pages/public/EventPoster.jsx'));
 const HelpCenter = page(() => import('./pages/public/HelpCenter.jsx'));
 const Contact = page(() => import('./pages/public/Contact.jsx'));
 const Login = page(() => import('./pages/public/Login.jsx'));
@@ -104,6 +105,7 @@ export default function App() {
       <QuickSearch />
       <WelcomeTour />
       <Routes>
+        <Route path="/events/:id/poster" element={<EventPoster />} />
         {/* Public website */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
