@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { dashboardPath } from '../../utils/format.js';
 import NotificationBell from '../notifications/NotificationBell.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
+import QuickSearchButton from '../common/QuickSearchButton.jsx';
 import LanguageSwitcher from '../common/LanguageSwitcher.jsx';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import { Avatar } from '../common/Ui.jsx';
@@ -41,6 +42,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-2 md:flex">
           <LanguageSwitcher />
+          <QuickSearchButton />
           <ThemeToggle />
           {user ? (
             <>

@@ -449,6 +449,10 @@ Photos and sponsors were already supported. After an event ends, its organiser, 
 
 Questions and answers were already built; polls are new. On a published event's page an organiser, co-organiser or admin can start a poll (2 to 6 options). Students registered for the event are notified and can vote once from their phone. Results update live every few seconds for organisers; students see the numbers after voting, and everyone once the poll is closed. New tables `EventPoll` and `EventPollVote` (migration `20261209000000_event_polls`); endpoints under `/api/polls`.
 
+### Quick search and Help Center
+
+Press **Ctrl+K** (or Cmd+K, or `/`) on any page, or use the search icon in the top bar, to jump to a page in your menu or find an event by name, with keyboard navigation. A new **Help Center** (`/help`, linked in the footer and in quick search) has searchable, role-based guides for students, organisers, admins and visitors, each linking to the right page. Frontend only; no database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

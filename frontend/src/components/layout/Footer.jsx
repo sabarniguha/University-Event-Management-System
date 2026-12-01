@@ -31,6 +31,7 @@ export default function Footer() {
           <h4 className="mb-3 text-sm font-semibold text-slate-900">Company</h4>
           <ul className="space-y-2">
             <li><Link className={col} to="/about">About</Link></li>
+            <li><Link className={col} to="/help">Help Center</Link></li>
             <li><Link className={col} to="/contact">Contact</Link></li>
             <li><Link className={col} to="/register">Create an account</Link></li>
             <li><InstallButton className="text-sm text-slate-500 hover:text-brand-600 inline-flex items-center gap-1" /></li>
