@@ -67,6 +67,7 @@ export const NAV = {
     { to: '/admin/notifications', label: 'System Notifications', icon: Bell },
     { to: '/admin/payments', label: 'Payments', icon: Wallet },
     { to: '/admin/audit-logs', label: 'Audit Logs', icon: ScrollText },
+    { to: '/settings', label: 'My Settings and Notifications', icon: Settings },
     { to: '/admin/settings', label: 'Platform Settings', icon: ShieldCheck },
   ],
 };
