@@ -4,6 +4,7 @@ const prisma = require('./utils/prismaClient');
 const { ensureDefaults } = require('./utils/settings');
 const { startReminderJob } = require('./utils/reminders');
 const { startHourReminderJob } = require('./utils/reminders1h');
+const { startTextReminderJob } = require('./utils/textReminders');
 const { startRatePromptJob } = require('./utils/ratePrompts');
 const { startClaimJob } = require('./utils/waitlistClaims');
 const coOrganizers = require('./utils/coOrganizers');
@@ -26,6 +27,7 @@ const server = app.listen(PORT, () => {
   ensureDemoAccounts().catch((e) => console.error('[startup] could not create demo accounts:', e.message));
   startReminderJob();
   startHourReminderJob();
+  startTextReminderJob();
   startRatePromptJob();
   startClaimJob();
   coOrganizers.startRefresh(prisma);

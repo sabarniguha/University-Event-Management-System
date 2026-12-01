@@ -788,3 +788,15 @@ model EventPollVote {
 
   @@unique([pollId, userId])
 }
+
+// Remembers which text message reminders were sent, so each person gets each one once.
+model MessageLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  channel   String
+  refKey    String
+  ok        Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, channel, refKey])
+}

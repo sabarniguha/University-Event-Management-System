@@ -2,6 +2,7 @@ const router = require('express').Router();
 const crypto = require('crypto');
 const { sendDueReminders } = require('../utils/reminders');
 const { sendHourReminders } = require('../utils/reminders1h');
+const { sendTextReminders } = require('../utils/textReminders');
 const { sendRatePrompts } = require('../utils/ratePrompts');
 const { expireClaims } = require('../utils/waitlistClaims');
 
@@ -20,6 +21,7 @@ router.post('/reminders', async (req, res) => {
   try {
     await sendDueReminders();
     await sendHourReminders();
+    await sendTextReminders();
     await sendRatePrompts();
     await expireClaims();
     res.json({ ok: true });

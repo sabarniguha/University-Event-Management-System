@@ -461,6 +461,10 @@ After someone's first login, a short skippable tour (student, organiser or admin
 
 Every published event page has a "Printable poster with QR" link (`/events/:id/poster`): an A4 poster with the banner, date, venue, fee and a large QR code that opens the event page. Use Print or Save as PDF. Frontend only.
 
+### SMS and WhatsApp reminders
+
+Students can switch on a text message (SMS and/or WhatsApp) about an hour before events they registered for, in Settings. It uses the mobile number in their profile (Indian numbers work with or without +91). It stays off until the server has Twilio credentials: set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_SMS_FROM` (a number or a Messaging Service id starting with `MG`) and/or `TWILIO_WHATSAPP_FROM` (for example `whatsapp:+14155238886`). Each person gets each reminder once per channel (new table `MessageLog`, migration `20261210000000_message_log`). The job runs every 5 minutes and from the cron endpoint. `GET /api/messaging/status` tells the app which channels are on.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
