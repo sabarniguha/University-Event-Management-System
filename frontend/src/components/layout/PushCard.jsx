@@ -48,7 +48,14 @@ export default function PushCard() {
       toast.success('Notifications are off for this device.');
     } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
   };
-  const test = async () => { try { await api.post('/push/test'); } catch (e) { toast.error(errMsg(e)); } };
+  const test = async () => {
+    try {
+      const { data: r } = await api.post('/push/test');
+      if (r.delivered > 0) toast.success(`Sent to ${r.delivered} device${r.delivered === 1 ? '' : 's'}. A pop-up should appear in a few seconds; if not, check your system notification settings.`);
+      else if (r.devices === 0 || r.removed > 0) toast.error('This device is not registered any more. Press Turn off, then Turn on again.');
+      else toast.error(r.errors[0] || 'The test could not be sent.');
+    } catch (e) { toast.error(errMsg(e)); }
+  };
 
   return (
     <div className="card max-w-xl space-y-2">
