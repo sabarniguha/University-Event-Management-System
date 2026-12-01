@@ -6,6 +6,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import RoleProtectedRoute from './components/RoleProtectedRoute.jsx';
 import { Loader } from './components/common/Ui.jsx';
 import OfflineBanner from './components/layout/OfflineBanner.jsx';
+import QuickSearch from './components/common/QuickSearch.jsx';
 
 // Pages are loaded on demand so the first visit downloads as little as possible.
 const page = (loader) => lazy(loader);
@@ -15,6 +16,7 @@ const Explore = page(() => import('./pages/public/Explore.jsx'));
 const EventDetail = page(() => import('./pages/public/EventDetail.jsx'));
 const Categories = page(() => import('./pages/public/Categories.jsx'));
 const About = page(() => import('./pages/public/About.jsx'));
+const HelpCenter = page(() => import('./pages/public/HelpCenter.jsx'));
 const Contact = page(() => import('./pages/public/Contact.jsx'));
 const Login = page(() => import('./pages/public/Login.jsx'));
 const LoginSelection = page(() => import('./pages/public/LoginSelection.jsx'));
@@ -98,6 +100,7 @@ export default function App() {
   return (
     <Suspense fallback={<Loader />}>
       <OfflineBanner />
+      <QuickSearch />
       <Routes>
         {/* Public website */}
         <Route element={<PublicLayout />}>
@@ -107,6 +110,7 @@ export default function App() {
           <Route path="/categories" element={<Categories />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/help" element={<HelpCenter />} />
           <Route path="/login" element={<LoginSelection />} />
           <Route path="/login/:type" element={<Login />} />
           <Route path="/register" element={<Register />} />
