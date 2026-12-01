@@ -69,6 +69,8 @@ const profileSchema = z.object({
       reminders: z.boolean().optional(),
       announcements: z.boolean().optional(),
       email: z.boolean().optional(),
+      sms: z.boolean().optional(),
+      whatsapp: z.boolean().optional(),
     })
     .optional(),
 });
