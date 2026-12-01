@@ -453,6 +453,10 @@ Questions and answers were already built; polls are new. On a published event's 
 
 Press **Ctrl+K** (or Cmd+K, or `/`) on any page, or use the search icon in the top bar, to jump to a page in your menu or find an event by name, with keyboard navigation. A new **Help Center** (`/help`, linked in the footer and in quick search) has searchable, role-based guides for students, organisers, admins and visitors, each linking to the right page. Frontend only; no database change.
 
+### Welcome tour
+
+After someone's first login, a short skippable tour (student, organiser or admin version) explains the main pages and offers "Take me there" links. It is remembered per account in the browser and can be replayed from the Help Center. Frontend only.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

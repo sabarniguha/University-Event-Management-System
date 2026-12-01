@@ -7,6 +7,7 @@ import RoleProtectedRoute from './components/RoleProtectedRoute.jsx';
 import { Loader } from './components/common/Ui.jsx';
 import OfflineBanner from './components/layout/OfflineBanner.jsx';
 import QuickSearch from './components/common/QuickSearch.jsx';
+import WelcomeTour from './components/common/WelcomeTour.jsx';
 
 // Pages are loaded on demand so the first visit downloads as little as possible.
 const page = (loader) => lazy(loader);
@@ -101,6 +102,7 @@ export default function App() {
     <Suspense fallback={<Loader />}>
       <OfflineBanner />
       <QuickSearch />
+      <WelcomeTour />
       <Routes>
         {/* Public website */}
         <Route element={<PublicLayout />}>
