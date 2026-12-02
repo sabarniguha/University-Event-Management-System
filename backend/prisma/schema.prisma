@@ -209,6 +209,7 @@ model Event {
   updates EventUpdate[]
   savedBy SavedEvent[]
   polls EventPoll[]
+  draws EventDraw[]
   recap EventRecap?
 
   @@index([status, startsAt])
@@ -799,4 +800,19 @@ model MessageLog {
   createdAt DateTime @default(now())
 
   @@unique([userId, channel, refKey])
+}
+
+// A prize drawn at random from the students who were present at an event.
+model EventDraw {
+  id          Int      @id @default(autoincrement())
+  eventId     Int
+  prize       String
+  winnerId    Int
+  winnerName  String
+  drawnByName String
+  createdAt   DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, createdAt])
 }

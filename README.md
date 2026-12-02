@@ -465,6 +465,10 @@ Every published event page has a "Printable poster with QR" link (`/events/:id/p
 
 Students can switch on a text message (SMS and/or WhatsApp) about an hour before events they registered for, in Settings. It uses the mobile number in their profile (Indian numbers work with or without +91). It stays off until the server has Twilio credentials: set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `TWILIO_SMS_FROM` (a number or a Messaging Service id starting with `MG`) and/or `TWILIO_WHATSAPP_FROM` (for example `whatsapp:+14155238886`). Each person gets each reminder once per channel (new table `MessageLog`, migration `20261210000000_message_log`). The job runs every 5 minutes and from the cron endpoint. `GET /api/messaging/status` tells the app which channels are on.
 
+### Lucky draw
+
+On a published event's page, an organiser, co-organiser or admin can name a prize and press **Draw a winner**. The winner is chosen fairly at random (using the server's cryptographic random number generator) from students who were marked present and have not already won at that event. The screen shows a short name-shuffling animation (skipped for people who prefer reduced motion), the winner gets a notification, and everyone sees the winners list with shortened names. A draw can be cancelled and redrawn. New table `EventDraw` (migration `20261211000000_lucky_draw`); endpoints under `/api/draws`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
