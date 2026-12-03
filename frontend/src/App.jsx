@@ -55,6 +55,7 @@ const AdminProgress = page(() => import('./pages/admin/Progress.jsx'));
 const Recognition = page(() => import('./pages/shared/Recognition.jsx'));
 const PrizeWinners = page(() => import('./pages/shared/PrizeWinners.jsx'));
 const BestTime = page(() => import('./pages/organizer/BestTime.jsx'));
+const SavedEvents = page(() => import('./pages/student/SavedEvents.jsx'));
 const Quests = page(() => import('./pages/student/Quests.jsx'));
 const MyCalendar = page(() => import('./pages/shared/MyCalendar.jsx'));
 const AdminBudget = page(() => import('./pages/admin/AdminBudget.jsx'));
@@ -158,6 +159,7 @@ export default function App() {
               <Route path="/student/progress" element={<StudentProgress />} />
               <Route path="/student/calendar" element={<MyCalendar />} />
               <Route path="/student/quests" element={<Quests />} />
+              <Route path="/student/saved" element={<SavedEvents />} />
               <Route path="/student/volunteer/certificate" element={<VolunteerCertificate />} />
               <Route path="/student/certificates/:certificateId" element={<CertificateView />} />
             </Route>

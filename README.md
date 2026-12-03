@@ -503,6 +503,10 @@ Lucky-draw prizes a student has won are now listed on their **My profile** page 
 
 Everyone sees winners with a shortened name ("Asha R."). The winner's full name, email, phone, department and student ID are visible only to **admins** (for every draw) and to **the organiser who ran that draw**; other organisers, including co-organisers who did not run it, cannot see them, and only those same people can cancel a draw. The new **Prize Winners** page (`/organizer/prizes`, `/admin/prizes`) lists them with search; admins also see who issued each draw. Draws made before this change have no recorded issuer, so the event's own organiser is treated as the issuer. New column `EventDraw.drawnById` (migration `20261214000000_draw_issuer`); endpoint `GET /api/draws/winners`.
 
+### Saved events list
+
+Saved events now have their own **Saved Events** page in the student menu (`/student/saved`), and the same list appears under the calendar on My Calendar, each with a button to remove it. Uses the existing `GET /api/saved`. No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
