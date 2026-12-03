@@ -483,6 +483,10 @@ Once a student is registered for an upcoming event, a "Going with friends" box o
 
 Also fixed in the lucky draw: the random winner is now picked once (it was being re-picked for each student while searching, which could occasionally make a draw fail).
 
+### Weekly digest
+
+In Settings, anyone can switch on **Weekly digest**. From Monday 8 am India time they get "Your week on campus": the events in the next 7 days, with the ones they registered for first. It arrives as an in-app notification (and a browser pop-up when push is on), and also by email when SMTP is configured. Each person gets it once per week, and only if they opted in (`notificationPrefs.digest`). The job checks every 30 minutes and also runs from the cron endpoint. No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
