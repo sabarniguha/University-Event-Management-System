@@ -70,8 +70,9 @@ export default function EventLuckyDraw({ eventId }) {
           {draws.map((d) => (
             <li key={d.id} className={`flex items-center justify-between gap-3 py-2 text-sm ${d.isMe ? 'font-semibold text-pink-600' : 'text-slate-700'}`}>
               <span className="flex items-center gap-2">{d.isMe ? <PartyPopper className="h-4 w-4" /> : <Gift className="h-4 w-4 text-slate-400" />} {d.prize}</span>
-              <span className="flex items-center gap-2">{d.winner}{d.isMe && ' (that is you!)'}
-                {canManage && <button onClick={() => cancel(d.id)} className="rounded p-1 text-slate-400 hover:bg-slate-100" aria-label={`Cancel draw for ${d.prize}`}><Trash2 className="h-3.5 w-3.5" /></button>}
+              <span className="flex items-center gap-2 text-right">
+                {d.detail ? <span>{d.detail.name}<span className="block text-xs font-normal text-slate-500">{[d.detail.email, d.detail.department, d.detail.studentId].filter(Boolean).join(' · ')}</span></span> : d.winner}{d.isMe && ' (that is you!)'}
+                {d.canSee && <button onClick={() => cancel(d.id)} className="rounded p-1 text-slate-400 hover:bg-slate-100" aria-label={`Cancel draw for ${d.prize}`}><Trash2 className="h-3.5 w-3.5" /></button>}
               </span>
             </li>
           ))}
