@@ -1,6 +1,6 @@
 import {
   Award, BarChart3, TrendingUp, Bell, CalendarDays, CheckCircle2, ClipboardList, History, LayoutDashboard,
-  Megaphone, PlusCircle, QrCode, ScanLine, ScrollText, Search, Settings, ShieldCheck, Star, Tag, Ticket, Trophy, User, UserCheck, UserCog, Users, Wallet, FileText, Lightbulb, Target } from 'lucide-react';
+  Megaphone, PlusCircle, QrCode, ScanLine, ScrollText, Search, Settings, ShieldCheck, Star, Tag, Ticket, Trophy, User, UserCheck, UserCog, Users, Wallet, FileText, Lightbulb, Target, Gift } from 'lucide-react';
 
 // One list per role. Every entry points at a real page (see App.jsx).
 export const NAV = {
@@ -41,6 +41,7 @@ export const NAV = {
     { to: '/organizer/recognition', label: 'Badges and Leaderboard', icon: Trophy },
     { to: '/organizer/calendar', label: 'Campus Calendar', icon: CalendarDays },
     { to: '/organizer/best-time', label: 'Best Time to Host', icon: Lightbulb },
+    { to: '/organizer/prizes', label: 'Prize Winners', icon: Gift },
     { to: '/organizer/reports', label: 'Reports (PDF)', icon: FileText },
     { to: '/announcements', label: 'Announcements', icon: Megaphone },
     { to: '/notifications', label: 'Notifications', icon: Bell },
@@ -63,6 +64,7 @@ export const NAV = {
     { to: '/admin/recognition', label: 'Badges and Leaderboard', icon: Trophy },
     { to: '/admin/calendar', label: 'Campus Calendar', icon: CalendarDays },
     { to: '/admin/best-time', label: 'Best Time to Host', icon: Lightbulb },
+    { to: '/admin/prizes', label: 'Prize Winners', icon: Gift },
     { to: '/admin/ratings', label: 'Event Ratings', icon: Star },
     { to: '/admin/budget', label: 'Event Budgets', icon: Wallet },
     { to: '/admin/reports', label: 'Reports (PDF)', icon: FileText },

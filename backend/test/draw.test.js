@@ -8,9 +8,10 @@ let won = []; const created = []; let present = [{ user: { id: 1, name: 'Asha Ra
 stub('utils/prismaClient.js', {
   event: { findUnique: async () => ({ id: 1, status: 'PUBLISHED', organizerId: 9 }) },
   registration: { findMany: async (a) => { assert.deepStrictEqual(a.where.attendance, { is: { status: 'PRESENT' } }); return present; } },
+  user: { findMany: async () => [{ id: 1, name: 'Asha Rao', email: 'asha@uni.edu', department: 'CSE', studentId: 'S1' }] },
   eventDraw: { findMany: async () => won, count: async () => won.length, create: async (a) => { const r = { id: 7, ...a.data }; created.push(r); return r; } },
 });
-stub('utils/access.js', { canManageEvent: (u, e) => u.role === 'ADMIN' || u.id === e.organizerId, loadManagedEvent: async () => ({ id: 1, title: 'Fest', status: 'PUBLISHED' }) });
+stub('utils/access.js', { canManageEvent: (u, e) => u.role === 'ADMIN' || u.id === e.organizerId, loadManagedEvent: async () => ({ id: 1, title: 'Fest', status: 'PUBLISHED', organizerId: 9 }) });
 stub('utils/notify.js', { notify: async () => {} });
 stub('utils/audit.js', { audit: async () => {} });
 const D = require(R('utils/draw.js'));
@@ -48,4 +49,46 @@ test('my prizes lists only what I won, newest first, with the event name', async
   const r = await call(C.mine, { user: { id: 5, role: 'STUDENT' } });
   assert.deepStrictEqual(where, { winnerId: 5 });
   assert.deepStrictEqual(r.prizes.map((p) => [p.prize, p.eventTitle]), [['Cap', 'Fest']]);
+});
+
+test('winner details: admins see all, only the issuing organiser sees theirs, other organisers and students see a short name', async () => {
+  const prisma = require(R('utils/prismaClient.js'));
+  prisma.eventDraw.findMany = async () => [
+    { id: 1, prize: 'Cap', winnerId: 1, winnerName: 'Asha Rao', drawnById: 9, createdAt: new Date(0) },
+    { id: 2, prize: 'Mug', winnerId: 1, winnerName: 'Asha Rao', drawnById: 20, createdAt: new Date(0) },
+    { id: 3, prize: 'Old', winnerId: 1, winnerName: 'Asha Rao', drawnById: null, createdAt: new Date(0) },
+  ];
+  const ids = (r) => r.draws.filter((d) => d.detail).map((d) => d.id);
+  const asOrg = await call(C.list, { params: { eventId: '1' }, user: { id: 9, role: 'ORGANIZER' } }); // event organiser id is 9
+  assert.deepStrictEqual(ids(asOrg), [1, 3]); // issued by me, plus an old draw from my own event; not the co-organiser's
+  assert.deepStrictEqual(asOrg.draws[0].detail, { name: 'Asha Rao', email: 'asha@uni.edu', department: 'CSE', studentId: 'S1' });
+  const asOther = await call(C.list, { params: { eventId: '1' }, user: { id: 20, role: 'ORGANIZER' } });
+  assert.deepStrictEqual(ids(asOther), [2]);
+  const asAdmin = await call(C.list, { params: { eventId: '1' }, user: { id: 1, role: 'ADMIN' } });
+  assert.deepStrictEqual(ids(asAdmin), [1, 2, 3]);
+  const anon = await call(C.list, { params: { eventId: '1' } });
+  assert.deepStrictEqual(ids(anon), []);
+  assert.strictEqual(anon.draws[0].winner, 'Asha R.');
+});
+
+test('the winners list is scoped: admins get every draw, organisers only their own', async () => {
+  const prisma = require(R('utils/prismaClient.js'));
+  const wheres = [];
+  prisma.eventDraw.findMany = async (a) => { wheres.push(a.where); return [{ id: 1, prize: 'Cap', winnerId: 1, winnerName: 'Asha Rao', drawnByName: 'Org', createdAt: new Date(0), event: { id: 1, title: 'Fest' } }]; };
+  prisma.user.findMany = async () => [{ id: 1, name: 'Asha Rao', email: 'asha@uni.edu', phone: '99', department: 'CSE', studentId: 'S1' }];
+  const a = await call(C.winners, { user: { id: 1, role: 'ADMIN' } });
+  const o = await call(C.winners, { user: { id: 9, role: 'ORGANIZER' } });
+  assert.deepStrictEqual(wheres[0], {});
+  assert.deepStrictEqual(wheres[1], { OR: [{ drawnById: 9 }, { drawnById: null, event: { organizerId: 9 } }] });
+  assert.strictEqual(a.winners[0].issuedBy, 'Org');
+  assert.strictEqual(o.winners[0].issuedBy, null);
+  assert.strictEqual(o.winners[0].email, 'asha@uni.edu');
+});
+
+test('only the issuer or an admin can cancel a draw', async () => {
+  const prisma = require(R('utils/prismaClient.js'));
+  prisma.eventDraw.findUnique = async () => ({ id: 2, eventId: 1, drawnById: 20 });
+  prisma.eventDraw.delete = async () => ({});
+  await assert.rejects(call(C.remove, { params: { id: '2' }, user: { id: 9, role: 'ORGANIZER' } }), (e) => status(e) === 403);
+  assert.deepStrictEqual(await call(C.remove, { params: { id: '2' }, user: { id: 20, role: 'ORGANIZER' } }), { ok: true });
 });

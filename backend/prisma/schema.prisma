@@ -812,6 +812,7 @@ model EventDraw {
   winnerId    Int
   winnerName  String
   drawnByName String
+  drawnById   Int?
   createdAt   DateTime @default(now())
 
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)

@@ -13,4 +13,14 @@ function shuffled(items, max = 20, rnd = (n) => crypto.randomInt(n)) {
   return a.slice(0, max);
 }
 
-module.exports = { pickWinner, shuffled };
+// Who may see a draw's winner details (full name, email, department) and cancel it: admins, and the person who issued the draw.
+// Older draws saved before this rule have no recorded issuer; for those, the event's own organiser counts as the issuer.
+function canSeeDraw(user, draw, event) {
+  if (!user) return false;
+  if (user.role === 'ADMIN') return true;
+  if (user.role !== 'ORGANIZER') return false;
+  if (draw.drawnById) return draw.drawnById === user.id;
+  return Boolean(event) && event.organizerId === user.id;
+}
+
+module.exports = { pickWinner, shuffled, canSeeDraw };
