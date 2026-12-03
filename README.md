@@ -487,6 +487,10 @@ Also fixed in the lucky draw: the random winner is now picked once (it was being
 
 In Settings, anyone can switch on **Weekly digest**. From Monday 8 am India time they get "Your week on campus": the events in the next 7 days, with the ones they registered for first. It arrives as an in-app notification (and a browser pop-up when push is on), and also by email when SMTP is configured. Each person gets it once per week, and only if they opted in (`notificationPrefs.digest`). The job checks every 30 minutes and also runs from the cron endpoint. No database change.
 
+### What to bring checklist
+
+An organiser, co-organiser or admin can add a "What to bring" checklist (up to 15 items, one per line) from the event page. Registered students are notified the first time a list appears, then see the list on the event page and tick items off for themselves (ticks are private to each student). Editing the list keeps ticks on items whose wording did not change. New tables `EventChecklistItem` and `EventChecklistTick` (migration `20261213000000_event_checklist`); endpoints under `/api/checklist`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
