@@ -70,6 +70,7 @@ const profileSchema = z.object({
       announcements: z.boolean().optional(),
       email: z.boolean().optional(),
       sms: z.boolean().optional(),
+      digest: z.boolean().optional(),
       whatsapp: z.boolean().optional(),
     })
     .optional(),
