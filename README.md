@@ -473,6 +473,10 @@ On a published event's page, an organiser, co-organiser or admin can name a priz
 
 Organisers and admins get a **Best Time to Host** page. It looks at published events from the last 12 months (optionally one category) and shows which weekday and time of day brought the most registrations and the best show-up rate, with charts, plus the top three dates in the next four weeks, which favour strong weekdays and avoid days that already have events. Days or times with fewer than two past events are not ranked. Times are India time. Endpoint `GET /api/planner/best-time?category=`. No database change.
 
+### Weekly quests
+
+Students get a **Weekly Quests** page with five small goals each week (Monday to Sunday, India time): register for an event, attend 2 events, attend events in 2 categories, rate an event, and save an event. Finishing any 3 wins the week, and winning weeks in a row builds a streak shown with the last three weeks. Everything is worked out from the student's real activity, so nothing is stored. Endpoint `GET /api/quests`. No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
