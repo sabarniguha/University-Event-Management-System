@@ -210,6 +210,7 @@ model Event {
   savedBy SavedEvent[]
   polls EventPoll[]
   draws EventDraw[]
+  invites EventInvite[]
   recap EventRecap?
 
   @@index([status, startsAt])
@@ -815,4 +816,18 @@ model EventDraw {
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@index([eventId, createdAt])
+}
+
+// One student inviting another to an event ("going with friends").
+model EventInvite {
+  id        Int      @id @default(autoincrement())
+  eventId   Int
+  inviterId Int
+  inviteeId Int
+  createdAt DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, inviterId, inviteeId])
+  @@index([eventId, inviteeId])
 }
