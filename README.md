@@ -469,6 +469,10 @@ Students can switch on a text message (SMS and/or WhatsApp) about an hour before
 
 On a published event's page, an organiser, co-organiser or admin can name a prize and press **Draw a winner**. The winner is chosen fairly at random (using the server's cryptographic random number generator) from students who were marked present and have not already won at that event. The screen shows a short name-shuffling animation (skipped for people who prefer reduced motion), the winner gets a notification, and everyone sees the winners list with shortened names. A draw can be cancelled and redrawn. New table `EventDraw` (migration `20261211000000_lucky_draw`); endpoints under `/api/draws`.
 
+### Best time to host
+
+Organisers and admins get a **Best Time to Host** page. It looks at published events from the last 12 months (optionally one category) and shows which weekday and time of day brought the most registrations and the best show-up rate, with charts, plus the top three dates in the next four weeks, which favour strong weekdays and avoid days that already have events. Days or times with fewer than two past events are not ranked. Times are India time. Endpoint `GET /api/planner/best-time?category=`. No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

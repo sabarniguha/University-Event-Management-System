@@ -53,6 +53,7 @@ const StudentProgress = page(() => import('./pages/student/Progress.jsx'));
 const OrganizerProgress = page(() => import('./pages/organizer/Progress.jsx'));
 const AdminProgress = page(() => import('./pages/admin/Progress.jsx'));
 const Recognition = page(() => import('./pages/shared/Recognition.jsx'));
+const BestTime = page(() => import('./pages/organizer/BestTime.jsx'));
 const MyCalendar = page(() => import('./pages/shared/MyCalendar.jsx'));
 const AdminBudget = page(() => import('./pages/admin/AdminBudget.jsx'));
 const VolunteerCertificate = page(() => import('./pages/student/VolunteerCertificate.jsx'));
@@ -190,6 +191,8 @@ export default function App() {
               <Route path="/organizer/analytics" element={<OrganizerAnalytics />} />
               <Route path="/organizer/progress" element={<OrganizerProgress />} />
               <Route path="/organizer/calendar" element={<MyCalendar />} />
+              <Route path="/organizer/best-time" element={<BestTime />} />
+              <Route path="/admin/best-time" element={<BestTime />} />
               <Route path="/organizer/recognition" element={<Recognition />} />
               <Route path="/organizer/reports" element={<ReportsPage />} />
               <Route path="/organizer/reports/event/:id" element={<EventReportPage />} />
