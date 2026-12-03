@@ -7,6 +7,7 @@ import { useToast } from '../../context/ToastContext.jsx';
 import DashboardShell from '../../components/DashboardShell.jsx';
 import { Avatar, Badge, ErrorBox } from '../../components/common/Ui.jsx';
 import { DEPARTMENTS, errMsg } from '../../utils/format.js';
+import PrizesWon from '../../components/events/PrizesWon.jsx';
 
 export default function Profile() {
   const { user, setUser } = useAuth();
@@ -118,6 +119,7 @@ export default function Profile() {
           <button className="btn-primary" disabled={busy}>{busy ? 'Saving...' : 'Save changes'}</button>
         </div>
       </form>
+      <PrizesWon />
     </DashboardShell>
   );
 }
