@@ -477,6 +477,12 @@ Organisers and admins get a **Best Time to Host** page. It looks at published ev
 
 Students get a **Weekly Quests** page with five small goals each week (Monday to Sunday, India time): register for an event, attend 2 events, attend events in 2 categories, rate an event, and save an event. Finishing any 3 wins the week, and winning weeks in a row builds a streak shown with the last three weeks. Everything is worked out from the student's real activity, so nothing is stored. Endpoint `GET /api/quests`. No database change.
 
+### Going with friends
+
+Once a student is registered for an upcoming event, a "Going with friends" box on the event page lets them invite up to 10 friends by college email. The friend gets a notification linking to the event; if they register, the inviter sees "Going with you". Invited students also see a "Raj invited you" banner. The answer to an invite is the same whether or not the email belongs to a student, so nobody can use it to look up accounts. New table `EventInvite` (migration `20261212000000_event_invites`); endpoints under `/api/invites`.
+
+Also fixed in the lucky draw: the random winner is now picked once (it was being re-picked for each student while searching, which could occasionally make a draw fail).
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

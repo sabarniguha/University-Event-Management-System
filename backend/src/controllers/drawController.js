@@ -49,7 +49,8 @@ const draw = asyncHandler(async (req, res) => {
   if ((await prisma.eventDraw.count({ where: { eventId } })) >= MAX_DRAWS) throw new HttpError(400, `One event can have at most ${MAX_DRAWS} draws`);
   const pool = await eligible(eventId);
   if (pool.length === 0) throw new HttpError(400, 'No one is eligible yet. Students must be marked present, and each can win once per event.');
-  const winner = pool.find((u) => u.id === pickWinner(pool.map((p) => p.id)));
+  const winnerId = pickWinner(pool.map((p) => p.id)); // pick once
+  const winner = pool.find((u) => u.id === winnerId);
   const row = await prisma.eventDraw.create({ data: { eventId, prize: clean(prize), winnerId: winner.id, winnerName: winner.name, drawnByName: req.user.name || 'Organiser' } });
   await notify(prisma, [winner.id], { title: 'You won a prize!', message: `You won "${row.prize}" in the lucky draw at ${event.title}. Show this to the organiser.`, link: `/events/${eventId}`, type: 'EVENT', refKey: `draw:${row.id}` });
   await audit(req, 'event.draw', 'Event', eventId, { drawId: row.id });
