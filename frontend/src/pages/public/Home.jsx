@@ -13,6 +13,7 @@ import { errMsg } from '../../utils/format.js';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import PublicAssistantWidget from '../../components/assistant/PublicAssistantWidget.jsx';
 import HomeSpotlight from '../../components/events/HomeSpotlight.jsx';
+import MoreFaqs from '../../components/events/MoreFaqs.jsx';
 import RecentHighlights from '../../components/events/RecentHighlights.jsx';
 import CampusLocation from '../../components/events/CampusLocation.jsx';
 
@@ -276,6 +277,7 @@ export default function Home() {
             </div>
           ))}
         </div>
+        <MoreFaqs />
       </Section>
 
       <PublicAssistantWidget />

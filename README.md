@@ -491,6 +491,10 @@ In Settings, anyone can switch on **Weekly digest**. From Monday 8 am India time
 
 An organiser, co-organiser or admin can add a "What to bring" checklist (up to 15 items, one per line) from the event page. Registered students are notified the first time a list appears, then see the list on the event page and tick items off for themselves (ticks are private to each student). Editing the list keeps ticks on items whose wording did not change. New tables `EventChecklistItem` and `EventChecklistTick` (migration `20261213000000_event_checklist`); endpoints under `/api/checklist`.
 
+### More FAQs on the home page
+
+Under the original five questions, the home page now has about 30 more common questions and answers in five topics (registration and tickets, payments and refunds, certificates and points, organisers, account and privacy), with topic tabs and a search box that looks through all of them. Frontend only; the original questions are unchanged.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
