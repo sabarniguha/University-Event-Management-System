@@ -211,6 +211,7 @@ model Event {
   polls EventPoll[]
   draws EventDraw[]
   invites EventInvite[]
+  checklist EventChecklistItem[]
   recap EventRecap?
 
   @@index([status, startsAt])
@@ -830,4 +831,29 @@ model EventInvite {
 
   @@unique([eventId, inviterId, inviteeId])
   @@index([eventId, inviteeId])
+}
+
+// One line of the "what to bring" checklist an organiser sets for an event.
+model EventChecklistItem {
+  id       Int    @id @default(autoincrement())
+  eventId  Int
+  text     String
+  position Int    @default(0)
+
+  event Event                @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticks EventChecklistTick[]
+
+  @@index([eventId, position])
+}
+
+// A student ticking an item off for themselves.
+model EventChecklistTick {
+  id        Int      @id @default(autoincrement())
+  itemId    Int
+  userId    Int
+  createdAt DateTime @default(now())
+
+  item EventChecklistItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, userId])
 }

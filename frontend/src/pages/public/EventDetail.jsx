@@ -7,6 +7,7 @@ import EventQA from '../../components/events/EventQA.jsx';
 import EventUpdatesTimeline from '../../components/events/EventUpdatesTimeline.jsx';
 import PromoBox from '../../components/events/PromoBox.jsx';
 import FollowButton from '../../components/events/FollowButton.jsx';
+import EventChecklist from '../../components/events/EventChecklist.jsx';
 import EventFriends from '../../components/events/EventFriends.jsx';
 import EventLuckyDraw from '../../components/events/EventLuckyDraw.jsx';
 import EventPolls from '../../components/events/EventPolls.jsx';
@@ -310,6 +311,8 @@ export default function EventDetail() {
           )}
 
           {published && <EventUpdatesTimeline eventId={event.id} />}
+
+          {published && <EventChecklist eventId={event.id} />}
 
           {published && <EventFriends eventId={event.id} />}
 
