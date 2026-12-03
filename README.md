@@ -495,6 +495,10 @@ An organiser, co-organiser or admin can add a "What to bring" checklist (up to 1
 
 Under the original five questions, the home page now has about 30 more common questions and answers in five topics (registration and tickets, payments and refunds, certificates and points, organisers, account and privacy), with topic tabs and a search box that looks through all of them. Frontend only; the original questions are unchanged.
 
+### Prizes on the student profile
+
+Lucky-draw prizes a student has won are now listed on their **My profile** page ("Prizes I have won"), with the event and date, so they can show it to the organiser to collect. Endpoint `GET /api/draws/mine`. No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

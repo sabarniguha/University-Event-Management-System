@@ -72,4 +72,13 @@ const remove = asyncHandler(async (req, res) => {
   res.json({ ok: true });
 });
 
-module.exports = { list, draw, remove };
+// GET /api/draws/mine  (students) - the prizes I have won, newest first
+const mine = asyncHandler(async (req, res) => {
+  const rows = await prisma.eventDraw.findMany({
+    where: { winnerId: req.user.id }, orderBy: { createdAt: 'desc' }, take: 100,
+    select: { id: true, prize: true, createdAt: true, event: { select: { id: true, title: true, startsAt: true } } },
+  });
+  res.json({ prizes: rows.map((r) => ({ id: r.id, prize: r.prize, wonAt: r.createdAt, eventId: r.event.id, eventTitle: r.event.title })) });
+});
+
+module.exports = { list, draw, remove, mine };

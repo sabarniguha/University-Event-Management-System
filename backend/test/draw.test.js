@@ -40,3 +40,12 @@ test('no eligible students and a missing prize name are refused', async () => {
   present = [{ user: { id: 2, name: 'Raj Roy' } }];
   await assert.rejects(call(C.draw, { params: { eventId: '1' }, user: { id: 9, role: 'ORGANIZER' }, body: { prize: '' } }), (e) => e.name === 'ZodError');
 });
+
+test('my prizes lists only what I won, newest first, with the event name', async () => {
+  const prisma = require(R('utils/prismaClient.js'));
+  let where = null;
+  prisma.eventDraw.findMany = async (a) => { where = a.where; return [{ id: 4, prize: 'Cap', createdAt: new Date(0), event: { id: 1, title: 'Fest', startsAt: new Date(0) } }]; };
+  const r = await call(C.mine, { user: { id: 5, role: 'STUDENT' } });
+  assert.deepStrictEqual(where, { winnerId: 5 });
+  assert.deepStrictEqual(r.prizes.map((p) => [p.prize, p.eventTitle]), [['Cap', 'Fest']]);
+});
