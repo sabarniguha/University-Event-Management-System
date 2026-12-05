@@ -6,6 +6,7 @@ import BarChart from '../../components/BarChart.jsx';
 import StarRating from '../../components/StarRating.jsx';
 import { EmptyState, ErrorBox, Loader } from '../../components/Ui.jsx';
 import { errMsg, fmtDate } from '../../utils/format.js';
+import FeedbackSummary from '../../components/events/FeedbackSummary.jsx';
 
 export default function EventFeedback() {
   const { id } = useParams();
@@ -52,6 +53,8 @@ export default function EventFeedback() {
         data={[5, 4, 3, 2, 1].map((n) => ({ label: `${n} star${n === 1 ? '' : 's'}`, count: summary.distribution.find((d) => d.rating === n).count }))}
         emptyText="No ratings yet."
       />
+
+      {feedback.some((f) => f.comment && f.comment.trim()) && <FeedbackSummary eventId={id} />}
 
       {feedback.length === 0 ? (
         <EmptyState>No feedback has been submitted yet.</EmptyState>
