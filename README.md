@@ -511,6 +511,10 @@ Saved events now have their own **Saved Events** page in the student menu (`/stu
 
 A new accessibility icon in the top bar (public pages and dashboards) opens a small panel with text size (normal, large, extra large), higher contrast, underlined links, an easier-to-read font with more spacing, and reduced animations. Choices are saved on the device and applied as soon as the app loads. Frontend only.
 
+### Feedback summary ("What students said")
+
+Each event's feedback page now starts with a short summary of the written comments: what people liked, what they disliked or found confusing, and a few suggestions. It uses the same Groq key as the other AI features (only comment text and ratings are sent, never names) and falls back to a plain summary (tone split, most mentioned words, a low-rated comment) when no key is set. Visible to the event's organiser, co-organisers and admins. Endpoint `GET /api/feedback-summary/event/:eventId` (40 per hour per user). No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
