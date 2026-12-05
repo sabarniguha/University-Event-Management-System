@@ -8,6 +8,7 @@ import Sidebar from '../navigation/Sidebar.jsx';
 import NotificationBell from '../notifications/NotificationBell.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 import QuickSearchButton from '../common/QuickSearchButton.jsx';
+import AccessibilityMenu from '../common/AccessibilityMenu.jsx';
 import LanguageSwitcher from '../common/LanguageSwitcher.jsx';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import VerifyEmailBanner from './VerifyEmailBanner.jsx';
@@ -65,6 +66,7 @@ export default function DashboardLayout() {
         <div className="flex items-center gap-1">
           <LanguageSwitcher />
           <QuickSearchButton />
+          <AccessibilityMenu />
           <ThemeToggle />
           <NotificationBell />
           <button

@@ -8,6 +8,7 @@ import { Loader } from './components/common/Ui.jsx';
 import OfflineBanner from './components/layout/OfflineBanner.jsx';
 import QuickSearch from './components/common/QuickSearch.jsx';
 import WelcomeTour from './components/common/WelcomeTour.jsx';
+import { AccessibilityApplier } from './components/common/AccessibilityMenu.jsx';
 
 // Pages are loaded on demand so the first visit downloads as little as possible.
 const page = (loader) => lazy(loader);
@@ -108,6 +109,7 @@ export default function App() {
       <OfflineBanner />
       <QuickSearch />
       <WelcomeTour />
+      <AccessibilityApplier />
       <Routes>
         <Route path="/events/:id/poster" element={<EventPoster />} />
         {/* Public website */}

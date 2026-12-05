@@ -79,3 +79,18 @@
 @media print {
   body { background: #fff !important; }
 }
+
+/* Accessibility options (Accessibility menu in the top bar). Every rule only applies when its class is on <html>. */
+html.a11y-text-large { font-size: 112.5%; }
+html.a11y-text-xlarge { font-size: 125%; }
+html.a11y-contrast:not(.dark) {
+  --slate-400: 71 85 105; --slate-500: 51 65 85; --slate-600: 30 41 59; --slate-700: 15 23 42;
+  --slate-200: 148 163 184; --slate-300: 100 116 139;
+}
+html.a11y-links a:not([class*="btn"]) { text-decoration: underline; text-underline-offset: 3px; }
+html.a11y-readable body, html.a11y-readable button, html.a11y-readable input, html.a11y-readable select, html.a11y-readable textarea {
+  font-family: Verdana, Tahoma, 'Trebuchet MS', sans-serif; letter-spacing: 0.02em; word-spacing: 0.08em; line-height: 1.7;
+}
+html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+}
