@@ -507,6 +507,10 @@ Everyone sees winners with a shortened name ("Asha R."). The winner's full name,
 
 Saved events now have their own **Saved Events** page in the student menu (`/student/saved`), and the same list appears under the calendar on My Calendar, each with a button to remove it. Uses the existing `GET /api/saved`. No database change.
 
+### Accessibility options
+
+A new accessibility icon in the top bar (public pages and dashboards) opens a small panel with text size (normal, large, extra large), higher contrast, underlined links, an easier-to-read font with more spacing, and reduced animations. Choices are saved on the device and applied as soon as the app loads. Frontend only.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
