@@ -523,6 +523,10 @@ On My Calendar, students can get a personal calendar link and add it once to Goo
 
 On a student's own certificate page there is now an **Add to LinkedIn** button that opens LinkedIn's "add certification" form already filled in (name, issuer, date, verification link and certificate ID), and a **Copy link** button for the public verification link. Not shown for revoked certificates. Frontend only.
 
+### Report an issue (safety box)
+
+Students and organisers get **Report an Issue** in the menu. They pick a category (safety, harassment, venue, organisation, payment, app problem, other), describe what happened, optionally add a location, and can tick **do not show my name to the admins**. Admins are notified at once (safety and harassment reports are marked urgent and float to the top) and triage them on **Issue Reports**: mark in review, resolved or dismissed, and leave a reply. The sender is notified of every update and sees the progress under My reports. Anonymous reports never show the sender to admins (the link is kept only so the sender can follow their own report). Limited to 15 reports per hour per person. New table `IssueReport`, migration `20261215000000_issue_reports`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
