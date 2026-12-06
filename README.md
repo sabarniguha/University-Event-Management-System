@@ -515,6 +515,10 @@ A new accessibility icon in the top bar (public pages and dashboards) opens a sm
 
 Each event's feedback page now starts with a short summary of the written comments: what people liked, what they disliked or found confusing, and a few suggestions. It uses the same Groq key as the other AI features (only comment text and ratings are sent, never names) and falls back to a plain summary (tone split, most mentioned words, a low-rated comment) when no key is set. Visible to the event's organiser, co-organisers and admins. Endpoint `GET /api/feedback-summary/event/:eventId` (40 per hour per user). No database change.
 
+### Personal calendar feed
+
+On My Calendar, students can get a personal calendar link and add it once to Google, Apple or Outlook calendar; every event they register for then appears there with a reminder an hour before, and the calendar app keeps it up to date. The link is `/api/calendar-feed/<id>.<signature>.ics`; the signature uses the server secret and part of the account's password hash, so changing the password invalidates the link, and nothing is stored. Only registered events of published events are included. No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
