@@ -519,6 +519,10 @@ Each event's feedback page now starts with a short summary of the written commen
 
 On My Calendar, students can get a personal calendar link and add it once to Google, Apple or Outlook calendar; every event they register for then appears there with a reminder an hour before, and the calendar app keeps it up to date. The link is `/api/calendar-feed/<id>.<signature>.ics`; the signature uses the server secret and part of the account's password hash, so changing the password invalidates the link, and nothing is stored. Only registered events of published events are included. No database change.
 
+### Add a certificate to LinkedIn
+
+On a student's own certificate page there is now an **Add to LinkedIn** button that opens LinkedIn's "add certification" form already filled in (name, issuer, date, verification link and certificate ID), and a **Copy link** button for the public verification link. Not shown for revoked certificates. Frontend only.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
