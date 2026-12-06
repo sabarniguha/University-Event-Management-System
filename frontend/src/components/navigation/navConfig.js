@@ -1,6 +1,6 @@
 import {
   Award, BarChart3, TrendingUp, Bell, CalendarDays, CheckCircle2, ClipboardList, History, LayoutDashboard,
-  Megaphone, PlusCircle, QrCode, ScanLine, ScrollText, Search, Settings, ShieldCheck, Star, Tag, Ticket, Trophy, User, UserCheck, UserCog, Users, Wallet, FileText, Lightbulb, Target, Gift, Bookmark } from 'lucide-react';
+  Megaphone, PlusCircle, QrCode, ScanLine, ScrollText, Search, Settings, ShieldCheck, Star, Tag, Ticket, Trophy, User, UserCheck, UserCog, Users, Wallet, FileText, Lightbulb, Target, Gift, Bookmark, ShieldAlert } from 'lucide-react';
 
 // One list per role. Every entry points at a real page (see App.jsx).
 export const NAV = {
@@ -24,6 +24,7 @@ export const NAV = {
     { to: '/student/transcript', label: 'Activity Transcript', icon: FileText },
     { to: '/notifications', label: 'Notifications', icon: Bell },
     { to: '/profile', label: 'My Profile', icon: User },
+    { to: '/report-issue', label: 'Report an Issue', icon: ShieldAlert },
     { to: '/settings', label: 'Settings', icon: Settings },
   ],
   ORGANIZER: [
@@ -47,6 +48,7 @@ export const NAV = {
     { to: '/announcements', label: 'Announcements', icon: Megaphone },
     { to: '/notifications', label: 'Notifications', icon: Bell },
     { to: '/profile', label: 'Profile', icon: User },
+    { to: '/report-issue', label: 'Report an Issue', icon: ShieldAlert },
     { to: '/settings', label: 'Settings', icon: Settings },
   ],
   ADMIN: [
@@ -66,6 +68,7 @@ export const NAV = {
     { to: '/admin/calendar', label: 'Campus Calendar', icon: CalendarDays },
     { to: '/admin/best-time', label: 'Best Time to Host', icon: Lightbulb },
     { to: '/admin/prizes', label: 'Prize Winners', icon: Gift },
+    { to: '/admin/issues', label: 'Issue Reports', icon: ShieldAlert },
     { to: '/admin/ratings', label: 'Event Ratings', icon: Star },
     { to: '/admin/budget', label: 'Event Budgets', icon: Wallet },
     { to: '/admin/reports', label: 'Reports (PDF)', icon: FileText },

@@ -138,6 +138,7 @@ model User {
   coOrganizing EventCoOrganizer[]
   savedEvents SavedEvent[]
   pollVotes EventPollVote[]
+  issueReports IssueReport[]
   eventSeries EventSeries[]
 
   @@index([role])
@@ -218,6 +219,7 @@ model Event {
   @@index([organizerId])
   @@index([seriesId])
   @@index([category])
+  issueReports IssueReport[]
 }
 
 model Registration {
@@ -857,4 +859,26 @@ model EventChecklistTick {
   item EventChecklistItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
 
   @@unique([itemId, userId])
+}
+
+model IssueReport {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  category   String
+  subject    String
+  details    String
+  location   String?
+  eventId    Int?
+  anonymous  Boolean   @default(false)
+  status     String    @default("OPEN")
+  adminNote  String?
+  resolvedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @default(now()) @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event? @relation(fields: [eventId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([status, createdAt])
 }
