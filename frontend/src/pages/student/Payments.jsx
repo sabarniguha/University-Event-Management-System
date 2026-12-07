@@ -10,7 +10,8 @@ import RefundRequestBox from '../../components/layout/RefundRequestBox.jsx';
 export default function StudentPayments() {
   const { data, loading, error, reload } = useFetch('/payments/mine');
   const all = data?.payments || [];
-  const pending = all.filter((p) => p.status === 'CREATED');
+  // An unfinished attempt is not shown once a later payment for the same event went through.
+  const pending = all.filter((p) => p.status === 'CREATED' && !all.some((q) => q.status !== 'CREATED' && q.status !== 'FAILED' && q.event.id === p.event.id && new Date(q.createdAt) > new Date(p.createdAt)));
   const list = all.filter((p) => p.status !== 'CREATED');
   return (
     <DashboardShell title="My payments" subtitle="Receipts for event fees you paid online.">
