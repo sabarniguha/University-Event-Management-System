@@ -50,6 +50,7 @@ test('a student can request when the event allows it, but not twice or for someo
   const r = await call(C.create, { user: student, body: { paymentId: 10, reason: 'I fell ill' } });
   assert.strictEqual(r.request.amount, 500);
   assert.deepStrictEqual(notified[0].ids, [9]);
+  assert.ok(notified.some((n) => n.admins && /Refund request/.test(n.p.title)));
   existingOpen = { id: 5 };
   await assert.rejects(call(C.create, { user: student, body: { paymentId: 10, reason: 'I fell ill' } }), (e) => status(e) === 409);
   existingOpen = null;

@@ -44,6 +44,9 @@ const create = asyncHandler(async (req, res) => {
   try {
     await notify(prisma, [payment.event.organizerId], { title: 'Refund request', message: `${req.user.name} asked for a refund for "${payment.event.title}".`, link: '/organizer/refund-requests', type: 'PAYMENT', refKey: `refundreq:${row.id}:new` });
   } catch (e) { /* the request is saved even if the alert fails */ }
+  try {
+    await notifyAdmins(prisma, { title: 'Refund request', message: `${req.user.name} asked for a refund for "${payment.event.title}" (₹${payment.amount / 100}).`, link: '/admin/refund-requests', type: 'PAYMENT', refKey: `refundreq:${row.id}:newadmin` });
+  } catch (e) { /* ignore */ }
   res.status(201).json({ request: R.forStudent(row) });
 });
 
