@@ -27,4 +27,20 @@ const check = asyncHandler(async (req, res) => {
   res.json({ result: o.result, changed: false });
 });
 
-module.exports = { check };
+// GET /api/payment-check/attempted  (students)
+// Of my unfinished checkouts, the ones where a payment was really attempted at Razorpay (failed, or paid but not yet recorded).
+// A checkout that was only opened and closed has no attempt and is left out. Money that did arrive is recorded on the spot.
+const attempted = asyncHandler(async (req, res) => {
+  if (!lookup.enabled()) return res.json({ pending: [], settled: 0 });
+  const rows = await prisma.payment.findMany({ where: { userId: req.user.id, status: 'CREATED', createdAt: { gt: new Date(Date.now() - 3 * 86400000) } }, select: { id: true, orderId: true }, orderBy: { createdAt: 'desc' }, take: 8 });
+  const pending = []; let settled = 0;
+  for (const p of rows) {
+    let o;
+    try { o = lookup.outcome(await lookup.orderPayments(p.orderId)); } catch (e) { pending.push({ id: p.id, result: 'UNKNOWN' }); continue; }
+    if (o.result === 'PAID') { try { await finalizePayment(p.orderId, o.paymentId); settled += 1; } catch (e) { pending.push({ id: p.id, result: 'UNKNOWN' }); } }
+    else if (o.result !== 'NONE') pending.push({ id: p.id, result: o.result });
+  }
+  res.json({ pending, settled });
+});
+
+module.exports = { check, attempted };
