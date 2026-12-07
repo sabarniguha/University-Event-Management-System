@@ -13,18 +13,15 @@ export default function PendingPayments() {
   const awaiting = (regs.data?.registrations || []).filter((r) => r.status === 'AWAITING_PAYMENT');
   const all = data?.payments || [];
   const recent = Date.now() - 3 * 24 * 60 * 60 * 1000;
-  // A student's checkout counts as pending for 30 minutes after it starts; after that it is an abandoned attempt.
-  // It is also dropped once a later payment for the same event went through, or the student already holds a seat.
-  const fresh = Date.now() - 30 * 60 * 1000;
-  const seated = new Set((regs.data?.registrations || []).filter((r) => r.status === 'REGISTERED').map((r) => r.event?.id));
-  const settledLater = (p) => all.some((q) => q.status !== 'CREATED' && q.status !== 'FAILED' && q.event.id === p.event.id && new Date(q.createdAt) > new Date(p.createdAt));
-  const pending = all.filter((p) => p.status === 'CREATED' && new Date(p.createdAt).getTime() >= (student ? fresh : recent) && (!student || (!settledLater(p) && !seated.has(p.event.id))));
+  // Students are not shown a checkout they merely opened: a payment is only "pending" for them when the organiser approved
+  // their request and a payment is due (below). Unfinished checkouts stay visible on My Payments, where they can be checked.
+  const pending = student ? [] : all.filter((p) => p.status === 'CREATED' && new Date(p.createdAt).getTime() >= recent);
   if (pending.length === 0 && awaiting.length === 0) return null;
   const to = student ? '/student/payments' : user.role === 'ADMIN' ? '/admin/payments' : '/organizer/payments';
   return (
     <section className="rounded-xl border border-yellow-200 bg-yellow-50 p-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="flex items-center gap-2 font-semibold text-yellow-900"><Clock className="h-4 w-4" /> {pending.length} pending payment{pending.length === 1 ? '' : 's'}</h2>
+        <h2 className="flex items-center gap-2 font-semibold text-yellow-900"><Clock className="h-4 w-4" /> {pending.length + awaiting.length} pending payment{pending.length + awaiting.length === 1 ? '' : 's'}</h2>
         <Link to={to} className="text-sm font-medium text-yellow-900 underline">{student ? 'Complete them' : 'View all'}</Link>
       </div>
       {awaiting.length > 0 && (
