@@ -59,7 +59,7 @@ test('a student can request when the event allows it, but not twice or for someo
 });
 
 test('an organiser approving flags the payment for the admins and does not send money', async () => {
-  payment = { id: 10, userId: 3, amount: 50000, status: 'PAID', paymentId: 'pay_1' };
+  payment = { id: 10, userId: 3, amount: 50000, status: 'PAID', paymentId: 'pay_1', registrationId: 4 };
   rr = { id: 1, userId: 3, eventId: 1, paymentId: 10, status: 'PENDING', payment, event: { title: 'Fest', startsAt: future } };
   notified.length = 0; refunded.length = 0;
   const r = await call(C.decide, { params: { id: '1' }, user: { id: 9, role: 'ORGANIZER' }, body: { decision: 'APPROVE' } });
@@ -67,6 +67,14 @@ test('an organiser approving flags the payment for the admins and does not send 
   assert.strictEqual(refunded.length, 0);
   assert.ok(notified.some((n) => n.admins));
   assert.strictEqual(regUpdates.length, 1);
+});
+
+test('refunding an older payment does not cancel the seat held through a different payment', async () => {
+  regUpdates.length = 0;
+  payment = { id: 11, userId: 3, amount: 50000, status: 'PAID', paymentId: 'pay_old', registrationId: 2 };
+  rr = { id: 2, userId: 3, eventId: 1, paymentId: 11, status: 'PENDING', payment, event: { title: 'Fest', startsAt: future } };
+  await call(C.decide, { params: { id: '2' }, user: { id: 9, role: 'ORGANIZER' }, body: { decision: 'APPROVE' } });
+  assert.strictEqual(regUpdates.length, 0);
 });
 
 test('an admin approving sends the refund through Razorpay', async () => {
