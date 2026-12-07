@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import useFetch from '../../hooks/useFetch.js';
 import api from '../../services/api.js';
 import { useAuth } from '../../context/AuthContext.jsx';
@@ -15,7 +15,15 @@ export default function Payments() {
   const isAdmin = user.role === 'ADMIN';
   const [status, setStatus] = useState('');
   const { data, loading, error, reload } = useFetch('/payments', { status });
-  const rows = data?.payments || [];
+  // An unfinished checkout counts as pending only if a payment was really attempted for it (and it is under 3 days old).
+  const attempts = useFetch('/payment-check/attempted-all');
+  const attemptedIds = new Set(attempts.data?.ids || []);
+  const showCreated = (p) => attempts.error || attemptedIds.has(p.id);
+  const rows = (data?.payments || []).filter((p) => p.status !== 'CREATED' || showCreated(p));
+  const allCreated = useFetch('/payments', { status: 'CREATED' });
+  const pendingRows = (allCreated.data?.payments || []).filter(showCreated);
+  const settledNow = attempts.data?.settled || 0;
+  useEffect(() => { if (settledNow > 0) reload(); }, [settledNow]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const refundNow = async (id) => {
     try {
@@ -43,7 +51,7 @@ export default function Payments() {
       {data?.summary && (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[['PAID', 'Collected'], ['CREATED', 'Pending (not completed)'], ['NEEDS_REFUND', 'Needs refund'], ['REFUNDED', 'Refunded']].map(([k, label]) => (
-            <div key={k} className="card"><p className="text-xs uppercase tracking-wide text-slate-400">{label}</p><p className="mt-1 text-2xl font-bold text-slate-900">₹{((data.summary[k]?.amount || 0) / 100).toLocaleString('en-IN')}</p><p className="text-xs text-slate-500">{data.summary[k]?.count || 0} payment(s)</p></div>
+            <div key={k} className="card"><p className="text-xs uppercase tracking-wide text-slate-400">{label}</p><p className="mt-1 text-2xl font-bold text-slate-900">₹{((k === 'CREATED' ? pendingRows.reduce((t, x) => t + x.amount, 0) : (data.summary[k]?.amount || 0)) / 100).toLocaleString('en-IN')}</p><p className="text-xs text-slate-500">{k === 'CREATED' ? pendingRows.length : (data.summary[k]?.count || 0)} payment(s)</p></div>
           ))}
         </div>
       )}

@@ -43,4 +43,21 @@ const attempted = asyncHandler(async (req, res) => {
   res.json({ pending, settled });
 });
 
-module.exports = { check, attempted };
+// GET /api/payment-check/attempted-all  (organisers: their events' payments; admins: all)
+// Same idea for the staff views: which unfinished checkouts (last 3 days, newest 40) had a real payment attempt.
+// Older or never-attempted ones are not "pending" and are left out. Captured money is recorded on the spot.
+const attemptedAll = asyncHandler(async (req, res) => {
+  if (!lookup.enabled()) return res.json({ ids: [], settled: 0 });
+  const scope = req.user.role === 'ADMIN' ? {} : { event: { organizerId: req.user.id } };
+  const rows = await prisma.payment.findMany({ where: { ...scope, status: 'CREATED', createdAt: { gt: new Date(Date.now() - 3 * 86400000) } }, select: { id: true, orderId: true }, orderBy: { createdAt: 'desc' }, take: 40 });
+  const ids = []; let settled = 0;
+  for (const p of rows) {
+    let o;
+    try { o = lookup.outcome(await lookup.orderPayments(p.orderId)); } catch (e) { ids.push(p.id); continue; }
+    if (o.result === 'PAID') { try { await finalizePayment(p.orderId, o.paymentId); settled += 1; } catch (e) { ids.push(p.id); } }
+    else if (o.result !== 'NONE') ids.push(p.id);
+  }
+  res.json({ ids, settled });
+});
+
+module.exports = { check, attempted, attemptedAll };

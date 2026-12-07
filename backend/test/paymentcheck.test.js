@@ -53,3 +53,16 @@ test('only checkouts with a real payment attempt are listed as pending', async (
   assert.strictEqual(r.settled, 1);
   assert.deepStrictEqual(finalized, [['o3', 'q']]);
 });
+
+test('staff view lists only checkouts with a real attempt, scoped to the organiser', async () => {
+  const prisma = require(R('utils/prismaClient.js'));
+  let seen;
+  prisma.payment.findMany = async (a) => { seen = a.where; return [{ id: 1, orderId: 'o1' }, { id: 2, orderId: 'o2' }]; };
+  const lk = require(R('utils/razorpayLookup.js'));
+  lk.orderPayments = async (o) => (o === 'o1' ? [] : [{ id: 'p', status: 'failed' }]);
+  const r = await call(C.attemptedAll, { user: { id: 9, role: 'ORGANIZER' } });
+  assert.deepStrictEqual(r.ids, [2]);
+  assert.deepStrictEqual(seen.event, { organizerId: 9 });
+  await call(C.attemptedAll, { user: { id: 1, role: 'ADMIN' } });
+  assert.strictEqual(seen.event, undefined);
+});

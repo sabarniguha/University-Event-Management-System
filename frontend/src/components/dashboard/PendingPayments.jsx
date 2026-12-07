@@ -9,13 +9,16 @@ export default function PendingPayments() {
   const { user } = useAuth();
   const student = user.role === 'STUDENT';
   const { data } = useFetch(student ? '/payments/mine' : '/payments', student ? undefined : { status: 'CREATED' });
+  // Staff only see unfinished checkouts where a payment was really attempted.
+  const attempts = useFetch(student ? null : '/payment-check/attempted-all');
+  const attemptedIds = new Set(attempts.data?.ids || []);
   const regs = useFetch(student ? '/registrations/me' : null);
   const awaiting = (regs.data?.registrations || []).filter((r) => r.status === 'AWAITING_PAYMENT');
   const all = data?.payments || [];
   const recent = Date.now() - 3 * 24 * 60 * 60 * 1000;
   // Students are not shown a checkout they merely opened: a payment is only "pending" for them when the organiser approved
   // their request and a payment is due (below). Unfinished checkouts stay visible on My Payments, where they can be checked.
-  const pending = student ? [] : all.filter((p) => p.status === 'CREATED' && new Date(p.createdAt).getTime() >= recent);
+  const pending = student ? [] : all.filter((p) => p.status === 'CREATED' && new Date(p.createdAt).getTime() >= recent && (attempts.error || attemptedIds.has(p.id)));
   if (pending.length === 0 && awaiting.length === 0) return null;
   const to = student ? '/student/payments' : user.role === 'ADMIN' ? '/admin/payments' : '/organizer/payments';
   return (
