@@ -22,6 +22,9 @@ const refundNote = (r) => {
 export default function MyRegistrations() {
   const toast = useToast();
   const { data, loading, error, reload } = useFetch('/registrations/my');
+  // Events where I have a paid payment I can still ask a refund for (the organiser allowed requests).
+  const refundable = useFetch('/refund-requests/mine');
+  const canAsk = new Set((refundable.data?.eligible || []).map((x) => x.event.id));
   const [tab, setTab] = useState('all');
   const [target, setTarget] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -68,13 +71,14 @@ export default function MyRegistrations() {
               <td className="td text-right">
                 {r.status === 'REGISTERED' && <Link to="/student/tickets" className="btn-outline btn-sm mr-2">Ticket</Link>}
                 {r.status === 'AWAITING_PAYMENT' && <Link to={`/events/${r.event.id}`} className="btn-primary btn-sm mr-2">Pay now</Link>}
+                {r.status === 'CANCELLED' && canAsk.has(r.event.id) && <Link to="/student/payments" className="btn-outline btn-sm mr-2">Request refund</Link>}
                 {canCancel && <button className="btn-ghost btn-sm text-red-600" onClick={() => setTarget(r)}>Cancel</button>}
               </td>
             </tr>
           );
         })}
       </DataTable>
-      <ConfirmDialog open={Boolean(target)} onClose={() => setTarget(null)} danger busy={busy} title="Cancel registration?" message={target ? `You will lose your place in "${target.event.title}".${refundNote(target)}` : ''} confirmLabel="Cancel registration" onConfirm={cancel} />
+      <ConfirmDialog open={Boolean(target)} onClose={() => setTarget(null)} danger busy={busy} title="Cancel registration?" message={target ? `You will lose your place in "${target.event.title}".${refundNote(target)}${canAsk.has(target.event.id) && !refundNote(target).includes('will be refunded') ? ' If you are not refunded automatically, you can ask for a refund afterwards from My Payments.' : ''}` : ''} confirmLabel="Cancel registration" onConfirm={cancel} />
     </DashboardShell>
   );
 }

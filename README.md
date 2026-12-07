@@ -539,6 +539,8 @@ When creating or editing a paid event, organisers and admins can tick **Let stud
 
 The same rule applies to organisers and admins: the Payments page (list and the Pending card) and the pending-payments banner show an unfinished checkout only when Razorpay shows a real payment attempt for it and it is under 3 days old, so opened-and-closed checkouts and old test leftovers no longer appear.
 
+**After cancelling:** on My Registrations, a cancelled paid registration shows a **Request refund** button (leading to My Payments) when the event takes refund requests and the payment is still paid; the cancel box also mentions it.
+
 ### Stuck "pending" payments
 
 If a student pays but closes the tab (or the network drops) before the site is told, the payment stays *Pending*. Now each pending payment on My Payments is checked with Razorpay automatically when the page opens, and an **I already paid, check** button repeats the check. If Razorpay shows the money as captured, the payment is completed exactly like a normal one (registration, ticket, email). Failed attempts and not-yet-captured payments get a clear message. Admins may check any payment. Setting up the Razorpay webhook (`RAZORPAY_WEBHOOK_SECRET`, event `payment.captured`) makes this fully automatic.
