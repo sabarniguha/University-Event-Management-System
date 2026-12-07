@@ -535,6 +535,8 @@ When creating or editing a paid event, organisers and admins can tick **Let stud
 
 **One payment per event:** a student can have only one checkout in progress per event (a second one within 3 minutes is refused, which stops double payments from two tabs). If two payments still end up on the same seat, a background job (every 10 minutes, and via the cron endpoint) keeps the first and automatically refunds the extra ones through Razorpay, notifying the student; if Razorpay fails the extra payment is flagged "Needs refund" for the admins.
 
+**Pending only if attempted:** My Payments lists an unfinished checkout only when Razorpay shows a real payment attempt for it (failed, or paid but not recorded yet, which is recorded on the spot). A checkout that was merely opened and closed is not shown.
+
 ### Stuck "pending" payments
 
 If a student pays but closes the tab (or the network drops) before the site is told, the payment stays *Pending*. Now each pending payment on My Payments is checked with Razorpay automatically when the page opens, and an **I already paid, check** button repeats the check. If Razorpay shows the money as captured, the payment is completed exactly like a normal one (registration, ticket, email). Failed attempts and not-yet-captured payments get a clear message. Admins may check any payment. Setting up the Razorpay webhook (`RAZORPAY_WEBHOOK_SECRET`, event `payment.captured`) makes this fully automatic.

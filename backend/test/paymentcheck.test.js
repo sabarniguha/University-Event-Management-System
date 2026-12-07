@@ -39,3 +39,17 @@ test('only the owner or an admin can check, and settled payments are not re-chec
   const p = await call(C.check, { params: { id: '1' }, user: { id: 3, role: 'STUDENT' } });
   assert.deepStrictEqual(p, { result: 'PAID', changed: false });
 });
+
+test('only checkouts with a real payment attempt are listed as pending', async () => {
+  const rows = [{ id: 1, orderId: 'o1' }, { id: 2, orderId: 'o2' }, { id: 3, orderId: 'o3' }];
+  const byOrder = { o1: [], o2: [{ id: 'p', status: 'failed' }], o3: [{ id: 'q', status: 'captured' }] };
+  const prisma = require(R('utils/prismaClient.js'));
+  prisma.payment.findMany = async () => rows;
+  const lk = require(R('utils/razorpayLookup.js'));
+  lk.orderPayments = async (o) => byOrder[o];
+  finalized.length = 0;
+  const r = await call(C.attempted, { user: { id: 3, role: 'STUDENT' } });
+  assert.deepStrictEqual(r.pending, [{ id: 2, result: 'FAILED' }]);
+  assert.strictEqual(r.settled, 1);
+  assert.deepStrictEqual(finalized, [['o3', 'q']]);
+});
