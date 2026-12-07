@@ -134,6 +134,8 @@ const eventBase = z.object({
   earlyBirdFee: z.preprocess(emptyToNull, z.coerce.number().int().min(1).max(1000000).nullable().optional()),
   earlyBirdUntil: z.preprocess(emptyToNull, z.coerce.date().nullable().optional()),
   refundCutoffHours: z.preprocess(emptyToNull, z.coerce.number().int().min(0).max(720).nullable().optional()),
+  // When on, students who paid can ask for a refund at any time before the event ends; the organiser or an admin decides.
+  allowRefundRequests: z.boolean().optional(),
   waitlistClaimHours: z.preprocess(emptyToNull, z.coerce.number().int().min(1).max(168).nullable().optional()),
   eventType: nullableText(60),
   department: nullableText(100),

@@ -3,6 +3,7 @@ import DashboardShell from '../../components/DashboardShell.jsx';
 import { Badge, EmptyState, ErrorBox, Loader } from '../../components/common/Ui.jsx';
 import { Link } from 'react-router-dom';
 import { fmtDate } from '../../utils/format.js';
+import RefundRequestBox from '../../components/layout/RefundRequestBox.jsx';
 
 // A student's payment receipts.
 export default function StudentPayments() {
@@ -44,6 +45,7 @@ export default function StudentPayments() {
           ))}
         </div>
       )}
+      <RefundRequestBox />
     </DashboardShell>
   );
 }

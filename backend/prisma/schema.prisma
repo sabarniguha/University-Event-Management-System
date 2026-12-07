@@ -138,6 +138,7 @@ model User {
   coOrganizing EventCoOrganizer[]
   savedEvents SavedEvent[]
   pollVotes EventPollVote[]
+  refundRequests RefundRequest[]
   issueReports IssueReport[]
   eventSeries EventSeries[]
 
@@ -159,6 +160,8 @@ model Event {
   registrationDeadline         DateTime?
   waitlistEnabled              Boolean     @default(true)
   refundCutoffHours            Int?
+  allowRefundRequests          Boolean     @default(false)
+  refundRequests               RefundRequest[]
   waitlistClaimHours Int?
   staff                        EventStaff[]
   earlyBirdFee                 Int?
@@ -462,6 +465,7 @@ model Payment {
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
 
+  refundRequests RefundRequest[]
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
@@ -881,4 +885,25 @@ model IssueReport {
 
   @@index([userId])
   @@index([status, createdAt])
+}
+
+model RefundRequest {
+  id           Int       @id @default(autoincrement())
+  paymentId    Int
+  userId       Int
+  eventId      Int
+  reason       String
+  status       String    @default("PENDING")
+  decidedById  Int?
+  decisionNote String?
+  decidedAt    DateTime?
+  createdAt    DateTime  @default(now())
+
+  payment Payment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event   Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([paymentId])
+  @@index([userId])
+  @@index([eventId, status])
 }

@@ -527,6 +527,10 @@ On a student's own certificate page there is now an **Add to LinkedIn** button t
 
 Students and organisers get **Report an Issue** in the menu. They pick a category (safety, harassment, venue, organisation, payment, app problem, other), describe what happened, optionally add a location, and can tick **do not show my name to the admins**. Admins are notified at once (safety and harassment reports are marked urgent and float to the top) and triage them on **Issue Reports**: mark in review, resolved or dismissed, and leave a reply. The sender is notified of every update and sees the progress under My reports. Anonymous reports never show the sender to admins (the link is kept only so the sender can follow their own report). Limited to 15 reports per hour per person. New table `IssueReport`, migration `20261215000000_issue_reports`.
 
+### Refund requests
+
+When creating or editing a paid event, organisers and admins can tick **Let students who paid ask for a refund**. For those events, students see a **Request refund** button on My Payments (reason required, until the event ends) and can follow the request there. The organiser (or a co-organiser) and admins see it on **Refund Requests** and approve or decline, with an optional reply. Approving releases the student's seat (before the event starts) and: an **admin's** approval sends the refund through Razorpay straight away; an **organiser's** approval marks the payment "needs refund" and notifies the admins, who send the money from Payments. The student is notified of every decision, and a payment can never be refunded twice. This is separate from the automatic refund window (`refundCutoffHours`), which is unchanged. New column `Event.allowRefundRequests` (default off) and table `RefundRequest`, migration `20261216000000_refund_requests`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
