@@ -537,6 +537,8 @@ When creating or editing a paid event, organisers and admins can tick **Let stud
 
 **Pending only if attempted:** My Payments lists an unfinished checkout only when Razorpay shows a real payment attempt for it (failed, or paid but not recorded yet, which is recorded on the spot). A checkout that was merely opened and closed is not shown.
 
+The same rule applies to organisers and admins: the Payments page (list and the Pending card) and the pending-payments banner show an unfinished checkout only when Razorpay shows a real payment attempt for it and it is under 3 days old, so opened-and-closed checkouts and old test leftovers no longer appear.
+
 ### Stuck "pending" payments
 
 If a student pays but closes the tab (or the network drops) before the site is told, the payment stays *Pending*. Now each pending payment on My Payments is checked with Razorpay automatically when the page opens, and an **I already paid, check** button repeats the check. If Razorpay shows the money as captured, the payment is completed exactly like a normal one (registration, ticket, email). Failed attempts and not-yet-captured payments get a clear message. Admins may check any payment. Setting up the Razorpay webhook (`RAZORPAY_WEBHOOK_SECRET`, event `payment.captured`) makes this fully automatic.
