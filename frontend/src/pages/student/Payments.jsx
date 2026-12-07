@@ -3,11 +3,12 @@ import DashboardShell from '../../components/DashboardShell.jsx';
 import { Badge, EmptyState, ErrorBox, Loader } from '../../components/common/Ui.jsx';
 import { Link } from 'react-router-dom';
 import { fmtDate } from '../../utils/format.js';
+import CheckPaymentButton from '../../components/layout/CheckPaymentButton.jsx';
 import RefundRequestBox from '../../components/layout/RefundRequestBox.jsx';
 
 // A student's payment receipts.
 export default function StudentPayments() {
-  const { data, loading, error } = useFetch('/payments/mine');
+  const { data, loading, error, reload } = useFetch('/payments/mine');
   const all = data?.payments || [];
   const pending = all.filter((p) => p.status === 'CREATED');
   const list = all.filter((p) => p.status !== 'CREATED');
@@ -22,7 +23,7 @@ export default function StudentPayments() {
             {pending.map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <span><b>{p.event.title}</b> &middot; ₹{(p.amount / 100).toLocaleString('en-IN')} &middot; started {fmtDate(p.createdAt)}</span>
-                <Link to={`/events/${p.event.id}`} className="btn-primary btn-sm">Complete payment</Link>
+                <span className="flex flex-wrap gap-2"><CheckPaymentButton paymentId={p.id} onPaid={reload} /><Link to={`/events/${p.event.id}`} className="btn-primary btn-sm">Complete payment</Link></span>
               </li>
             ))}
           </ul>
