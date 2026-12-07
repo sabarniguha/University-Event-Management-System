@@ -13,7 +13,12 @@ export default function PendingPayments() {
   const awaiting = (regs.data?.registrations || []).filter((r) => r.status === 'AWAITING_PAYMENT');
   const all = data?.payments || [];
   const recent = Date.now() - 3 * 24 * 60 * 60 * 1000;
-  const pending = all.filter((p) => p.status === 'CREATED' && new Date(p.createdAt).getTime() >= recent);
+  // A student's checkout counts as pending for 30 minutes after it starts; after that it is an abandoned attempt.
+  // It is also dropped once a later payment for the same event went through, or the student already holds a seat.
+  const fresh = Date.now() - 30 * 60 * 1000;
+  const seated = new Set((regs.data?.registrations || []).filter((r) => r.status === 'REGISTERED').map((r) => r.event?.id));
+  const settledLater = (p) => all.some((q) => q.status !== 'CREATED' && q.status !== 'FAILED' && q.event.id === p.event.id && new Date(q.createdAt) > new Date(p.createdAt));
+  const pending = all.filter((p) => p.status === 'CREATED' && new Date(p.createdAt).getTime() >= (student ? fresh : recent) && (!student || (!settledLater(p) && !seated.has(p.event.id))));
   if (pending.length === 0 && awaiting.length === 0) return null;
   const to = student ? '/student/payments' : user.role === 'ADMIN' ? '/admin/payments' : '/organizer/payments';
   return (
