@@ -92,7 +92,8 @@ const decide = asyncHandler(async (req, res) => {
   // Give the seat back (only before the event starts, so attendance records are never disturbed).
   try {
     const reg = await prisma.registration.findUnique({ where: { eventId_userId: { eventId: rr.eventId, userId: rr.userId } } });
-    if (reg && reg.status === 'REGISTERED' && new Date(rr.event.startsAt) > new Date()) {
+    // Only the seat this payment bought: refunding an older, extra payment must not cancel a seat held through a newer one.
+    if (reg && reg.status === 'REGISTERED' && rr.payment.registrationId === reg.id && new Date(rr.event.startsAt) > new Date()) {
       await prisma.$transaction(async (tx) => {
         await tx.registration.update({ where: { id: reg.id }, data: { status: 'CANCELLED' } });
         await tx.attendance.deleteMany({ where: { registrationId: reg.id } });
