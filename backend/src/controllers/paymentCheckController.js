@@ -1,0 +1,30 @@
+const prisma = require('../utils/prismaClient');
+const HttpError = require('../utils/httpError');
+const asyncHandler = require('../utils/asyncHandler');
+const { parseId } = require('../utils/validators');
+const lookup = require('../utils/razorpayLookup');
+const { finalizePayment } = require('./paymentController');
+
+// POST /api/payment-check/:id  (the student who owns the payment, or an admin)
+// For a payment stuck as "pending": asks Razorpay what happened and, if the money was captured, completes it
+// exactly as the normal checkout would (registration, ticket, email). Safe to call repeatedly.
+const check = asyncHandler(async (req, res) => {
+  if (!lookup.enabled()) throw new HttpError(404, 'Online payments are not enabled');
+  const id = parseId(req.params.id, 'payment id');
+  const payment = await prisma.payment.findUnique({ where: { id }, select: { id: true, userId: true, orderId: true, status: true } });
+  if (!payment || (payment.userId !== req.user.id && req.user.role !== 'ADMIN')) throw new HttpError(404, 'Payment not found');
+  if (payment.status !== 'CREATED') return res.json({ result: payment.status === 'PAID' ? 'PAID' : payment.status, changed: false });
+  let items;
+  try { items = await lookup.orderPayments(payment.orderId); } catch (e) {
+    console.error('[payment-check] lookup failed:', e.message);
+    throw new HttpError(502, 'Could not reach Razorpay right now. Please try again in a minute.');
+  }
+  const o = lookup.outcome(items);
+  if (o.result === 'PAID') {
+    const done = await finalizePayment(payment.orderId, o.paymentId);
+    return res.json({ result: done.status === 'CREATED' ? 'NONE' : 'PAID', changed: true });
+  }
+  res.json({ result: o.result, changed: false });
+});
+
+module.exports = { check };

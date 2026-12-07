@@ -531,6 +531,10 @@ Students and organisers get **Report an Issue** in the menu. They pick a categor
 
 When creating or editing a paid event, organisers and admins can tick **Let students who paid ask for a refund**. For those events, students see a **Request refund** button on My Payments (reason required, until the event ends) and can follow the request there. The organiser (or a co-organiser) and admins see it on **Refund Requests** and approve or decline, with an optional reply. Approving releases the student's seat (before the event starts) and: an **admin's** approval sends the refund through Razorpay straight away; an **organiser's** approval marks the payment "needs refund" and notifies the admins, who send the money from Payments. The student is notified of every decision, and a payment can never be refunded twice. This is separate from the automatic refund window (`refundCutoffHours`), which is unchanged. New column `Event.allowRefundRequests` (default off) and table `RefundRequest`, migration `20261216000000_refund_requests`.
 
+### Stuck "pending" payments
+
+If a student pays but closes the tab (or the network drops) before the site is told, the payment stays *Pending*. Now each pending payment on My Payments is checked with Razorpay automatically when the page opens, and an **I already paid, check** button repeats the check. If Razorpay shows the money as captured, the payment is completed exactly like a normal one (registration, ticket, email). Failed attempts and not-yet-captured payments get a clear message. Admins may check any payment. Setting up the Razorpay webhook (`RAZORPAY_WEBHOOK_SECRET`, event `payment.captured`) makes this fully automatic.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
