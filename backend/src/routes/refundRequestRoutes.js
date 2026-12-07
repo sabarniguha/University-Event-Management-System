@@ -8,6 +8,7 @@ const sendLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 10, standardHea
 
 router.use(authenticate);
 router.get('/mine', requireRole('STUDENT'), c.mine);
+router.get('/event/:eventId', requireRole('STUDENT'), c.hold);
 router.post('/', requireRole('STUDENT'), sendLimiter, c.create);
 router.get('/', requireRole('ORGANIZER', 'ADMIN'), c.list);
 router.patch('/:id', requireRole('ORGANIZER', 'ADMIN'), c.decide);

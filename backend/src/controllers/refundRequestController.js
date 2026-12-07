@@ -10,6 +10,7 @@ const { emailUsers } = require('../utils/emailUsers');
 const { audit } = require('../utils/audit');
 const { promoteWaitlist } = require('../utils/waitlist');
 const R = require('../utils/refundRequests');
+const { openRefund } = require('../utils/refundHold');
 
 const clean = (s) => String(s || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ' ').trim();
 const createSchema = z.object({ paymentId: z.number().int().positive(), reason: z.string().trim().min(5, 'Please tell us why (at least 5 characters)').max(500) });
@@ -121,4 +122,11 @@ const decide = asyncHandler(async (req, res) => {
   res.json({ status: 'APPROVED', refund });
 });
 
-module.exports = { mine, create, list, decide };
+// GET /api/refund-requests/event/:eventId  (students) - is a refund request open for this event? (hides the pay and register buttons)
+const hold = asyncHandler(async (req, res) => {
+  const eventId = parseId(req.params.eventId, 'event id');
+  const open = await openRefund(req.user.id, eventId);
+  res.json({ blocked: Boolean(open), status: open ? open.status : null });
+});
+
+module.exports = { mine, create, list, decide, hold };

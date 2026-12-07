@@ -49,6 +49,8 @@ export default function EventDetail() {
   const toast = useToast();
   const location = useLocation();
   const { data, loading, error, reload } = useFetch(`/events/${id}`, { u: user?.id || 0 });
+  // A student with an open refund request for this event can not pay or register again until it is decided.
+  const { data: refundHold } = useFetch(user?.role === 'STUDENT' ? `/refund-requests/event/${id}` : null);
   const [busy, setBusy] = useState(false);
   const [promo, setPromo] = useState('');
   const [confirmCancel, setConfirmCancel] = useState(false);
@@ -202,6 +204,15 @@ export default function EventDetail() {
       );
     }
     if (status === 'REJECTED') return <p className="text-sm text-red-600">The organiser declined your registration.{myRegistration.decisionNote ? ` Note: ${myRegistration.decisionNote}` : ''}</p>;
+    if (refundHold?.blocked) {
+      return (
+        <div className="space-y-2 text-center">
+          <Badge tone="yellow">REFUND REQUESTED</Badge>
+          <p className="text-sm text-slate-600">{refundHold.status === 'APPROVED' ? 'Your refund was approved and is on its way.' : 'Your refund request is waiting for a decision.'} You can register or pay again once it is settled.</p>
+          <Link to="/student/payments" className="btn-outline w-full">See my refund request</Link>
+        </div>
+      );
+    }
     if (ended) return <p className="text-sm text-slate-500">This event has ended.</p>;
     if (deadlinePassed) return <p className="text-sm text-slate-500">Registration has closed.</p>;
     if (!eligibility.eligible) return <p className="text-sm text-red-600">{eligibility.reason} Update your department in your profile if this is wrong.</p>;
