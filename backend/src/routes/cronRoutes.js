@@ -5,6 +5,7 @@ const { sendHourReminders } = require('../utils/reminders1h');
 const { sendTextReminders } = require('../utils/textReminders');
 const { sendWeeklyDigests } = require('../utils/weeklyDigest');
 const { refundDuplicates } = require('../utils/duplicatePayments');
+const { refundCancelledEvents } = require('../utils/cancelledEventRefunds');
 const { sendRatePrompts } = require('../utils/ratePrompts');
 const { expireClaims } = require('../utils/waitlistClaims');
 
@@ -26,6 +27,7 @@ router.post('/reminders', async (req, res) => {
     await sendTextReminders();
     await sendWeeklyDigests();
     await refundDuplicates();
+    await refundCancelledEvents();
     await sendRatePrompts();
     await expireClaims();
     res.json({ ok: true });
