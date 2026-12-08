@@ -549,6 +549,10 @@ If a student pays but closes the tab (or the network drops) before the site is t
 
 If an organiser or admin cancels a paid event, every student who paid is refunded automatically through Razorpay, including students who had cancelled their seat earlier and were not refunded. A background job (every 10 minutes, also run by the cron endpoint) does it 30 minutes after the cancellation, so an event cancelled by mistake can be put back first and nothing is refunded. Each payment is claimed before it is refunded, so it can never be refunded twice. Students get a notification and an email; if Razorpay fails, the payment is flagged "Needs refund" and the admins are told.
 
+### Refund all cancelled-but-paid (admin)
+
+On the admin **Payments** page, a **Cancelled but still paid** box lists each event where students cancelled their seat but their payment was never refunded (count and total). **Refund all** refunds every one of them for that event through Razorpay after a confirmation. Payments are claimed first so nothing is refunded twice; failures are left as "Needs refund" and counted; any open refund requests for those payments are closed as approved, and each student is notified and emailed.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
