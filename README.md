@@ -545,6 +545,10 @@ The same rule applies to organisers and admins: the Payments page (list and the 
 
 If a student pays but closes the tab (or the network drops) before the site is told, the payment stays *Pending*. Now each pending payment on My Payments is checked with Razorpay automatically when the page opens, and an **I already paid, check** button repeats the check. If Razorpay shows the money as captured, the payment is completed exactly like a normal one (registration, ticket, email). Failed attempts and not-yet-captured payments get a clear message. Admins may check any payment. Setting up the Razorpay webhook (`RAZORPAY_WEBHOOK_SECRET`, event `payment.captured`) makes this fully automatic.
 
+### Cancel an event from the events list
+
+Organisers (**My Events**) and admins (**Event Management**) get a **Cancel event** button (a circle-with-slash icon next to Delete) on published events that have not ended; a cancelled upcoming event shows **Reopen event** instead. Cancelling notifies every registered student and, for paid events, refunds everyone who paid after 30 minutes (reopen before then to stop that). An event that holds paid or needs-refund payments can no longer be deleted (it returns a clear message to cancel it instead), so payment records are never erased.
+
 ### Automatic refunds when an event is cancelled
 
 If an organiser or admin cancels a paid event, every student who paid is refunded automatically through Razorpay, including students who had cancelled their seat earlier and were not refunded. A background job (every 10 minutes, also run by the cron endpoint) does it 30 minutes after the cancellation, so an event cancelled by mistake can be put back first and nothing is refunded. Each payment is claimed before it is refunded, so it can never be refunded twice. Students get a notification and an email; if Razorpay fails, the payment is flagged "Needs refund" and the admins are told.

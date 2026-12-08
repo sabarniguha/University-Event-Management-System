@@ -1,3 +1,4 @@
+const { blockDeleteWithPayments } = require('../utils/deleteGuard');
 const router = require('express').Router();
 const c = require('../controllers/eventController');
 const { authenticate, optionalAuth, requireVerifiedEmail } = require('../middleware/authMiddleware');
@@ -14,6 +15,6 @@ router.post('/:id/duplicate', authenticate, requireRole('ORGANIZER', 'ADMIN'), c
 router.patch('/:id/approve', authenticate, requireRole('ADMIN'), c.approveEvent);
 router.patch('/:id/reject', authenticate, requireRole('ADMIN'), c.rejectEvent);
 router.patch('/:id', authenticate, requireRole('ORGANIZER', 'ADMIN'), c.updateEvent);
-router.delete('/:id', authenticate, requireRole('ORGANIZER', 'ADMIN'), c.deleteEvent);
+router.delete('/:id', authenticate, requireRole('ORGANIZER', 'ADMIN'), blockDeleteWithPayments, c.deleteEvent);
 
 module.exports = router;
