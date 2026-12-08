@@ -3,6 +3,7 @@ import useFetch from '../../hooks/useFetch.js';
 import api from '../../services/api.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
+import CancelledPaidBox from '../../components/layout/CancelledPaidBox.jsx';
 import DashboardShell from '../../components/DashboardShell.jsx';
 import { Badge, DataTable, ErrorBox } from '../../components/common/Ui.jsx';
 import { errMsg, fmtDate } from '../../utils/format.js';
@@ -69,6 +70,7 @@ export default function Payments() {
           ) : <p>The administrator has not enabled payments yet. Past payments, if any, are listed below.</p>}
         </div>
       )}
+      {isAdmin && <CancelledPaidBox onDone={reload} />}
       <div className="flex flex-wrap gap-2">
         {FILTERS.map(([v, label]) => (
           <button key={v} onClick={() => setStatus(v)} className={status === v ? 'btn-primary' : 'btn-outline'}>{label}</button>
