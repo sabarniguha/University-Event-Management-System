@@ -1,6 +1,6 @@
 import {
   Award, BarChart3, TrendingUp, Bell, CalendarDays, CheckCircle2, ClipboardList, History, LayoutDashboard,
-  Megaphone, PlusCircle, QrCode, ScanLine, ScrollText, Search, Settings, ShieldCheck, Star, Tag, Ticket, Trophy, User, UserCheck, UserCog, Users, Wallet, FileText, Lightbulb, Target, Gift, Bookmark, ShieldAlert, Undo2 } from 'lucide-react';
+  Megaphone, PlusCircle, QrCode, ScanLine, ScrollText, Search, Settings, ShieldCheck, Star, Tag, Ticket, Trophy, User, UserCheck, UserCog, Users, Wallet, FileText, Lightbulb, Target, Gift, Bookmark, ShieldAlert, Undo2, Sparkles } from 'lucide-react';
 
 // One list per role. Every entry points at a real page (see App.jsx).
 export const NAV = {
@@ -18,6 +18,7 @@ export const NAV = {
     { to: '/student/volunteer', label: 'Volunteer hours', icon: Award },
     { to: '/student/progress', label: 'My Progress', icon: TrendingUp },
     { to: '/student/saved', label: 'Saved Events', icon: Bookmark },
+    { to: '/student/ideas', label: 'Event Ideas', icon: Sparkles },
     { to: '/student/calendar', label: 'My Calendar', icon: CalendarDays },
     { to: '/student/quests', label: 'Weekly Quests', icon: Target },
     { to: '/student/reports', label: 'My Report (PDF)', icon: FileText },
@@ -44,6 +45,7 @@ export const NAV = {
     { to: '/organizer/recognition', label: 'Badges and Leaderboard', icon: Trophy },
     { to: '/organizer/calendar', label: 'Campus Calendar', icon: CalendarDays },
     { to: '/organizer/best-time', label: 'Best Time to Host', icon: Lightbulb },
+    { to: '/organizer/ideas', label: 'Event Ideas', icon: Sparkles },
     { to: '/organizer/prizes', label: 'Prize Winners', icon: Gift },
     { to: '/organizer/reports', label: 'Reports (PDF)', icon: FileText },
     { to: '/announcements', label: 'Announcements', icon: Megaphone },
@@ -68,6 +70,7 @@ export const NAV = {
     { to: '/admin/recognition', label: 'Badges and Leaderboard', icon: Trophy },
     { to: '/admin/calendar', label: 'Campus Calendar', icon: CalendarDays },
     { to: '/admin/best-time', label: 'Best Time to Host', icon: Lightbulb },
+    { to: '/admin/ideas', label: 'Event Ideas', icon: Sparkles },
     { to: '/admin/prizes', label: 'Prize Winners', icon: Gift },
     { to: '/admin/issues', label: 'Issue Reports', icon: ShieldAlert },
     { to: '/admin/ratings', label: 'Event Ratings', icon: Star },

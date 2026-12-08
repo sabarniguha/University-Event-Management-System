@@ -140,6 +140,8 @@ model User {
   pollVotes EventPollVote[]
   refundRequests RefundRequest[]
   issueReports IssueReport[]
+  eventIdeas EventIdea[]
+  ideaVotes EventIdeaVote[]
   eventSeries EventSeries[]
 
   @@index([role])
@@ -223,6 +225,7 @@ model Event {
   @@index([seriesId])
   @@index([category])
   issueReports IssueReport[]
+  ideas EventIdea[]
 }
 
 model Registration {
@@ -906,4 +909,37 @@ model RefundRequest {
   @@index([paymentId])
   @@index([userId])
   @@index([eventId, status])
+}
+
+// A suggestion for a new event, posted by a student. Others vote; an organiser can pick it up.
+model EventIdea {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  title         String
+  description   String
+  category      String?
+  status        String   @default("OPEN")
+  responseNote  String?
+  respondedById Int?
+  eventId       Int?
+  createdAt     DateTime @default(now())
+
+  user  User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event?           @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  votes EventIdeaVote[]
+
+  @@index([status, createdAt])
+  @@index([userId])
+}
+
+model EventIdeaVote {
+  id        Int      @id @default(autoincrement())
+  ideaId    Int
+  userId    Int
+  createdAt DateTime @default(now())
+
+  idea EventIdea @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([ideaId, userId])
 }
