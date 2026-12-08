@@ -557,6 +557,10 @@ If an organiser or admin cancels a paid event, every student who paid is refunde
 
 On the admin **Payments** page, a **Cancelled but still paid** box lists each event where students cancelled their seat but their payment was never refunded (count and total). **Refund all** refunds every one of them for that event through Razorpay after a confirmation. Payments are claimed first so nothing is refunded twice; failures are left as "Needs refund" and counted; any open refund requests for those payments are closed as approved, and each student is notified and emailed.
 
+### Event ideas board
+
+**Event Ideas** (in every role's menu) lets students suggest an event (title, description, optional category) and vote for ideas they like (one vote each, toggle; your own idea starts with your vote; 5 new ideas a day). Ideas are ranked by votes and shown with the author's short name only. Organisers and admins respond to an idea: *I will plan it*, *It became an event* (optionally linking one of their own events), *Not this time*, or reopen it, with a short note. Everyone who voted, and the author, is notified. Authors can remove their own open idea; admins can remove any. New tables `EventIdea` and `EventIdeaVote`, migration `20261217000000_event_ideas`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
