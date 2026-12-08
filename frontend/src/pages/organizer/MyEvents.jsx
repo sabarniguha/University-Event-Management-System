@@ -11,6 +11,8 @@ import CoOrganizingList from '../../components/events/CoOrganizingList.jsx';
 
 const TABS = [['ALL', 'All'], ['DRAFT', 'Draft'], ['PENDING_APPROVAL', 'Pending'], ['PUBLISHED', 'Published'], ['COMPLETED', 'Completed'], ['REJECTED', 'Rejected'], ['CANCELLED', 'Cancelled']];
 
+import CancelEventButton from '../../components/events/CancelEventButton.jsx';
+
 export default function MyEvents() {
   const toast = useToast();
   const { data, loading, error, reload } = useFetch('/events/mine');
@@ -48,6 +50,7 @@ export default function MyEvents() {
               <div className="flex justify-end gap-1">
                 <Link to={`/organizer/events/${e.id}/registrations`} className="btn-ghost btn-sm" title="Registrations"><Users className="h-4 w-4" /></Link>
                 <Link to={`/organizer/events/${e.id}/edit`} className="btn-ghost btn-sm" title="Edit"><Pencil className="h-4 w-4" /></Link>
+                <CancelEventButton event={e} onDone={reload} />
                 <button className="btn-ghost btn-sm" title="Duplicate" onClick={() => duplicate(e)}><Copy className="h-4 w-4" /></button>
                 <button className="btn-ghost btn-sm text-red-600" title="Delete" onClick={() => setTarget(e)}><Trash2 className="h-4 w-4" /></button>
               </div>

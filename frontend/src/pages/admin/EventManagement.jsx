@@ -9,6 +9,8 @@ import DashboardShell from '../../components/DashboardShell.jsx';
 import { Badge, ConfirmDialog, DataTable, EmptyState, ErrorBox, Pagination, SearchInput } from '../../components/common/Ui.jsx';
 import { errMsg, fmtDate } from '../../utils/format.js';
 
+import CancelEventButton from '../../components/events/CancelEventButton.jsx';
+
 export default function EventManagement() {
   const toast = useToast();
   const [q, setQ] = useState('');
@@ -52,6 +54,7 @@ export default function EventManagement() {
                 <button className="btn-ghost btn-sm" title={e.featured ? 'Remove from featured' : 'Feature on home page'} onClick={() => feature(e)}><Star className={`h-4 w-4 ${e.featured ? 'fill-amber-400 text-amber-500' : ''}`} /></button>
                 <Link to={`/organizer/events/${e.id}/registrations`} className="btn-ghost btn-sm" title="Manage: registrations, attendance, budget, co-organisers, repeat" aria-label="Manage event"><Settings2 className="h-4 w-4" /></Link>
                 <Link to={`/organizer/events/${e.id}/edit`} className="btn-ghost btn-sm" title="Edit"><Pencil className="h-4 w-4" /></Link>
+                <CancelEventButton event={e} onDone={reload} />
                 <button className="btn-ghost btn-sm text-red-600" title="Delete" onClick={() => setTarget(e)}><Trash2 className="h-4 w-4" /></button>
               </div>
             </td>
