@@ -141,6 +141,7 @@ model User {
   refundRequests RefundRequest[]
   issueReports IssueReport[]
   eventIdeas EventIdea[]
+  capsules EventCapsule[]
   ideaVotes EventIdeaVote[]
   eventSeries EventSeries[]
 
@@ -226,6 +227,7 @@ model Event {
   @@index([category])
   issueReports IssueReport[]
   ideas EventIdea[]
+  capsules EventCapsule[]
 }
 
 model Registration {
@@ -942,4 +944,21 @@ model EventIdeaVote {
   user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([ideaId, userId])
+}
+
+// A private note a student writes at an event; it stays sealed and is delivered to them about a month after the event ends.
+model EventCapsule {
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  eventId     Int
+  message     String
+  deliverAt   DateTime
+  deliveredAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+  @@index([deliveredAt, deliverAt])
 }

@@ -561,6 +561,10 @@ On the admin **Payments** page, a **Cancelled but still paid** box lists each ev
 
 **Event Ideas** (in every role's menu) lets students suggest an event (title, description, optional category) and vote for ideas they like (one vote each, toggle; your own idea starts with your vote; 5 new ideas a day). Ideas are ranked by votes and shown with the author's short name only. Organisers and admins respond to an idea: *I will plan it*, *It became an event* (optionally linking one of their own events), *Not this time*, or reopen it, with a short note. Everyone who voted, and the author, is notified. Authors can remove their own open idea; admins can remove any. New tables `EventIdea` and `EventIdeaVote`, migration `20261217000000_event_ideas`.
 
+### Time capsules
+
+On an event page, a student who holds a seat for an upcoming event can seal a private **note to their future self** (3 to 500 characters). The note stays sealed (not even its author can read it) and is delivered as a notification (and a push when enabled) at 10 am India time, 30 days after the event ends, once per capsule. Until then the author can rewrite or throw it away. **Time Capsules** in the student menu lists every capsule: delivered ones show the note, sealed ones only the delivery date. A background job (every 30 minutes, also via the cron endpoint) delivers due capsules. New table `EventCapsule`, migration `20261218000000_time_capsules`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

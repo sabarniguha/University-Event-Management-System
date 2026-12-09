@@ -11,6 +11,7 @@ import EventChecklist from '../../components/events/EventChecklist.jsx';
 import EventFriends from '../../components/events/EventFriends.jsx';
 import EventLuckyDraw from '../../components/events/EventLuckyDraw.jsx';
 import EventPolls from '../../components/events/EventPolls.jsx';
+import EventCapsule from '../../components/events/EventCapsule.jsx';
 import EventRecap from '../../components/events/EventRecap.jsx';
 import SaveEventButton from '../../components/events/SaveEventButton.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -328,6 +329,7 @@ export default function EventDetail() {
           {published && <EventFriends eventId={event.id} />}
 
           {published && <EventPolls eventId={event.id} />}
+          {published && user?.role === 'STUDENT' && <EventCapsule eventId={event.id} />}
 
           {published && <EventLuckyDraw eventId={event.id} />}
 
