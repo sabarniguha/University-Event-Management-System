@@ -56,6 +56,7 @@ const AdminProgress = page(() => import('./pages/admin/Progress.jsx'));
 const Recognition = page(() => import('./pages/shared/Recognition.jsx'));
 const PrizeWinners = page(() => import('./pages/shared/PrizeWinners.jsx'));
 const BestTime = page(() => import('./pages/organizer/BestTime.jsx'));
+const TimeCapsules = page(() => import('./pages/student/TimeCapsules.jsx'));
 const EventIdeas = page(() => import('./pages/shared/EventIdeas.jsx'));
 const RefundRequests = page(() => import('./pages/shared/RefundRequests.jsx'));
 const ReportIssue = page(() => import('./pages/shared/ReportIssue.jsx'));
@@ -168,6 +169,7 @@ export default function App() {
               <Route path="/student/quests" element={<Quests />} />
               <Route path="/student/saved" element={<SavedEvents />} />
               <Route path="/student/ideas" element={<EventIdeas />} />
+              <Route path="/student/capsules" element={<TimeCapsules />} />
               <Route path="/student/volunteer/certificate" element={<VolunteerCertificate />} />
               <Route path="/student/certificates/:certificateId" element={<CertificateView />} />
             </Route>
