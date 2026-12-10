@@ -27,6 +27,22 @@ async function deliverDueCapsules(now = new Date()) {
   return { delivered };
 }
 
+// Admin test tool: delivers one student's sealed capsules right now (the text goes only to that student's notifications,
+// never back to the admin). Returns how many were delivered.
+async function deliverNowFor(userId, now = new Date()) {
+  const rows = await prisma.eventCapsule.findMany({ where: { userId, deliveredAt: null }, include: { event: { select: { id: true, title: true } } }, take: 50 });
+  let delivered = 0;
+  for (const c of rows) {
+    // eslint-disable-next-line no-await-in-loop
+    const claimed = await prisma.eventCapsule.updateMany({ where: { id: c.id, deliveredAt: null }, data: { deliveredAt: now } });
+    if (claimed.count === 0) continue;
+    // eslint-disable-next-line no-await-in-loop
+    await notify(prisma, [c.userId], { title: `A note from you: ${c.event.title}`, message: `You wrote this to yourself: "${c.message}"`, link: '/student/capsules', type: 'GENERAL', refKey: `capsule:${c.id}` });
+    delivered += 1;
+  }
+  return { delivered };
+}
+
 let timer = null;
 function startCapsuleJob() {
   if (timer) return;
@@ -36,4 +52,4 @@ function startCapsuleJob() {
   timer.unref();
 }
 
-module.exports = { deliverDueCapsules, startCapsuleJob };
+module.exports = { deliverDueCapsules, deliverNowFor, startCapsuleJob };

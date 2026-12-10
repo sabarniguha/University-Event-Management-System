@@ -48,4 +48,16 @@ const mine = asyncHandler(async (req, res) => {
   res.json({ capsules: rows.map(C.view) });
 });
 
-module.exports = { forEvent, save, remove, mine };
+// POST /api/capsules/test-deliver  (admins) { email } - delivers that student's sealed capsules now, to try the feature out.
+const { deliverNowFor } = require('../utils/capsuleJob');
+const { audit } = require('../utils/audit');
+const testDeliver = asyncHandler(async (req, res) => {
+  const email = z.string().trim().email().parse(req.body && req.body.email).toLowerCase();
+  const user = await prisma.user.findUnique({ where: { email }, select: { id: true, role: true } });
+  if (!user || user.role !== 'STUDENT') throw new HttpError(404, 'No student with that email');
+  const r = await deliverNowFor(user.id);
+  await audit(req, 'capsule.test_deliver', 'User', user.id, { delivered: r.delivered });
+  res.json({ delivered: r.delivered });
+});
+
+module.exports = { forEvent, save, remove, mine, testDeliver };

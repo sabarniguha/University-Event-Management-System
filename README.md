@@ -563,7 +563,7 @@ On the admin **Payments** page, a **Cancelled but still paid** box lists each ev
 
 ### Time capsules
 
-On an event page, a student who holds a seat for an upcoming event can seal a private **note to their future self** (3 to 500 characters). The note stays sealed (not even its author can read it) and is delivered as a notification (and a push when enabled) at 10 am India time, 30 days after the event ends, once per capsule. Until then the author can rewrite or throw it away. **Time Capsules** in the student menu lists every capsule: delivered ones show the note, sealed ones only the delivery date. A background job (every 30 minutes, also via the cron endpoint) delivers due capsules. New table `EventCapsule`, migration `20261218000000_time_capsules`.
+On an event page, a student who holds a seat for an upcoming event can seal a private **note to their future self** (3 to 500 characters). The note stays sealed (not even its author can read it) and is delivered as a notification (and a push when enabled) at 10 am India time, 30 days after the event ends, once per capsule. Until then the author can rewrite or throw it away. **Time Capsules** in the student menu lists every capsule: delivered ones show the note, sealed ones only the delivery date. A background job (every 30 minutes, also via the cron endpoint) delivers due capsules. Admins can try it out under **Capsule Test**, which delivers one student's sealed capsules immediately (the text goes only to that student, never to the admin). New table `EventCapsule`, migration `20261218000000_time_capsules`.
 
 ## Security and privacy
 

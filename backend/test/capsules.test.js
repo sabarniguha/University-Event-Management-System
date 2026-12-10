@@ -9,6 +9,7 @@ let event = { id: 1, title: 'Fest', status: 'PUBLISHED', endsAt: future }; let r
 stub('utils/prismaClient.js', {
   event: { findUnique: async () => event },
   registration: { findUnique: async () => reg },
+  user: { findUnique: async (a) => (a.where.email === 'asha@u.edu' ? { id: 3, role: 'STUDENT' } : a.where.email === 'boss@u.edu' ? { id: 1, role: 'ADMIN' } : null) },
   eventCapsule: {
     findUnique: async () => existing,
     upsert: async (a) => { upserted = a; return { id: 1, event: { id: 1, title: 'Fest' }, deliveredAt: null, createdAt: new Date(), ...a.create }; },
@@ -17,6 +18,7 @@ stub('utils/prismaClient.js', {
     updateMany: async (a) => { if (claimedIds.has(a.where.id)) return { count: 0 }; claimedIds.add(a.where.id); return { count: 1 }; },
   },
 });
+stub('utils/audit.js', { audit: async () => {} });
 stub('utils/notify.js', { notify: async (d, ids, p) => notified.push({ ids, p }) });
 const U = require(R('utils/capsules.js'));
 const C = require(R('controllers/capsuleController.js'));
@@ -58,4 +60,12 @@ test('due capsules are delivered once as a notification', async () => {
   assert.deepStrictEqual(notified[0].ids, [3]);
   assert.ok(/Be proud/.test(notified[0].p.message));
   assert.strictEqual((await J.deliverDueCapsules()).delivered, 0); // already claimed
+});
+
+test('the admin test tool delivers one student\'s sealed capsules and nothing else', async () => {
+  due = [{ id: 9, userId: 3, message: 'Hello me.', event: { id: 1, title: 'Fest' } }];
+  const r = await call(C.testDeliver, { user: { id: 1, role: 'ADMIN' }, body: { email: 'Asha@U.edu' } });
+  assert.deepStrictEqual(r, { delivered: 1 });
+  await assert.rejects(call(C.testDeliver, { user: { id: 1, role: 'ADMIN' }, body: { email: 'boss@u.edu' } }), (e) => status(e) === 404);
+  await assert.rejects(call(C.testDeliver, { user: { id: 1, role: 'ADMIN' }, body: { email: 'nobody@u.edu' } }), (e) => status(e) === 404);
 });
