@@ -10,6 +10,12 @@ export default function BackgroundChecks() {
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
+  const [alertMsg, setAlertMsg] = useState('');
+  const runAlerts = async () => {
+    setBusy(true);
+    try { const { data } = await api.post('/background/saved-alerts'); setAlertMsg(data.alerts ? `${data.alerts} alert batch(es) sent.` : 'Nothing to send right now (no saved event is closing within 24 hours or nearly full, or the alerts were already sent).'); }
+    catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
+  };
   const run = async () => {
     setBusy(true);
     try { const { data } = await api.post('/schedule-changes/run'); setResult(data); toast.success(data.changes ? `${data.changes} change(s) found. Students are being told.` : 'Check finished. No new changes.'); }
@@ -29,6 +35,12 @@ export default function BackgroundChecks() {
             </ul>
           </div>
         )}
+      </div>
+      <div className="card mt-4 max-w-2xl space-y-3 p-5">
+        <p className="font-medium text-slate-900">Saved event alerts</p>
+        <p className="text-sm text-slate-600">Tells students who saved an event (and did not register) when its registration closes within 24 hours or only a few seats are left. Each student gets each alert once per event.</p>
+        <button className="btn-primary" disabled={busy} onClick={runAlerts}>Send saved event alerts now</button>
+        {alertMsg && <p className="text-sm text-slate-700">{alertMsg}</p>}
       </div>
     </DashboardShell>
   );
