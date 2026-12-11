@@ -12,6 +12,7 @@ import EventFriends from '../../components/events/EventFriends.jsx';
 import EventLuckyDraw from '../../components/events/EventLuckyDraw.jsx';
 import EventPolls from '../../components/events/EventPolls.jsx';
 import EventCapsule from '../../components/events/EventCapsule.jsx';
+import ScheduleChangeNotice from '../../components/events/ScheduleChangeNotice.jsx';
 import EventRecap from '../../components/events/EventRecap.jsx';
 import SaveEventButton from '../../components/events/SaveEventButton.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -324,6 +325,7 @@ export default function EventDetail() {
 
           {published && <EventUpdatesTimeline eventId={event.id} />}
 
+          {published && user && <ScheduleChangeNotice eventId={event.id} onChanged={reload} />}
           {published && <EventChecklist eventId={event.id} />}
 
           {published && <EventFriends eventId={event.id} />}
