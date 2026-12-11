@@ -9,6 +9,7 @@ const { startWeeklyDigestJob } = require('./utils/weeklyDigest');
 const { startDuplicatePaymentJob } = require('./utils/duplicatePayments');
 const { startCancelledEventRefundJob } = require('./utils/cancelledEventRefunds');
 const { startCapsuleJob } = require('./utils/capsuleJob');
+const { startScheduleWatch } = require('./utils/scheduleWatch');
 const { startRatePromptJob } = require('./utils/ratePrompts');
 const { startClaimJob } = require('./utils/waitlistClaims');
 const coOrganizers = require('./utils/coOrganizers');
@@ -36,6 +37,7 @@ const server = app.listen(PORT, () => {
   startDuplicatePaymentJob();
   startCancelledEventRefundJob();
   startCapsuleJob();
+  startScheduleWatch();
   startRatePromptJob();
   startClaimJob();
   coOrganizers.startRefresh(prisma);

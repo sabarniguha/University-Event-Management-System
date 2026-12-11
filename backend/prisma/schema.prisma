@@ -228,6 +228,8 @@ model Event {
   issueReports IssueReport[]
   ideas EventIdea[]
   capsules EventCapsule[]
+  scheduleSnapshot EventScheduleSnapshot?
+  scheduleChanges  EventScheduleChange[]
 }
 
 model Registration {
@@ -961,4 +963,32 @@ model EventCapsule {
 
   @@unique([userId, eventId])
   @@index([deliveredAt, deliverAt])
+}
+
+// The schedule an event had when last checked, so a later change can be noticed and explained to students.
+model EventScheduleSnapshot {
+  eventId  Int      @id
+  startsAt DateTime
+  endsAt   DateTime
+  venue    String
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+// One recorded move of an event's date, time or venue. Registered students may cancel for a full refund until freeUntil.
+model EventScheduleChange {
+  id          Int      @id @default(autoincrement())
+  eventId     Int
+  oldStartsAt DateTime
+  oldEndsAt   DateTime
+  oldVenue    String
+  newStartsAt DateTime
+  newEndsAt   DateTime
+  newVenue    String
+  changedAt   DateTime @default(now())
+  freeUntil   DateTime
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, changedAt])
 }

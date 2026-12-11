@@ -565,6 +565,10 @@ On the admin **Payments** page, a **Cancelled but still paid** box lists each ev
 
 On an event page, a student who holds a seat for an upcoming event can seal a private **note to their future self** (3 to 500 characters). The note stays sealed (not even its author can read it) and is delivered as a notification (and a push when enabled) at 10 am India time, 30 days after the event ends, once per capsule. Until then the author can rewrite or throw it away. **Time Capsules** in the student menu lists every capsule: delivered ones show the note, sealed ones only the delivery date. A background job (every 30 minutes, also via the cron endpoint) delivers due capsules. Admins can try it out under **Capsule Test**, which delivers one student's sealed capsules immediately (the text goes only to that student, never to the admin). New table `EventCapsule`, migration `20261218000000_time_capsules`.
 
+### Schedule change protection
+
+When a published event's date, time or venue is changed, a background job (every 5 minutes, also via the cron endpoint) notices it and records the move. Every registered student gets a notification that says exactly what changed (old time or venue, then the new one), and for 3 days (never past the new start) the event page shows a **The schedule changed** box with the old and new details and a **Cancel my seat for free** button. Using it releases the seat (the waitlist moves up) and refunds the student in full if they paid; a failed refund is flagged "Needs refund" and the admins are told. Event pages keep showing the change for 14 days. New tables `EventScheduleSnapshot` and `EventScheduleChange`, migration `20261219000000_schedule_changes`. The first time the job sees an event it only stores the schedule, so nothing is announced for existing events.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
