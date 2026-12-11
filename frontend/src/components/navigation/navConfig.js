@@ -73,6 +73,7 @@ export const NAV = {
     { to: '/admin/best-time', label: 'Best Time to Host', icon: Lightbulb },
     { to: '/admin/ideas', label: 'Event Ideas', icon: Sparkles },
     { to: '/admin/capsule-test', label: 'Capsule Test', icon: Hourglass },
+    { to: '/admin/background-checks', label: 'Background Checks', icon: Hourglass },
     { to: '/admin/prizes', label: 'Prize Winners', icon: Gift },
     { to: '/admin/issues', label: 'Issue Reports', icon: ShieldAlert },
     { to: '/admin/ratings', label: 'Event Ratings', icon: Star },

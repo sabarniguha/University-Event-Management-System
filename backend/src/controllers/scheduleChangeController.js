@@ -69,4 +69,10 @@ const freeCancel = asyncHandler(async (req, res) => {
   res.json({ cancelled: true, refund });
 });
 
-module.exports = { forEvent, freeCancel, latest };
+// POST /api/schedule-changes/run  (admins) - runs the schedule check right now and says what it saw for each event.
+const { watchSchedules } = require('../utils/scheduleWatch');
+const runNow = asyncHandler(async (req, res) => {
+  res.json(await watchSchedules());
+});
+
+module.exports = { forEvent, freeCancel, latest, runNow };
