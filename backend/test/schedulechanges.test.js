@@ -47,7 +47,9 @@ test('the first look stores the schedule silently; a later move is recorded and 
   assert.strictEqual(snaps.length, 1);
   assert.strictEqual(notified.length, 0);
   events = [ev({ startsAt: t1, venue: 'Hall B' })]; regs = [{ userId: 3 }, { userId: 5 }];
-  assert.strictEqual((await W.watchSchedules(new Date('2026-12-10T00:00:00Z'))).changes, 1);
+  const run = await W.watchSchedules(new Date('2026-12-10T00:00:00Z'));
+  assert.strictEqual(run.changes, 1);
+  assert.ok(/CHANGED/.test(run.report[0].result));
   assert.strictEqual(created[0].oldVenue, 'Hall A');
   assert.strictEqual(created[0].newVenue, 'Hall B');
   assert.deepStrictEqual(notified[0].ids, [3, 5]);

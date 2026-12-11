@@ -56,6 +56,7 @@ const AdminProgress = page(() => import('./pages/admin/Progress.jsx'));
 const Recognition = page(() => import('./pages/shared/Recognition.jsx'));
 const PrizeWinners = page(() => import('./pages/shared/PrizeWinners.jsx'));
 const BestTime = page(() => import('./pages/organizer/BestTime.jsx'));
+const BackgroundChecks = page(() => import('./pages/admin/BackgroundChecks.jsx'));
 const CapsuleTest = page(() => import('./pages/admin/CapsuleTest.jsx'));
 const TimeCapsules = page(() => import('./pages/student/TimeCapsules.jsx'));
 const EventIdeas = page(() => import('./pages/shared/EventIdeas.jsx'));
@@ -214,6 +215,7 @@ export default function App() {
               <Route path="/admin/best-time" element={<BestTime />} />
               <Route path="/admin/ideas" element={<EventIdeas />} />
               <Route path="/admin/capsule-test" element={<CapsuleTest />} />
+              <Route path="/admin/background-checks" element={<BackgroundChecks />} />
               <Route path="/admin/prizes" element={<PrizeWinners />} />
               <Route path="/admin/issues" element={<IssueReports />} />
               <Route path="/admin/refund-requests" element={<RefundRequests />} />

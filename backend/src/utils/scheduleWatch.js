@@ -32,6 +32,7 @@ async function watchSchedules(now = new Date()) {
   if (running) return { changes: 0 };
   running = true;
   let changes = 0;
+  const report = [];
   try {
     const events = await prisma.event.findMany({
       where: { status: 'PUBLISHED', endsAt: { gt: now } },
@@ -44,15 +45,17 @@ async function watchSchedules(now = new Date()) {
       if (!snap) {
         // eslint-disable-next-line no-await-in-loop
         await prisma.eventScheduleSnapshot.upsert({ where: { eventId: ev.id }, create: { eventId: ev.id, ...current }, update: current });
+        report.push({ id: ev.id, title: ev.title, venue: ev.venue, result: 'schedule stored (first look)' });
         continue;
       }
-      if (!isChange(snap, ev)) continue;
+      if (!isChange(snap, ev)) { report.push({ id: ev.id, title: ev.title, venue: ev.venue, result: 'unchanged' }); continue; }
       const freeUntil = freeUntilFor(now, ev.startsAt);
       // eslint-disable-next-line no-await-in-loop
       await prisma.eventScheduleChange.create({ data: { eventId: ev.id, oldStartsAt: snap.startsAt, oldEndsAt: snap.endsAt, oldVenue: snap.venue, newStartsAt: ev.startsAt, newEndsAt: ev.endsAt, newVenue: ev.venue, changedAt: now, freeUntil } });
       // eslint-disable-next-line no-await-in-loop
       await prisma.eventScheduleSnapshot.update({ where: { eventId: ev.id }, data: current });
       changes += 1;
+      report.push({ id: ev.id, title: ev.title, venue: ev.venue, result: `CHANGED (${describe(snap, ev)})` });
       // eslint-disable-next-line no-await-in-loop
       const regs = await prisma.registration.findMany({ where: { eventId: ev.id, status: 'REGISTERED' }, select: { userId: true }, take: 5000 });
       const free = freeUntil > now ? ` If it no longer suits you, you can cancel for free${ev.fee > 0 ? ' with a full refund' : ''} until ${ist(freeUntil)}.` : '';
@@ -62,7 +65,7 @@ async function watchSchedules(now = new Date()) {
   } finally {
     running = false;
   }
-  return { changes };
+  return { changes, checked: report.length, report: report.slice(0, 60) };
 }
 
 let timer = null;
