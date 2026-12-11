@@ -8,6 +8,7 @@ const { refundDuplicates } = require('../utils/duplicatePayments');
 const { refundCancelledEvents } = require('../utils/cancelledEventRefunds');
 const { deliverDueCapsules } = require('../utils/capsuleJob');
 const { watchSchedules } = require('../utils/scheduleWatch');
+const { sendSavedAlerts } = require('../utils/savedAlerts');
 const { sendRatePrompts } = require('../utils/ratePrompts');
 const { expireClaims } = require('../utils/waitlistClaims');
 
@@ -32,6 +33,7 @@ router.post('/reminders', async (req, res) => {
     await refundCancelledEvents();
     await deliverDueCapsules();
     await watchSchedules();
+    await sendSavedAlerts();
     await sendRatePrompts();
     await expireClaims();
     res.json({ ok: true });

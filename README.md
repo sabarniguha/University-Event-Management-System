@@ -569,6 +569,10 @@ On an event page, a student who holds a seat for an upcoming event can seal a pr
 
 When a published event's date, time or venue is changed, a background job (every 5 minutes, also via the cron endpoint) notices it and records the move. Every registered student gets a notification that says exactly what changed (old time or venue, then the new one), and for 3 days (never past the new start) the event page shows a **The schedule changed** box with the old and new details and a **Cancel my seat for free** button. Using it releases the seat (the waitlist moves up) and refunds the student in full if they paid; a failed refund is flagged "Needs refund" and the admins are told. Event pages keep showing the change for 14 days. New tables `EventScheduleSnapshot` and `EventScheduleChange`, migration `20261219000000_schedule_changes`. The first time the job sees an event it only stores the schedule, so nothing is announced for existing events. Admins can run the check on demand under **Background Checks** (it lists what it saw for each event), which is also the quickest way to test.
 
+### Alerts for saved events
+
+Students who saved an event (and have not registered, joined its waitlist or been approved for it) get an in-app notification (and a push when enabled) when **registration is about to close** (deadline within 24 hours) and when **seats are running out** (at most 3 seats left, or 10% of the capacity, whichever is more). Each person gets each alert once per event. A background job runs every 15 minutes (also via the cron endpoint). No database change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
