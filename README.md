@@ -573,6 +573,10 @@ When a published event's date, time or venue is changed, a background job (every
 
 Students who saved an event (and have not registered, joined its waitlist or been approved for it) get an in-app notification (and a push when enabled) when **registration is about to close** (deadline within 24 hours) and when **seats are running out** (at most 3 seats left, or 10% of the capacity, whichever is more). Each person gets each alert once per event. A background job runs every 15 minutes (also via the cron endpoint). No database change.
 
+## AI event generator
+
+On **Create event**, organisers and admins see a box at the top: describe the event in a line or two and the form below is filled in (title, description, category, type, dates, venue, capacity, fee, eligibility, requirements, rules, agenda and FAQs). Nothing is saved until the organiser reviews and saves it. It does not invent speakers, team members, prices or contact details. It uses the same `GROQ_API_KEY` as the other AI helpers (set only in Render); without a key the box shows a clear message. Endpoint: `POST /api/event-ai/generate`, 30 requests per hour per user.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
