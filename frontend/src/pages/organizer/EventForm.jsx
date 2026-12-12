@@ -10,6 +10,7 @@ import ListEditor from '../../components/forms/ListEditor.jsx';
 import { Badge, ErrorBox, Loader } from '../../components/common/Ui.jsx';
 import { DEPARTMENTS, EVENT_TYPES, errMsg, toLocalInput } from '../../utils/format.js';
 import VenueClashWarning from '../../components/events/VenueClashWarning.jsx';
+import AiEventGenerator from '../../components/events/AiEventGenerator.jsx';
 
 const EMPTY = {
   title: '', description: '', category: 'General', eventType: '', bannerUrl: '', startsAt: '', endsAt: '', registrationDeadline: '',
@@ -97,6 +98,12 @@ export default function EventForm() {
     <DashboardShell title={editing ? 'Edit event' : 'Create event'} subtitle="Fill in the details. Nothing goes live until you publish or submit it." actions={editing && <Badge>{status}</Badge>}>
       {status === 'REJECTED' && <ErrorBox message={`This event was not approved: ${rejection}. Update it and submit again.`} />}
       <ErrorBox message={error} />
+      {!editing && (
+        <AiEventGenerator onApply={(g) => {
+          setForm((f) => ({ ...f, ...Object.fromEntries(Object.keys(EMPTY).filter((k) => g[k] !== undefined && k !== 'featured').map((k) => [k, g[k]])), onlineUrl: f.onlineUrl }));
+          setLists({ agenda: g.agenda || [], speakers: g.speakers || [], team: g.team || [], faqs: g.faqs || [] });
+        }} />
+      )}
       <form onSubmit={(e) => { e.preventDefault(); save('PUBLISHED'); }} className="space-y-6">
         <Section title="Basics">
           <div><label className="label" htmlFor="title">Title</label><input id="title" className="input" required minLength={3} maxLength={200} value={form.title} onChange={set('title')} /></div>
