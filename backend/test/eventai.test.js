@@ -72,3 +72,9 @@ test('generate reports a bad model reply as an error', async () => {
     await assert.rejects(call(C.generate, { user: { id: 1 }, body: { prompt: 'A hack night for juniors' } }), (e) => (e.status || e.statusCode) === 502);
   } finally { global.fetch = real; delete process.env.GROQ_API_KEY; }
 });
+
+test('department Other is never kept, and agenda times are plain clock times', () => {
+  const e = A.clean({ department: 'Other', agenda: [{ time: '2026-12-27T09:00', title: 'Welcome' }, { time: '15:30', title: 'Demo' }, { time: 'Noon', title: 'Lunch' }] }, ctx);
+  assert.strictEqual(e.department, '');
+  assert.deepStrictEqual(e.agenda.map((a) => a.time), ['9:00 AM', '3:30 PM', 'Noon']);
+});
