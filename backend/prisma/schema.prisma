@@ -141,6 +141,8 @@ model User {
   refundRequests RefundRequest[]
   issueReports IssueReport[]
   eventIdeas EventIdea[]
+  seatTransfersSent SeatTransfer[] @relation("SeatTransfersSent")
+  seatTransfersReceived SeatTransfer[] @relation("SeatTransfersReceived")
   capsules EventCapsule[]
   ideaVotes EventIdeaVote[]
   eventSeries EventSeries[]
@@ -227,6 +229,7 @@ model Event {
   @@index([category])
   issueReports IssueReport[]
   ideas EventIdea[]
+  seatTransfers SeatTransfer[]
   capsules EventCapsule[]
   scheduleSnapshot EventScheduleSnapshot?
   scheduleChanges  EventScheduleChange[]
@@ -250,6 +253,7 @@ model Registration {
   attendance  Attendance?
   certificate Certificate?
   waitlistClaim WaitlistClaim?
+  seatTransfers SeatTransfer[]
 
   @@unique([eventId, userId])
   @@index([userId])
@@ -991,4 +995,27 @@ model EventScheduleChange {
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@index([eventId, changedAt])
+}
+
+// A student hands a confirmed seat to a friend. The friend accepts or declines; on accept the registration,
+// a fresh ticket code and any paid payment for that seat move to them.
+model SeatTransfer {
+  id             Int       @id @default(autoincrement())
+  registrationId Int
+  eventId        Int
+  fromUserId     Int
+  toUserId       Int
+  note           String?
+  status         String    @default("PENDING")
+  createdAt      DateTime  @default(now())
+  respondedAt    DateTime?
+
+  registration Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  event        Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  from         User         @relation("SeatTransfersSent", fields: [fromUserId], references: [id], onDelete: Cascade)
+  to           User         @relation("SeatTransfersReceived", fields: [toUserId], references: [id], onDelete: Cascade)
+
+  @@index([toUserId, status])
+  @@index([fromUserId])
+  @@index([registrationId, status])
 }
