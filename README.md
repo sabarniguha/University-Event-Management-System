@@ -577,6 +577,10 @@ Students who saved an event (and have not registered, joined its waitlist or bee
 
 On **Create event**, organisers and admins see a box at the top: describe the event in a line or two and the form below is filled in (title, description, category, type, dates, venue, capacity, fee, eligibility, requirements, rules, agenda and FAQs). Nothing is saved until the organiser reviews and saves it. It does not invent speakers, team members, prices or contact details. It uses the same `GROQ_API_KEY` as the other AI helpers (set only in Render); without a key the box shows a clear message. Endpoint: `POST /api/event-ai/generate`, 30 requests per hour per user.
 
+## Seat transfer
+
+A student who cannot come can hand a confirmed seat to a friend from **My Registrations** (**Give seat**). The friend (a UniEvents student account, found by email) sees the offer there and in notifications and accepts or declines. On accept the registration moves to the friend with a fresh ticket code (the old QR stops working) and a paid payment for that seat moves with it, so nobody pays twice and the organiser's count does not change. The giver can withdraw a pending offer. Not allowed for team events, events where the organiser approves each person, events that have started, seats with an open refund request, or friends outside a department-limited event. Table `SeatTransfer` (migration 20261220000000). Endpoints under `/api/seat-transfers`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

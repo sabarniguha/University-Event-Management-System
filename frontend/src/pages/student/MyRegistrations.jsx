@@ -8,6 +8,7 @@ import DashboardShell from '../../components/DashboardShell.jsx';
 import { Badge, ConfirmDialog, DataTable, EmptyState, ErrorBox, Tabs } from '../../components/common/Ui.jsx';
 import { errMsg, fmtDate } from '../../utils/format.js';
 import WaitlistClaimBanner from '../../components/events/WaitlistClaimBanner.jsx';
+import { GiveSeatButton, SeatTransferBox } from '../../components/events/SeatTransferBox.jsx';
 
 const TABS = [['all', 'All'], ['upcoming', 'Upcoming'], ['past', 'Past'], ['waiting', 'Pending / waitlist'], ['cancelled', 'Cancelled']];
 
@@ -56,6 +57,7 @@ export default function MyRegistrations() {
   return (
     <DashboardShell title="My registrations" subtitle="Every event you have registered for, requested or joined the waitlist of.">
       <WaitlistClaimBanner onChange={reload} />
+      <SeatTransferBox onChange={reload} />
       <ErrorBox message={error} />
       <Tabs tabs={TABS.map(([value, label]) => ({ value, label }))} value={tab} onChange={setTab} />
       <DataTable columns={['Event', 'When', 'Status', 'Attendance', '']} loading={loading}
@@ -70,6 +72,7 @@ export default function MyRegistrations() {
               <td className="td">{r.attendance ? <Badge>{r.attendance.status}</Badge> : '-'}</td>
               <td className="td text-right">
                 {r.status === 'REGISTERED' && <Link to="/student/tickets" className="btn-outline btn-sm mr-2">Ticket</Link>}
+                {r.status === 'REGISTERED' && new Date(r.event.startsAt) > now && <GiveSeatButton registration={r} onDone={reload} />}
                 {r.status === 'AWAITING_PAYMENT' && <Link to={`/events/${r.event.id}`} className="btn-primary btn-sm mr-2">Pay now</Link>}
                 {r.status === 'CANCELLED' && canAsk.has(r.event.id) && <Link to="/student/payments" className="btn-outline btn-sm mr-2">Request refund</Link>}
                 {canCancel && <button className="btn-ghost btn-sm text-red-600" onClick={() => setTarget(r)}>Cancel</button>}
