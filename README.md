@@ -581,6 +581,10 @@ On **Create event**, organisers and admins see a box at the top: describe the ev
 
 A student who cannot come can hand a confirmed seat to a friend from **My Registrations** (**Give seat**). The friend (a UniEvents student account, found by email) sees the offer there and in notifications and accepts or declines. On accept the registration moves to the friend with a fresh ticket code (the old QR stops working) and a paid payment for that seat moves with it, so nobody pays twice and the organiser's count does not change. The giver can withdraw a pending offer. Not allowed for team events, events where the organiser approves each person, events that have started, seats with an open refund request, or friends outside a department-limited event. Table `SeatTransfer` (migration 20261220000000). Endpoints under `/api/seat-transfers`.
 
+## Ride share
+
+On an event page, students who hold a confirmed seat get a **Ride share** box: offer a ride (with free seats) or ask for one. Others ask for a seat (or offer a lift to someone who needs one) and the person who posted accepts or declines. Names show as first names only until a match; phone and email are shared only between the matched pair. Posts close when full or after the leaving time, can be cancelled, and a rider can back out (the seat reopens). Up to 3 active posts per student per event. Tables `EventRide` and `EventRideRequest` (migration 20261221000000). Endpoints under `/api/rides`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

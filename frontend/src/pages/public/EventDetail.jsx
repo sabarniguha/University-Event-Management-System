@@ -12,6 +12,7 @@ import EventFriends from '../../components/events/EventFriends.jsx';
 import EventLuckyDraw from '../../components/events/EventLuckyDraw.jsx';
 import EventPolls from '../../components/events/EventPolls.jsx';
 import EventCapsule from '../../components/events/EventCapsule.jsx';
+import RideShare from '../../components/events/RideShare.jsx';
 import ScheduleChangeNotice from '../../components/events/ScheduleChangeNotice.jsx';
 import EventRecap from '../../components/events/EventRecap.jsx';
 import SaveEventButton from '../../components/events/SaveEventButton.jsx';
@@ -332,6 +333,7 @@ export default function EventDetail() {
 
           {published && <EventPolls eventId={event.id} />}
           {published && user?.role === 'STUDENT' && <EventCapsule eventId={event.id} />}
+          {published && user?.role === 'STUDENT' && <RideShare eventId={event.id} />}
 
           {published && <EventLuckyDraw eventId={event.id} />}
 

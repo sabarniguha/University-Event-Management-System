@@ -142,6 +142,8 @@ model User {
   issueReports IssueReport[]
   eventIdeas EventIdea[]
   seatTransfersSent SeatTransfer[] @relation("SeatTransfersSent")
+  rides EventRide[]
+  rideRequests EventRideRequest[]
   seatTransfersReceived SeatTransfer[] @relation("SeatTransfersReceived")
   capsules EventCapsule[]
   ideaVotes EventIdeaVote[]
@@ -230,6 +232,7 @@ model Event {
   issueReports IssueReport[]
   ideas EventIdea[]
   seatTransfers SeatTransfer[]
+  rides EventRide[]
   capsules EventCapsule[]
   scheduleSnapshot EventScheduleSnapshot?
   scheduleChanges  EventScheduleChange[]
@@ -1018,4 +1021,41 @@ model SeatTransfer {
   @@index([toUserId, status])
   @@index([fromUserId])
   @@index([registrationId, status])
+}
+
+// Ride share. kind OFFER = "I am driving, N seats"; WANT = "I need a lift" (a driver who answers is the "request").
+model EventRide {
+  id        Int      @id @default(autoincrement())
+  eventId   Int
+  userId    Int
+  kind      String   @default("OFFER")
+  fromPlace String
+  departAt  DateTime
+  seats     Int      @default(1)
+  note      String?
+  status    String   @default("OPEN")
+  createdAt DateTime @default(now())
+
+  event    Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user     User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  requests EventRideRequest[]
+
+  @@index([eventId, status, departAt])
+  @@index([userId])
+}
+
+model EventRideRequest {
+  id          Int       @id @default(autoincrement())
+  rideId      Int
+  userId      Int
+  message     String?
+  status      String    @default("PENDING")
+  createdAt   DateTime  @default(now())
+  respondedAt DateTime?
+
+  ride EventRide @relation(fields: [rideId], references: [id], onDelete: Cascade)
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([rideId, userId])
+  @@index([userId])
 }
