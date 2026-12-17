@@ -589,6 +589,10 @@ On an event page, students who hold a confirmed seat get a **Ride share** box: o
 
 On an event page, students who hold a confirmed seat can tap **Find me a buddy** (with an optional one-line intro). They are paired straight away with another student who is also looking, preferring the same department, then the same year, then whoever signed up first; otherwise they wait and are told when someone joins. Only the two paired students see each other's contact details. Leaving frees the other student to be re-paired, and a buddy who gives up their seat is dropped automatically. Table `EventBuddy` (migration 20261222000000). Endpoints under `/api/buddies`.
 
+## Event health check
+
+On **Create event / Edit event**, the **Health check** box scans the draft before it is saved and lists problems in three levels: things to fix (end before start, deadline after the start, no venue or capacity, team size mix-up, an outside sign-up link with no deadline), risks (paid event with no refund rule, no online link, no contact, venue already booked, early-bird price not lower, fees with online payments off) and tips (short description, no agenda, FAQs, banner, what to bring, who can join, odd start hour). Obvious problems have a one-tap fix that edits the form. A score out of 100 summarises it. Nothing is saved or blocked. No schema change. Endpoint `POST /api/event-health/check`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
