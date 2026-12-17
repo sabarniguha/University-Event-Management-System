@@ -144,6 +144,7 @@ model User {
   seatTransfersSent SeatTransfer[] @relation("SeatTransfersSent")
   rides EventRide[]
   rideRequests EventRideRequest[]
+  buddies EventBuddy[]
   seatTransfersReceived SeatTransfer[] @relation("SeatTransfersReceived")
   capsules EventCapsule[]
   ideaVotes EventIdeaVote[]
@@ -233,6 +234,7 @@ model Event {
   ideas EventIdea[]
   seatTransfers SeatTransfer[]
   rides EventRide[]
+  buddies EventBuddy[]
   capsules EventCapsule[]
   scheduleSnapshot EventScheduleSnapshot?
   scheduleChanges  EventScheduleChange[]
@@ -1058,4 +1060,22 @@ model EventRideRequest {
 
   @@unique([rideId, userId])
   @@index([userId])
+}
+
+// Attendance buddy: a student going to an event asks to be paired with another student going too.
+model EventBuddy {
+  id        Int       @id @default(autoincrement())
+  eventId   Int
+  userId    Int
+  status    String    @default("LOOKING")
+  partnerId Int?
+  intro     String?
+  createdAt DateTime  @default(now())
+  matchedAt DateTime?
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@index([eventId, status])
 }
