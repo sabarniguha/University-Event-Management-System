@@ -11,6 +11,7 @@ import { Badge, ErrorBox, Loader } from '../../components/common/Ui.jsx';
 import { DEPARTMENTS, EVENT_TYPES, errMsg, toLocalInput } from '../../utils/format.js';
 import VenueClashWarning from '../../components/events/VenueClashWarning.jsx';
 import AiEventGenerator from '../../components/events/AiEventGenerator.jsx';
+import EventHealthCheck from '../../components/events/EventHealthCheck.jsx';
 
 const EMPTY = {
   title: '', description: '', category: 'General', eventType: '', bannerUrl: '', startsAt: '', endsAt: '', registrationDeadline: '',
@@ -225,6 +226,8 @@ export default function EventForm() {
           </div>
           <div><label className="label" htmlFor="terms">Terms and conditions</label><textarea id="terms" className="input min-h-[90px]" value={form.terms} onChange={set('terms')} /></div>
         </Section>
+
+        <EventHealthCheck form={form} lists={lists} eventId={editing ? Number(id) : undefined} onFix={(set) => setForm((f) => ({ ...f, ...set }))} />
 
         <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 bg-white/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
           {!live && <button type="button" className="btn-outline" disabled={busy} onClick={() => save('DRAFT')}>Save as draft</button>}
