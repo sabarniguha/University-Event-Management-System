@@ -585,6 +585,10 @@ A student who cannot come can hand a confirmed seat to a friend from **My Regist
 
 On an event page, students who hold a confirmed seat get a **Ride share** box: offer a ride (with free seats) or ask for one. Others ask for a seat (or offer a lift to someone who needs one) and the person who posted accepts or declines. Names show as first names only until a match; phone and email are shared only between the matched pair. Posts close when full or after the leaving time, can be cancelled, and a rider can back out (the seat reopens). Up to 3 active posts per student per event. Tables `EventRide` and `EventRideRequest` (migration 20261221000000). Endpoints under `/api/rides`.
 
+## Attendance buddy
+
+On an event page, students who hold a confirmed seat can tap **Find me a buddy** (with an optional one-line intro). They are paired straight away with another student who is also looking, preferring the same department, then the same year, then whoever signed up first; otherwise they wait and are told when someone joins. Only the two paired students see each other's contact details. Leaving frees the other student to be re-paired, and a buddy who gives up their seat is dropped automatically. Table `EventBuddy` (migration 20261222000000). Endpoints under `/api/buddies`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
