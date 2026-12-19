@@ -148,6 +148,7 @@ model User {
   judgeOf EventJudge[]
   judgeScores JudgeScore[]
   needs RegistrationNeeds[]
+  lostFound LostFoundItem[]
   seatTransfersReceived SeatTransfer[] @relation("SeatTransfersReceived")
   capsules EventCapsule[]
   ideaVotes EventIdeaVote[]
@@ -244,6 +245,7 @@ model Event {
   judging EventJudging?
   needsConfig EventNeedsConfig?
   materials EventMaterial[]
+  lostFound LostFoundItem[]
   needs RegistrationNeeds[]
   capsules EventCapsule[]
   scheduleSnapshot EventScheduleSnapshot?
@@ -1190,4 +1192,24 @@ model EventMaterial {
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@index([eventId, createdAt])
+}
+
+// "I lost this" / "I found this" posts for an event, visible to people who hold a seat and to the organisers.
+model LostFoundItem {
+  id          Int       @id @default(autoincrement())
+  eventId     Int
+  userId      Int
+  kind        String
+  title       String
+  description String?
+  place       String?
+  status      String    @default("OPEN")
+  createdAt   DateTime  @default(now())
+  resolvedAt  DateTime?
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, status, createdAt])
+  @@index([userId])
 }

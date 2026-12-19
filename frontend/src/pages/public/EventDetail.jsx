@@ -17,6 +17,7 @@ import AttendanceBuddy from '../../components/events/AttendanceBuddy.jsx';
 import JudgingResults from '../../components/events/JudgingResults.jsx';
 import NeedsForm from '../../components/events/NeedsForm.jsx';
 import MaterialsBox from '../../components/events/MaterialsBox.jsx';
+import LostFoundBox from '../../components/events/LostFoundBox.jsx';
 import ScheduleChangeNotice from '../../components/events/ScheduleChangeNotice.jsx';
 import EventRecap from '../../components/events/EventRecap.jsx';
 import SaveEventButton from '../../components/events/SaveEventButton.jsx';
@@ -342,6 +343,7 @@ export default function EventDetail() {
           {published && user?.role === 'STUDENT' && <NeedsForm eventId={event.id} />}
           {published && <JudgingResults eventId={event.id} />}
           {published && user && <MaterialsBox eventId={event.id} />}
+          {published && user && <LostFoundBox eventId={event.id} />}
 
           {published && <EventLuckyDraw eventId={event.id} />}
 
