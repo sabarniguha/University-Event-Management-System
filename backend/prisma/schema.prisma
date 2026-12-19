@@ -147,6 +147,7 @@ model User {
   buddies EventBuddy[]
   judgeOf EventJudge[]
   judgeScores JudgeScore[]
+  needs RegistrationNeeds[]
   seatTransfersReceived SeatTransfer[] @relation("SeatTransfersReceived")
   capsules EventCapsule[]
   ideaVotes EventIdeaVote[]
@@ -241,6 +242,8 @@ model Event {
   judges EventJudge[]
   judgeScores JudgeScore[]
   judging EventJudging?
+  needsConfig EventNeedsConfig?
+  needs RegistrationNeeds[]
   capsules EventCapsule[]
   scheduleSnapshot EventScheduleSnapshot?
   scheduleChanges  EventScheduleChange[]
@@ -1141,4 +1144,33 @@ model EventJudging {
   updatedAt   DateTime  @default(now()) @updatedAt
 
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+// Optional questions an event asks its students (food, T-shirt size, accessibility). Off unless the organiser turns them on.
+model EventNeedsConfig {
+  id        Int      @id @default(autoincrement())
+  eventId   Int      @unique
+  askFood   Boolean  @default(false)
+  askShirt  Boolean  @default(false)
+  askAccess Boolean  @default(false)
+  updatedAt DateTime @default(now()) @updatedAt
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+model RegistrationNeeds {
+  id          Int      @id @default(autoincrement())
+  eventId     Int
+  userId      Int
+  food        String?
+  allergies   String?
+  shirtSize   String?
+  accessNeeds String?
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@index([userId])
 }

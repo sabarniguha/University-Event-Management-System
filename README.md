@@ -597,6 +597,10 @@ On **Create event / Edit event**, the **Health check** box scans the draft befor
 
 For competitions, hackathons and contests. On an event, the organiser (or co-organiser or admin) opens **Judging**: sets scoring criteria (name, top score, weight, up to 8), adds judges by account email, opens scoring, watches a live leaderboard, and publishes the results. Judges (any signed-in user added to the event) see their events under **Judging** and score each entry (a team for team events, a registered student otherwise); they can not score their own entry and can edit marks while scoring is open. An entry's score is the average of the judges' weighted percentages; with 5 or more judges the highest and lowest are dropped. Equal scores share a rank. Criteria lock once scoring starts. Publishing shows a **Results** box on the public event page and notifies participants. Tables `JudgingCriterion`, `EventJudge`, `JudgeScore`, `EventJudging` (migration 20261223000000). Endpoints under `/api/judging`.
 
+## Catering and needs summary
+
+On an event, the organiser opens **Catering** and turns on any of three optional questions: food preference (with allergies), T-shirt size, accessibility needs. Nothing is asked unless switched on; turning one on notifies students who already hold a seat. Students answer in a short box on the event page and can change it until the event. The organiser sees totals (for example 38 vegetarian, 12 non-vegetarian, sizes M and L), who has not answered, allergies and accessibility notes, and can download everything as CSV. Only the event's organisers see individual answers. Tables `EventNeedsConfig` and `RegistrationNeeds` (migration 20261224000000). Endpoints under `/api/needs`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
