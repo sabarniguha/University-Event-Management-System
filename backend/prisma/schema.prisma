@@ -243,6 +243,7 @@ model Event {
   judgeScores JudgeScore[]
   judging EventJudging?
   needsConfig EventNeedsConfig?
+  materials EventMaterial[]
   needs RegistrationNeeds[]
   capsules EventCapsule[]
   scheduleSnapshot EventScheduleSnapshot?
@@ -1173,4 +1174,20 @@ model RegistrationNeeds {
 
   @@unique([eventId, userId])
   @@index([userId])
+}
+
+// A link the organiser shares after (or before) an event: slides, notes, a recording, a form.
+model EventMaterial {
+  id        Int      @id @default(autoincrement())
+  eventId   Int
+  addedById Int?
+  title     String
+  url       String
+  kind      String   @default("LINK")
+  note      String?
+  createdAt DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, createdAt])
 }
