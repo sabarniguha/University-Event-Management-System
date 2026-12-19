@@ -605,6 +605,10 @@ On an event, the organiser opens **Catering** and turns on any of three optional
 
 On an event page the organiser (or a co-organiser or admin) sees **Materials** with an **Add material** button: a title, a web link (slides, notes, a recording, a form) and an optional note. Students with a confirmed seat see the list and get one notification a day when new material is added. Nobody else sees it. Only plain http(s) links are accepted. Up to 50 items per event. Table `EventMaterial` (migration 20261225000000). Endpoints under `/api/materials`.
 
+## Lost and found
+
+Each event page has a **Lost and found** board for people with a confirmed seat and the organisers. Anyone can post "I lost..." or "I found..." (item, place, details), from the day before the event until 14 days after it ends, up to 5 open posts each. Others tap **That is mine** or **I found it**, which sends the poster a notification with their name and email, so no contact details are shown on the board. The poster or an organiser marks it sorted or removes it. Table `LostFoundItem` (migration 20261226000000). Endpoints under `/api/lost-found`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
