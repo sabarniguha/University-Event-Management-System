@@ -63,6 +63,7 @@ const EventIdeas = page(() => import('./pages/shared/EventIdeas.jsx'));
 const JudgingHome = page(() => import('./pages/shared/JudgingHome.jsx'));
 const JudgeSheet = page(() => import('./pages/shared/JudgeSheet.jsx'));
 const EventJudging = page(() => import('./pages/organizer/EventJudging.jsx'));
+const EventNeeds = page(() => import('./pages/organizer/EventNeeds.jsx'));
 const RefundRequests = page(() => import('./pages/shared/RefundRequests.jsx'));
 const ReportIssue = page(() => import('./pages/shared/ReportIssue.jsx'));
 const IssueReports = page(() => import('./pages/admin/IssueReports.jsx'));
@@ -207,6 +208,7 @@ export default function App() {
               <Route path="/organizer/events/:id/budget" element={<EventBudget />} />
               <Route path="/organizer/events/:id/co-organisers" element={<EventCoOrganizers />} />
               <Route path="/organizer/events/:id/judging" element={<EventJudging />} />
+              <Route path="/organizer/events/:id/needs" element={<EventNeeds />} />
               <Route path="/organizer/events/:id/series" element={<EventSeries />} />
               <Route path="/organizer/events/:id/gallery" element={<EventGallery />} />
               <Route path="/organizer/certificates" element={<OrganizerCertificates />} />
