@@ -145,6 +145,8 @@ model User {
   rides EventRide[]
   rideRequests EventRideRequest[]
   buddies EventBuddy[]
+  judgeOf EventJudge[]
+  judgeScores JudgeScore[]
   seatTransfersReceived SeatTransfer[] @relation("SeatTransfersReceived")
   capsules EventCapsule[]
   ideaVotes EventIdeaVote[]
@@ -235,6 +237,10 @@ model Event {
   seatTransfers SeatTransfer[]
   rides EventRide[]
   buddies EventBuddy[]
+  judgingCriteria JudgingCriterion[]
+  judges EventJudge[]
+  judgeScores JudgeScore[]
+  judging EventJudging?
   capsules EventCapsule[]
   scheduleSnapshot EventScheduleSnapshot?
   scheduleChanges  EventScheduleChange[]
@@ -1078,4 +1084,61 @@ model EventBuddy {
 
   @@unique([eventId, userId])
   @@index([eventId, status])
+}
+
+// Judging and scoring. An entry is a team (key "t:<teamId>") for team events or a student (key "u:<userId>") otherwise.
+model JudgingCriterion {
+  id       Int    @id @default(autoincrement())
+  eventId  Int
+  name     String
+  maxScore Int    @default(10)
+  weight   Int    @default(1)
+  position Int    @default(0)
+
+  event  Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  scores JudgeScore[]
+
+  @@index([eventId])
+}
+
+model EventJudge {
+  id        Int      @id @default(autoincrement())
+  eventId   Int
+  userId    Int
+  addedById Int?
+  createdAt DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+  @@index([userId])
+}
+
+model JudgeScore {
+  id          Int      @id @default(autoincrement())
+  eventId     Int
+  judgeId     Int
+  entryKey    String
+  criterionId Int
+  score       Int
+  updatedAt   DateTime @default(now()) @updatedAt
+
+  event     Event            @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  judge     User             @relation(fields: [judgeId], references: [id], onDelete: Cascade)
+  criterion JudgingCriterion @relation(fields: [criterionId], references: [id], onDelete: Cascade)
+
+  @@unique([judgeId, entryKey, criterionId])
+  @@index([eventId, entryKey])
+}
+
+// One row per event once judging is set up. status: SETUP, OPEN (judges can score), PUBLISHED (results are public).
+model EventJudging {
+  id          Int       @id @default(autoincrement())
+  eventId     Int       @unique
+  status      String    @default("SETUP")
+  publishedAt DateTime?
+  updatedAt   DateTime  @default(now()) @updatedAt
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 }

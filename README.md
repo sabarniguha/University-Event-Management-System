@@ -593,6 +593,10 @@ On an event page, students who hold a confirmed seat can tap **Find me a buddy**
 
 On **Create event / Edit event**, the **Health check** box scans the draft before it is saved and lists problems in three levels: things to fix (end before start, deadline after the start, no venue or capacity, team size mix-up, an outside sign-up link with no deadline), risks (paid event with no refund rule, no online link, no contact, venue already booked, early-bird price not lower, fees with online payments off) and tips (short description, no agenda, FAQs, banner, what to bring, who can join, odd start hour). Obvious problems have a one-tap fix that edits the form. A score out of 100 summarises it. Nothing is saved or blocked. No schema change. Endpoint `POST /api/event-health/check`.
 
+## Judging and scoring
+
+For competitions, hackathons and contests. On an event, the organiser (or co-organiser or admin) opens **Judging**: sets scoring criteria (name, top score, weight, up to 8), adds judges by account email, opens scoring, watches a live leaderboard, and publishes the results. Judges (any signed-in user added to the event) see their events under **Judging** and score each entry (a team for team events, a registered student otherwise); they can not score their own entry and can edit marks while scoring is open. An entry's score is the average of the judges' weighted percentages; with 5 or more judges the highest and lowest are dropped. Equal scores share a rank. Criteria lock once scoring starts. Publishing shows a **Results** box on the public event page and notifies participants. Tables `JudgingCriterion`, `EventJudge`, `JudgeScore`, `EventJudging` (migration 20261223000000). Endpoints under `/api/judging`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
