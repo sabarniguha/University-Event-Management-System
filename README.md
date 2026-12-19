@@ -601,6 +601,10 @@ For competitions, hackathons and contests. On an event, the organiser (or co-org
 
 On an event, the organiser opens **Catering** and turns on any of three optional questions: food preference (with allergies), T-shirt size, accessibility needs. Nothing is asked unless switched on; turning one on notifies students who already hold a seat. Students answer in a short box on the event page and can change it until the event. The organiser sees totals (for example 38 vegetarian, 12 non-vegetarian, sizes M and L), who has not answered, allergies and accessibility notes, and can download everything as CSV. Only the event's organisers see individual answers. Tables `EventNeedsConfig` and `RegistrationNeeds` (migration 20261224000000). Endpoints under `/api/needs`.
 
+## Event materials
+
+On an event page the organiser (or a co-organiser or admin) sees **Materials** with an **Add material** button: a title, a web link (slides, notes, a recording, a form) and an optional note. Students with a confirmed seat see the list and get one notification a day when new material is added. Nobody else sees it. Only plain http(s) links are accepted. Up to 50 items per event. Table `EventMaterial` (migration 20261225000000). Endpoints under `/api/materials`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
