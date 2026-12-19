@@ -1,6 +1,6 @@
 import {
   Award, BarChart3, TrendingUp, Bell, CalendarDays, CheckCircle2, ClipboardList, History, LayoutDashboard,
-  Megaphone, PlusCircle, QrCode, ScanLine, ScrollText, Search, Settings, ShieldCheck, Star, Tag, Ticket, Trophy, User, UserCheck, UserCog, Users, Wallet, FileText, Lightbulb, Target, Gift, Bookmark, ShieldAlert, Undo2, Sparkles, Hourglass } from 'lucide-react';
+  Megaphone, PlusCircle, QrCode, ScanLine, ScrollText, Search, Settings, ShieldCheck, Star, Tag, Ticket, Trophy, User, UserCheck, UserCog, Users, Wallet, FileText, Lightbulb, Target, Gift, Bookmark, ShieldAlert, Undo2, Sparkles, Hourglass, Gavel } from 'lucide-react';
 
 // One list per role. Every entry points at a real page (see App.jsx).
 export const NAV = {
@@ -20,6 +20,7 @@ export const NAV = {
     { to: '/student/saved', label: 'Saved Events', icon: Bookmark },
     { to: '/student/ideas', label: 'Event Ideas', icon: Sparkles },
     { to: '/student/capsules', label: 'Time Capsules', icon: Hourglass },
+    { to: '/judging', label: 'Judging', icon: Gavel },
     { to: '/student/calendar', label: 'My Calendar', icon: CalendarDays },
     { to: '/student/quests', label: 'Weekly Quests', icon: Target },
     { to: '/student/reports', label: 'My Report (PDF)', icon: FileText },
@@ -48,6 +49,7 @@ export const NAV = {
     { to: '/organizer/best-time', label: 'Best Time to Host', icon: Lightbulb },
     { to: '/organizer/ideas', label: 'Event Ideas', icon: Sparkles },
     { to: '/organizer/prizes', label: 'Prize Winners', icon: Gift },
+    { to: '/judging', label: 'Judging', icon: Gavel },
     { to: '/organizer/reports', label: 'Reports (PDF)', icon: FileText },
     { to: '/announcements', label: 'Announcements', icon: Megaphone },
     { to: '/notifications', label: 'Notifications', icon: Bell },
@@ -67,6 +69,7 @@ export const NAV = {
     { to: '/admin/scan', label: 'Scan Tickets', icon: QrCode },
     { to: '/admin/certificates', label: 'Certificates', icon: Award },
     { to: '/admin/analytics', label: 'Reports & Analytics', icon: BarChart3 },
+    { to: '/judging', label: 'Judging', icon: Gavel },
     { to: '/admin/progress', label: 'Progress Analysis', icon: TrendingUp },
     { to: '/admin/recognition', label: 'Badges and Leaderboard', icon: Trophy },
     { to: '/admin/calendar', label: 'Campus Calendar', icon: CalendarDays },

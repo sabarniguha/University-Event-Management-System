@@ -60,6 +60,9 @@ const BackgroundChecks = page(() => import('./pages/admin/BackgroundChecks.jsx')
 const CapsuleTest = page(() => import('./pages/admin/CapsuleTest.jsx'));
 const TimeCapsules = page(() => import('./pages/student/TimeCapsules.jsx'));
 const EventIdeas = page(() => import('./pages/shared/EventIdeas.jsx'));
+const JudgingHome = page(() => import('./pages/shared/JudgingHome.jsx'));
+const JudgeSheet = page(() => import('./pages/shared/JudgeSheet.jsx'));
+const EventJudging = page(() => import('./pages/organizer/EventJudging.jsx'));
 const RefundRequests = page(() => import('./pages/shared/RefundRequests.jsx'));
 const ReportIssue = page(() => import('./pages/shared/ReportIssue.jsx'));
 const IssueReports = page(() => import('./pages/admin/IssueReports.jsx'));
@@ -149,6 +152,8 @@ export default function App() {
             <Route path="/announcements" element={<Announcements />} />
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/staff" element={<StaffDuty />} />
+            <Route path="/judging" element={<JudgingHome />} />
+            <Route path="/judging/:id" element={<JudgeSheet />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/report-issue" element={<ReportIssue />} />
@@ -201,6 +206,7 @@ export default function App() {
               <Route path="/organizer/events/:id/live" element={<LiveCheckin />} />
               <Route path="/organizer/events/:id/budget" element={<EventBudget />} />
               <Route path="/organizer/events/:id/co-organisers" element={<EventCoOrganizers />} />
+              <Route path="/organizer/events/:id/judging" element={<EventJudging />} />
               <Route path="/organizer/events/:id/series" element={<EventSeries />} />
               <Route path="/organizer/events/:id/gallery" element={<EventGallery />} />
               <Route path="/organizer/certificates" element={<OrganizerCertificates />} />
