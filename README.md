@@ -621,6 +621,10 @@ The admin lists what the campus owns under **Equipment** (projectors, mics, chai
 
 Every student has a personal invite link (`/r/<code>`, shown under **Invite Friends** with copy and WhatsApp buttons). The code is signed with the server secret, so nothing is stored for it and it can not be guessed. A friend who signs up through the link is linked to the inviter the first time they open their dashboard (within 14 days of signing up, once, never to themselves). When the friend is marked present at their first event, a background job (every 30 minutes, also in the cron endpoint) rewards both: 20 bonus points to the inviter and 10 to the friend, with a notification each. Referral bonus points are shown on the Invite Friends page and are kept separate from the event points on the main leaderboard, so existing scoring is unchanged. There is a **Top referrers** list. Table `Referral` (migration 20261229000000). Endpoints under `/api/referrals`.
 
+## Two-factor sign-in for organisers
+
+Two-factor sign-in (authenticator app plus backup codes) was admin-only. Organisers can now turn it on too from Settings. Admins can reset a locked-out organiser from User management.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

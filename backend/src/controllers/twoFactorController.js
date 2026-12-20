@@ -64,7 +64,7 @@ const loginWithCode = asyncHandler(async (req, res) => {
 });
 
 const adminOnly = (req) => {
-  if (req.user.role !== 'ADMIN') throw new HttpError(403, 'Two-factor sign-in is available for admin accounts.');
+  if (!['ADMIN', 'ORGANIZER'].includes(req.user.role)) throw new HttpError(403, 'Two-factor sign-in is available for admin and organiser accounts.');
   if (isReadOnlyDemoAdmin(req.user)) throw new HttpError(403, 'The demo admin cannot use two-factor sign-in.');
 };
 
@@ -74,7 +74,7 @@ const loadMe = (req) => prisma.user.findUnique({ where: { id: req.user.id } });
 const status = asyncHandler(async (req, res) => {
   const u = await loadMe(req);
   res.json({
-    available: req.user.role === 'ADMIN' && !isReadOnlyDemoAdmin(req.user),
+    available: ['ADMIN', 'ORGANIZER'].includes(req.user.role) && !isReadOnlyDemoAdmin(req.user),
     enabled: Boolean(u.twoFactorEnabledAt),
     backupCodesLeft: Array.isArray(u.twoFactorBackup) ? u.twoFactorBackup.length : 0,
   });
