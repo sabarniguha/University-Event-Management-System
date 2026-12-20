@@ -609,6 +609,10 @@ On an event page the organiser (or a co-organiser or admin) sees **Materials** w
 
 Each event page has a **Lost and found** board for people with a confirmed seat and the organisers. Anyone can post "I lost..." or "I found..." (item, place, details), from the day before the event until 14 days after it ends, up to 5 open posts each. Others tap **That is mine** or **I found it**, which sends the poster a notification with their name and email, so no contact details are shown on the board. The poster or an organiser marks it sorted or removes it. Table `LostFoundItem` (migration 20261226000000). Endpoints under `/api/lost-found`.
 
+## Class timetable clash warning
+
+Students add their weekly classes once under **My Timetable** (day, time, class name; overlapping classes on one day are refused). On every event page a banner then warns if the event overlaps a class, checking each day of multi-day events. It is advisory only: registration is never blocked. Times are read in the campus time zone (`CAMPUS_TIMEZONE`, default `Asia/Kolkata`). Table `ClassSlot` (migration 20261227000000). Endpoints under `/api/timetable`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

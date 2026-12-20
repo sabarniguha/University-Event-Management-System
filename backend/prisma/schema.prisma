@@ -146,6 +146,7 @@ model User {
   rideRequests EventRideRequest[]
   buddies EventBuddy[]
   judgeOf EventJudge[]
+  classSlots ClassSlot[]
   judgeScores JudgeScore[]
   needs RegistrationNeeds[]
   lostFound LostFoundItem[]
@@ -1211,5 +1212,20 @@ model LostFoundItem {
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([eventId, status, createdAt])
+  @@index([userId])
+}
+
+// One weekly class. weekday is 1 (Monday) to 7 (Sunday); startMin and endMin are minutes after midnight, campus time.
+model ClassSlot {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  weekday   Int
+  startMin  Int
+  endMin    Int
+  title     String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@index([userId])
 }

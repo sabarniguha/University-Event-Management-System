@@ -64,6 +64,7 @@ const JudgingHome = page(() => import('./pages/shared/JudgingHome.jsx'));
 const JudgeSheet = page(() => import('./pages/shared/JudgeSheet.jsx'));
 const EventJudging = page(() => import('./pages/organizer/EventJudging.jsx'));
 const EventNeeds = page(() => import('./pages/organizer/EventNeeds.jsx'));
+const Timetable = page(() => import('./pages/student/Timetable.jsx'));
 const RefundRequests = page(() => import('./pages/shared/RefundRequests.jsx'));
 const ReportIssue = page(() => import('./pages/shared/ReportIssue.jsx'));
 const IssueReports = page(() => import('./pages/admin/IssueReports.jsx'));
@@ -177,6 +178,7 @@ export default function App() {
               <Route path="/student/quests" element={<Quests />} />
               <Route path="/student/saved" element={<SavedEvents />} />
               <Route path="/student/ideas" element={<EventIdeas />} />
+              <Route path="/student/timetable" element={<Timetable />} />
               <Route path="/student/capsules" element={<TimeCapsules />} />
               <Route path="/student/volunteer/certificate" element={<VolunteerCertificate />} />
               <Route path="/student/certificates/:certificateId" element={<CertificateView />} />
