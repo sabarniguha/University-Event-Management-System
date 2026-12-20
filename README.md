@@ -613,6 +613,10 @@ Each event page has a **Lost and found** board for people with a confirmed seat 
 
 Students add their weekly classes once under **My Timetable** (day, time, class name; overlapping classes on one day are refused). On every event page a banner then warns if the event overlaps a class, checking each day of multi-day events. It is advisory only: registration is never blocked. Times are read in the campus time zone (`CAMPUS_TIMEZONE`, default `Asia/Kolkata`). Table `ClassSlot` (migration 20261227000000). Endpoints under `/api/timetable`.
 
+## Equipment and resource booking
+
+The admin lists what the campus owns under **Equipment** (projectors, mics, chairs...) with how many exist. An organiser opens **Equipment** on their event, sees how many of each item are free for the event's own time slot, and requests some. The admin approves or declines (with an optional note) from one list. Approving is refused if it would give overlapping events more than the campus owns, so double booking can not happen. Both sides are notified; organisers can withdraw a request or give approved items back, and a declined request can be asked for again. Cancelled events do not hold items. Tables `Equipment` and `EquipmentBooking` (migration 20261228000000). Endpoints under `/api/equipment`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
