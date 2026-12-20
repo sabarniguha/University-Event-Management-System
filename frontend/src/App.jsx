@@ -67,6 +67,8 @@ const EventNeeds = page(() => import('./pages/organizer/EventNeeds.jsx'));
 const Timetable = page(() => import('./pages/student/Timetable.jsx'));
 const EventEquipment = page(() => import('./pages/organizer/EventEquipment.jsx'));
 const EquipmentAdmin = page(() => import('./pages/admin/EquipmentAdmin.jsx'));
+const Referrals = page(() => import('./pages/student/Referrals.jsx'));
+const ReferralLanding = page(() => import('./pages/public/ReferralLanding.jsx'));
 const RefundRequests = page(() => import('./pages/shared/RefundRequests.jsx'));
 const ReportIssue = page(() => import('./pages/shared/ReportIssue.jsx'));
 const IssueReports = page(() => import('./pages/admin/IssueReports.jsx'));
@@ -147,6 +149,7 @@ export default function App() {
           <Route path="/verify-ticket" element={<VerifyTicket />} />
           <Route path="/offline-tickets" element={<OfflineTickets />} />
           <Route path="/verify-ticket/:code" element={<VerifyTicket />} />
+          <Route path="/r/:code" element={<ReferralLanding />} />
           <Route path="*" element={<NotFound />} />
         </Route>
 
@@ -181,6 +184,7 @@ export default function App() {
               <Route path="/student/saved" element={<SavedEvents />} />
               <Route path="/student/ideas" element={<EventIdeas />} />
               <Route path="/student/timetable" element={<Timetable />} />
+              <Route path="/student/referrals" element={<Referrals />} />
               <Route path="/student/capsules" element={<TimeCapsules />} />
               <Route path="/student/volunteer/certificate" element={<VolunteerCertificate />} />
               <Route path="/student/certificates/:certificateId" element={<CertificateView />} />

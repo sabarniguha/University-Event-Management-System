@@ -9,6 +9,7 @@ import DashboardShell from '../../components/DashboardShell.jsx';
 import { Skeleton, StatCard, ErrorBox } from '../../components/common/Ui.jsx';
 import { TrendChart, BarsChart } from '../../components/charts/Charts.jsx';
 import PendingPayments from '../../components/dashboard/PendingPayments.jsx';
+import ReferralClaim from '../../components/dashboard/ReferralClaim.jsx';
 import MonthCalendar from '../../components/events/MonthCalendar.jsx';
 import FeaturedStrip from '../../components/events/FeaturedStrip.jsx';
 import RewardsCard from '../../components/dashboard/RewardsCard.jsx';
@@ -37,6 +38,7 @@ export default function StudentDashboard() {
   return (
     <DashboardShell title={`Welcome back, ${user.name.split(' ')[0]}`} subtitle="Your events, tickets and progress at a glance." actions={<Link to="/events" className="btn-primary">Discover events</Link>}>
       <ErrorBox message={error} />
+      <ReferralClaim />
       <PendingPayments />
       {!user.emailVerifiedAt && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-yellow-200 bg-yellow-50 px-4 py-3 text-sm text-yellow-800">

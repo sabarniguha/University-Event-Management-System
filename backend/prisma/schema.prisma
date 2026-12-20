@@ -147,6 +147,8 @@ model User {
   buddies EventBuddy[]
   judgeOf EventJudge[]
   classSlots ClassSlot[]
+  referralsMade Referral[] @relation("ReferralsMade")
+  referredBy Referral? @relation("ReferredBy")
   judgeScores JudgeScore[]
   needs RegistrationNeeds[]
   lostFound LostFoundItem[]
@@ -1262,4 +1264,19 @@ model EquipmentBooking {
 
   @@unique([eventId, equipmentId])
   @@index([equipmentId, status])
+}
+
+// A student who joined through another student's invite link. status JOINED, then REWARDED once the friend attends an event.
+model Referral {
+  id         Int       @id @default(autoincrement())
+  referrerId Int
+  referredId Int       @unique
+  status     String    @default("JOINED")
+  createdAt  DateTime  @default(now())
+  rewardedAt DateTime?
+
+  referrer User @relation("ReferralsMade", fields: [referrerId], references: [id], onDelete: Cascade)
+  referred User @relation("ReferredBy", fields: [referredId], references: [id], onDelete: Cascade)
+
+  @@index([referrerId, status])
 }

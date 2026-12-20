@@ -617,6 +617,10 @@ Students add their weekly classes once under **My Timetable** (day, time, class 
 
 The admin lists what the campus owns under **Equipment** (projectors, mics, chairs...) with how many exist. An organiser opens **Equipment** on their event, sees how many of each item are free for the event's own time slot, and requests some. The admin approves or declines (with an optional note) from one list. Approving is refused if it would give overlapping events more than the campus owns, so double booking can not happen. Both sides are notified; organisers can withdraw a request or give approved items back, and a declined request can be asked for again. Cancelled events do not hold items. Tables `Equipment` and `EquipmentBooking` (migration 20261228000000). Endpoints under `/api/equipment`.
 
+## Referral program
+
+Every student has a personal invite link (`/r/<code>`, shown under **Invite Friends** with copy and WhatsApp buttons). The code is signed with the server secret, so nothing is stored for it and it can not be guessed. A friend who signs up through the link is linked to the inviter the first time they open their dashboard (within 14 days of signing up, once, never to themselves). When the friend is marked present at their first event, a background job (every 30 minutes, also in the cron endpoint) rewards both: 20 bonus points to the inviter and 10 to the friend, with a notification each. Referral bonus points are shown on the Invite Friends page and are kept separate from the event points on the main leaderboard, so existing scoring is unchanged. There is a **Top referrers** list. Table `Referral` (migration 20261229000000). Endpoints under `/api/referrals`.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

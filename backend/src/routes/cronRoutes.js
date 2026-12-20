@@ -9,6 +9,7 @@ const { refundCancelledEvents } = require('../utils/cancelledEventRefunds');
 const { deliverDueCapsules } = require('../utils/capsuleJob');
 const { watchSchedules } = require('../utils/scheduleWatch');
 const { sendSavedAlerts } = require('../utils/savedAlerts');
+const { rewardReferrals } = require('../utils/referralJob');
 const { sendRatePrompts } = require('../utils/ratePrompts');
 const { expireClaims } = require('../utils/waitlistClaims');
 
@@ -36,6 +37,7 @@ router.post('/reminders', async (req, res) => {
     await sendSavedAlerts();
     await sendRatePrompts();
     await expireClaims();
+    await rewardReferrals();
     res.json({ ok: true });
   } catch (e) {
     console.error('[cron] reminders failed:', e.message);

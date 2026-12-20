@@ -13,6 +13,7 @@ const { startScheduleWatch } = require('./utils/scheduleWatch');
 const { startSavedAlertJob } = require('./utils/savedAlerts');
 const { startRatePromptJob } = require('./utils/ratePrompts');
 const { startClaimJob } = require('./utils/waitlistClaims');
+const { startReferralJob } = require('./utils/referralJob');
 const coOrganizers = require('./utils/coOrganizers');
 const { ensureDemoAccounts } = require('./utils/demo');
 
@@ -42,6 +43,7 @@ const server = app.listen(PORT, () => {
   startSavedAlertJob();
   startRatePromptJob();
   startClaimJob();
+  startReferralJob();
   coOrganizers.startRefresh(prisma);
 });
 
