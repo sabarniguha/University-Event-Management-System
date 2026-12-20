@@ -18,6 +18,7 @@ import JudgingResults from '../../components/events/JudgingResults.jsx';
 import NeedsForm from '../../components/events/NeedsForm.jsx';
 import MaterialsBox from '../../components/events/MaterialsBox.jsx';
 import LostFoundBox from '../../components/events/LostFoundBox.jsx';
+import ClassClashWarning from '../../components/events/ClassClashWarning.jsx';
 import ScheduleChangeNotice from '../../components/events/ScheduleChangeNotice.jsx';
 import EventRecap from '../../components/events/EventRecap.jsx';
 import SaveEventButton from '../../components/events/SaveEventButton.jsx';
@@ -332,6 +333,7 @@ export default function EventDetail() {
           {published && <EventUpdatesTimeline eventId={event.id} />}
 
           {published && user && <ScheduleChangeNotice eventId={event.id} onChanged={reload} />}
+          {published && user?.role === 'STUDENT' && <ClassClashWarning eventId={event.id} />}
           {published && <EventChecklist eventId={event.id} />}
 
           {published && <EventFriends eventId={event.id} />}
