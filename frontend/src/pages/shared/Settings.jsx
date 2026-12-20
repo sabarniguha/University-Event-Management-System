@@ -86,7 +86,7 @@ export default function Settings() {
         <TextReminderCard />
         <DigestCard />
         <PrivacyCard />
-        {user?.role === 'ADMIN' && <TwoFactorCard />}
+        {(user?.role === 'ADMIN' || user?.role === 'ORGANIZER') && <TwoFactorCard />}
 
         <form onSubmit={changePassword} className="card space-y-4 lg:col-span-2 lg:max-w-xl">
           <h2 className="font-semibold text-slate-900">Change password</h2>
