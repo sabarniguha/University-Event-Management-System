@@ -246,6 +246,7 @@ model Event {
   judging EventJudging?
   needsConfig EventNeedsConfig?
   materials EventMaterial[]
+  equipmentBookings EquipmentBooking[]
   lostFound LostFoundItem[]
   needs RegistrationNeeds[]
   capsules EventCapsule[]
@@ -1228,4 +1229,37 @@ model ClassSlot {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+}
+
+// Something the campus owns that events can borrow (projector, mic, chairs...). total is how many exist.
+model Equipment {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  total       Int      @default(1)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  bookings EquipmentBooking[]
+}
+
+// An event's request for some of it, for the event's own time slot. status: PENDING, APPROVED, DECLINED, CANCELLED.
+model EquipmentBooking {
+  id            Int       @id @default(autoincrement())
+  eventId       Int
+  equipmentId   Int
+  qty           Int       @default(1)
+  status        String    @default("PENDING")
+  requestedById Int?
+  note          String?
+  adminNote     String?
+  decidedById   Int?
+  createdAt     DateTime  @default(now())
+  decidedAt     DateTime?
+
+  event     Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, equipmentId])
+  @@index([equipmentId, status])
 }

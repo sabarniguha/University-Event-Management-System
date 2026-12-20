@@ -1,6 +1,6 @@
 import {
   Award, BarChart3, TrendingUp, Bell, CalendarDays, CheckCircle2, ClipboardList, History, LayoutDashboard,
-  Megaphone, PlusCircle, QrCode, ScanLine, ScrollText, Search, Settings, ShieldCheck, Star, Tag, Ticket, Trophy, User, UserCheck, UserCog, Users, Wallet, FileText, Lightbulb, Target, Gift, Bookmark, ShieldAlert, Undo2, Sparkles, Hourglass, Gavel, CalendarClock } from 'lucide-react';
+  Megaphone, PlusCircle, QrCode, ScanLine, ScrollText, Search, Settings, ShieldCheck, Star, Tag, Ticket, Trophy, User, UserCheck, UserCog, Users, Wallet, FileText, Lightbulb, Target, Gift, Bookmark, ShieldAlert, Undo2, Sparkles, Hourglass, Gavel, CalendarClock, Package } from 'lucide-react';
 
 // One list per role. Every entry points at a real page (see App.jsx).
 export const NAV = {
@@ -76,6 +76,7 @@ export const NAV = {
     { to: '/admin/calendar', label: 'Campus Calendar', icon: CalendarDays },
     { to: '/admin/best-time', label: 'Best Time to Host', icon: Lightbulb },
     { to: '/admin/ideas', label: 'Event Ideas', icon: Sparkles },
+    { to: '/admin/equipment', label: 'Equipment', icon: Package },
     { to: '/admin/capsule-test', label: 'Capsule Test', icon: Hourglass },
     { to: '/admin/background-checks', label: 'Background Checks', icon: Hourglass },
     { to: '/admin/prizes', label: 'Prize Winners', icon: Gift },

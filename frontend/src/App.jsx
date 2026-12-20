@@ -65,6 +65,8 @@ const JudgeSheet = page(() => import('./pages/shared/JudgeSheet.jsx'));
 const EventJudging = page(() => import('./pages/organizer/EventJudging.jsx'));
 const EventNeeds = page(() => import('./pages/organizer/EventNeeds.jsx'));
 const Timetable = page(() => import('./pages/student/Timetable.jsx'));
+const EventEquipment = page(() => import('./pages/organizer/EventEquipment.jsx'));
+const EquipmentAdmin = page(() => import('./pages/admin/EquipmentAdmin.jsx'));
 const RefundRequests = page(() => import('./pages/shared/RefundRequests.jsx'));
 const ReportIssue = page(() => import('./pages/shared/ReportIssue.jsx'));
 const IssueReports = page(() => import('./pages/admin/IssueReports.jsx'));
@@ -211,6 +213,7 @@ export default function App() {
               <Route path="/organizer/events/:id/co-organisers" element={<EventCoOrganizers />} />
               <Route path="/organizer/events/:id/judging" element={<EventJudging />} />
               <Route path="/organizer/events/:id/needs" element={<EventNeeds />} />
+              <Route path="/organizer/events/:id/equipment" element={<EventEquipment />} />
               <Route path="/organizer/events/:id/series" element={<EventSeries />} />
               <Route path="/organizer/events/:id/gallery" element={<EventGallery />} />
               <Route path="/organizer/certificates" element={<OrganizerCertificates />} />
@@ -224,6 +227,7 @@ export default function App() {
               <Route path="/organizer/refund-requests" element={<RefundRequests />} />
               <Route path="/admin/best-time" element={<BestTime />} />
               <Route path="/admin/ideas" element={<EventIdeas />} />
+              <Route path="/admin/equipment" element={<EquipmentAdmin />} />
               <Route path="/admin/capsule-test" element={<CapsuleTest />} />
               <Route path="/admin/background-checks" element={<BackgroundChecks />} />
               <Route path="/admin/prizes" element={<PrizeWinners />} />
