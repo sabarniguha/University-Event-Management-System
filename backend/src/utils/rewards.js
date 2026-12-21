@@ -12,7 +12,7 @@ const BADGES = [
 
 const empty = () => ({ attended: 0, categories: 0, feedback: 0, teams: 0 });
 
-const pointsOf = (s) => s.attended * POINTS.attended + s.feedback * POINTS.feedback + s.teams * POINTS.team;
+const pointsOf = (s) => s.attended * POINTS.attended + s.feedback * POINTS.feedback + s.teams * POINTS.team + (s.bonus || 0);
 const badgesOf = (s) => BADGES.map((b) => ({ key: b.key, name: b.name, description: b.description, earned: b.test(s) }));
 const levelOf = (points) => (points >= 150 ? 'Gold' : points >= 60 ? 'Silver' : points >= 10 ? 'Bronze' : 'Starter');
 
