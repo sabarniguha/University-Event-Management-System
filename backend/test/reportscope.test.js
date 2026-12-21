@@ -44,6 +44,7 @@ test('a student report is always about the signed-in student only', async () => 
   prisma.registration = { findMany: async ({ where }) => { seen.push(where); return []; }, count: async () => 0 };
   prisma.user.findUnique = async () => ({ name: 'S', email: 's@x.io', studentId: 'CS1', department: 'CSE', createdAt: new Date() });
   prisma.eventTeamMember = { groupBy: async () => [] };
+  prisma.referral = { groupBy: async () => [], findMany: async () => [] };
   prisma.feedback.groupBy = async () => [];
   prisma.$queryRaw = async () => [];
   const { studentReport } = require(R('controllers/reportController.js'));
