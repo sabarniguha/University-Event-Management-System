@@ -1,5 +1,6 @@
 const prisma = require('../utils/prismaClient');
 const asyncHandler = require('../utils/asyncHandler');
+const { BONUS } = require('../utils/referrals');
 const { POINTS, empty, pointsOf, badgesOf, levelOf, shortName } = require('../utils/rewards');
 
 // Counts for every student with any activity, from the database in three grouped queries.
@@ -12,15 +13,20 @@ async function tally(onlyUserId = null) {
         FROM "Attendance" a JOIN "Registration" r ON r.id = a."registrationId" JOIN "Event" e ON e.id = r."eventId"
         WHERE a.status = 'PRESENT' GROUP BY r."userId"`;
   const where = onlyUserId ? { userId: onlyUserId } : {};
-  const [feedback, teams] = await Promise.all([
+  const [feedback, teams, madeRef, gotRef] = await Promise.all([
     prisma.feedback.groupBy({ by: ['userId'], where, _count: { _all: true } }),
     prisma.eventTeamMember.groupBy({ by: ['userId'], where, _count: { _all: true } }),
+    // Referral bonus (see utils/referrals.js): rewarded invites count for the inviter and the friend.
+    prisma.referral.groupBy({ by: ['referrerId'], where: { status: 'REWARDED', ...(onlyUserId ? { referrerId: onlyUserId } : {}) }, _count: { _all: true } }),
+    prisma.referral.findMany({ where: { status: 'REWARDED', ...(onlyUserId ? { referredId: onlyUserId } : {}) }, select: { referredId: true } }),
   ]);
   const stats = new Map();
   const get = (id) => { if (!stats.has(id)) stats.set(id, empty()); return stats.get(id); };
   attended.forEach((r) => { const s = get(r.userId); s.attended = r.n; s.categories = r.cats; });
   feedback.forEach((r) => { get(r.userId).feedback = r._count._all; });
   teams.forEach((r) => { get(r.userId).teams = r._count._all; });
+  madeRef.forEach((r) => { const s = get(r.referrerId); s.bonus = (s.bonus || 0) + r._count._all * BONUS.referrer; });
+  gotRef.forEach((r) => { const s = get(r.referredId); s.bonus = (s.bonus || 0) + BONUS.friend; });
   return stats;
 }
 

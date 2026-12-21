@@ -625,6 +625,10 @@ Every student has a personal invite link (`/r/<code>`, shown under **Invite Frie
 
 Two-factor sign-in (authenticator app plus backup codes) was admin-only. Organisers can now turn it on too from Settings. Admins can reset a locked-out organiser from User management.
 
+## Referral points in the main leaderboard
+
+Rewarded referral bonuses (20 for the inviter, 10 for the friend) now count toward a student's total points, level and leaderboard rank, as well as the Referrals page.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
