@@ -645,6 +645,10 @@ Students with a seat see a "Break the ice" card on the event page: three convers
 
 Students make a group (up to 8 people), share a 6-character code, and the page lists upcoming events that clash with nobody's classes. Only class times are compared; friends never see each other's class names (`/api/time-groups`). New tables `TimeGroup` and `TimeGroupMember` (migration 20261231000000).
 
+## Green events
+
+Organisers tick the sustainable habits they followed and log waste, recycling, food given away and reusable cups (**Green log** on the registrations page). Each event gets a 0-100 score (habits up to 60, recycling share up to 40), shown on its page, plus a **Green Campus** page with totals and the greenest events (`/api/green`). Paper saved is an estimate of 2 sheets per ticket. New table `EventGreen` (migration 20270101000000).
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

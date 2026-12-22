@@ -51,6 +51,7 @@ function EventRegistrations({ id }) {
           <Link to={`/organizer/events/${id}/judging`} className="btn-outline">Judging</Link>
           <Link to={`/organizer/events/${id}/needs`} className="btn-outline">Catering</Link>
           <Link to={`/organizer/events/${id}/equipment`} className="btn-outline">Equipment</Link>
+          <Link to={`/organizer/events/${id}/green`} className="btn-outline">Green log</Link>
           <Link to={`/organizer/events/${id}/series`} className="btn-outline">Repeat</Link>
           <Link to={`/organizer/reports/event/${id}`} className="btn-outline">Report</Link>
           <Link to={`/organizer/events/${id}/attendance`} className="btn-primary">Attendance and check-in</Link>
