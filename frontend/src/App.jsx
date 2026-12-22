@@ -67,6 +67,7 @@ const EventNeeds = page(() => import('./pages/organizer/EventNeeds.jsx'));
 const Timetable = page(() => import('./pages/student/Timetable.jsx'));
 const EventEquipment = page(() => import('./pages/organizer/EventEquipment.jsx'));
 const EquipmentAdmin = page(() => import('./pages/admin/EquipmentAdmin.jsx'));
+const TimeGroups = page(() => import('./pages/student/TimeGroups.jsx'));
 const Kudos = page(() => import('./pages/student/Kudos.jsx'));
 const Referrals = page(() => import('./pages/student/Referrals.jsx'));
 const ReferralLanding = page(() => import('./pages/public/ReferralLanding.jsx'));
@@ -187,6 +188,7 @@ export default function App() {
               <Route path="/student/timetable" element={<Timetable />} />
               <Route path="/student/referrals" element={<Referrals />} />
               <Route path="/student/kudos" element={<Kudos />} />
+              <Route path="/student/free-time" element={<TimeGroups />} />
               <Route path="/student/capsules" element={<TimeCapsules />} />
               <Route path="/student/volunteer/certificate" element={<VolunteerCertificate />} />
               <Route path="/student/certificates/:certificateId" element={<CertificateView />} />

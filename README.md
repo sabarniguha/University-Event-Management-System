@@ -641,6 +641,10 @@ Students who were checked in at an event can send a short thank-you (up to 140 c
 
 Students with a seat see a "Break the ice" card on the event page: three conversation starters and a six-item "find someone who" card, tailored to the event topic and different for each student. Worked out on the fly, nothing stored; ticks stay on the student's own device (`/api/icebreakers`).
 
+## Friends' free time
+
+Students make a group (up to 8 people), share a 6-character code, and the page lists upcoming events that clash with nobody's classes. Only class times are compared; friends never see each other's class names (`/api/time-groups`). New tables `TimeGroup` and `TimeGroupMember` (migration 20261231000000).
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
