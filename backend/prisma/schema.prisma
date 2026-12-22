@@ -149,6 +149,8 @@ model User {
   classSlots ClassSlot[]
   referralsMade Referral[] @relation("ReferralsMade")
   referredBy Referral? @relation("ReferredBy")
+  kudosGiven Kudos[] @relation("KudosGiven")
+  kudosGot Kudos[] @relation("KudosGot")
   judgeScores JudgeScore[]
   needs RegistrationNeeds[]
   lostFound LostFoundItem[]
@@ -249,6 +251,7 @@ model Event {
   needsConfig EventNeedsConfig?
   materials EventMaterial[]
   equipmentBookings EquipmentBooking[]
+  kudos Kudos[]
   lostFound LostFoundItem[]
   needs RegistrationNeeds[]
   capsules EventCapsule[]
@@ -1279,4 +1282,21 @@ model Referral {
   referred User @relation("ReferredBy", fields: [referredId], references: [id], onDelete: Cascade)
 
   @@index([referrerId, status])
+}
+
+// A short thank-you between two people at an event.
+model Kudos {
+  id        Int      @id @default(autoincrement())
+  eventId   Int
+  fromId    Int
+  toId      Int
+  message   String
+  createdAt DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  from  User  @relation("KudosGiven", fields: [fromId], references: [id], onDelete: Cascade)
+  to    User  @relation("KudosGot", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, fromId, toId])
+  @@index([toId, createdAt])
 }

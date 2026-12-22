@@ -633,6 +633,10 @@ Rewarded referral bonuses (20 for the inviter, 10 for the friend) now count towa
 
 On the Timetable page, students see upcoming events (next 30 days) that do not clash with any of their classes (`GET /api/timetable/fits`). No schema change.
 
+## Kudos
+
+Students who were checked in at an event can send a short thank-you (up to 140 characters, 5 per event) to the organiser or another attendee once the event has started. The receiver gets a notification and sees all thank-yous on **My Kudos** (`/api/kudos`). New table `Kudos` (migration 20261230000000).
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
