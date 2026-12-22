@@ -629,6 +629,10 @@ Two-factor sign-in (authenticator app plus backup codes) was admin-only. Organis
 
 Rewarded referral bonuses (20 for the inviter, 10 for the friend) now count toward a student's total points, level and leaderboard rank, as well as the Referrals page.
 
+## Events that fit your free time
+
+On the Timetable page, students see upcoming events (next 30 days) that do not clash with any of their classes (`GET /api/timetable/fits`). No schema change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

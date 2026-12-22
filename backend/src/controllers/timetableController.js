@@ -41,4 +41,23 @@ const clash = asyncHandler(async (req, res) => {
   res.json({ hasTimetable: slots.length > 0, clashes: slots.length ? T.clashes(slots, event.startsAt, event.endsAt) : [] });
 });
 
-module.exports = { list, add, remove, clash };
+// GET /api/timetable/fits -> upcoming events (next 30 days) that do not clash with any of my classes
+const fits = asyncHandler(async (req, res) => {
+  const slots = await prisma.classSlot.findMany({ where: { userId: req.user.id }, take: MAX_SLOTS });
+  if (slots.length === 0) return res.json({ hasTimetable: false, events: [], skipped: 0 });
+  const now = new Date();
+  const mine = await prisma.registration.findMany({ where: { userId: req.user.id, status: { notIn: ['CANCELLED', 'REJECTED'] } }, select: { eventId: true } });
+  const candidates = await prisma.event.findMany({
+    where: {
+      status: 'PUBLISHED', endsAt: { gt: now }, startsAt: { lt: new Date(now.getTime() + 30 * 24 * 3600 * 1000) },
+      id: { notIn: mine.map((r) => r.eventId) },
+      OR: [{ registrationDeadline: null }, { registrationDeadline: { gt: now } }],
+    },
+    orderBy: { startsAt: 'asc' }, take: 100,
+    select: { id: true, title: true, venue: true, startsAt: true, endsAt: true, category: true, mode: true },
+  });
+  const free = candidates.filter((e) => T.clashes(slots, e.startsAt, e.endsAt).length === 0);
+  res.json({ hasTimetable: true, events: free.slice(0, 12), skipped: candidates.length - free.length });
+});
+
+module.exports = { list, add, remove, clash, fits };
