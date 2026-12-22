@@ -60,6 +60,8 @@ const BackgroundChecks = page(() => import('./pages/admin/BackgroundChecks.jsx')
 const CapsuleTest = page(() => import('./pages/admin/CapsuleTest.jsx'));
 const TimeCapsules = page(() => import('./pages/student/TimeCapsules.jsx'));
 const EventIdeas = page(() => import('./pages/shared/EventIdeas.jsx'));
+const GreenCampus = page(() => import('./pages/shared/GreenCampus.jsx'));
+const EventGreen = page(() => import('./pages/organizer/EventGreen.jsx'));
 const JudgingHome = page(() => import('./pages/shared/JudgingHome.jsx'));
 const JudgeSheet = page(() => import('./pages/shared/JudgeSheet.jsx'));
 const EventJudging = page(() => import('./pages/organizer/EventJudging.jsx'));
@@ -162,6 +164,7 @@ export default function App() {
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/staff" element={<StaffDuty />} />
             <Route path="/judging" element={<JudgingHome />} />
+            <Route path="/green" element={<GreenCampus />} />
             <Route path="/judging/:id" element={<JudgeSheet />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
@@ -220,6 +223,7 @@ export default function App() {
               <Route path="/organizer/events/:id/budget" element={<EventBudget />} />
               <Route path="/organizer/events/:id/co-organisers" element={<EventCoOrganizers />} />
               <Route path="/organizer/events/:id/judging" element={<EventJudging />} />
+              <Route path="/organizer/events/:id/green" element={<EventGreen />} />
               <Route path="/organizer/events/:id/needs" element={<EventNeeds />} />
               <Route path="/organizer/events/:id/equipment" element={<EventEquipment />} />
               <Route path="/organizer/events/:id/series" element={<EventSeries />} />

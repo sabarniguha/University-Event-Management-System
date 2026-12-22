@@ -253,6 +253,7 @@ model Event {
   needsConfig EventNeedsConfig?
   materials EventMaterial[]
   equipmentBookings EquipmentBooking[]
+  green EventGreen?
   kudos Kudos[]
   lostFound LostFoundItem[]
   needs RegistrationNeeds[]
@@ -1326,4 +1327,18 @@ model TimeGroupMember {
 
   @@unique([groupId, userId])
   @@index([userId])
+}
+
+// What an organiser did to keep an event green, and the numbers they logged.
+model EventGreen {
+  id            Int      @id @default(autoincrement())
+  eventId       Int      @unique
+  wasteKg       Float    @default(0)
+  recycledKg    Float    @default(0)
+  foodDonatedKg Float    @default(0)
+  reusableCups  Int      @default(0)
+  practices     Json     @default("[]")
+  updatedAt     DateTime @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 }
