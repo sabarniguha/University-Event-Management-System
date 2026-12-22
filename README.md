@@ -649,6 +649,10 @@ Students make a group (up to 8 people), share a 6-character code, and the page l
 
 Organisers tick the sustainable habits they followed and log waste, recycling, food given away and reusable cups (**Green log** on the registrations page). Each event gets a 0-100 score (habits up to 60, recycling share up to 40), shown on its page, plus a **Green Campus** page with totals and the greenest events (`/api/green`). Paper saved is an estimate of 2 sheets per ticket. New table `EventGreen` (migration 20270101000000).
 
+## Mentors
+
+Seniors, organisers and alumni can offer short chats (headline, up to 6 topics, short bio). Students browse by topic and ask with a short message (up to 5 open requests). The mentor accepts or declines; contact details are shared only after an accept (`/api/mentors`). New tables `MentorProfile` and `MentorRequest` (migration 20270102000000).
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

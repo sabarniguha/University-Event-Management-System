@@ -60,6 +60,7 @@ const BackgroundChecks = page(() => import('./pages/admin/BackgroundChecks.jsx')
 const CapsuleTest = page(() => import('./pages/admin/CapsuleTest.jsx'));
 const TimeCapsules = page(() => import('./pages/student/TimeCapsules.jsx'));
 const EventIdeas = page(() => import('./pages/shared/EventIdeas.jsx'));
+const Mentors = page(() => import('./pages/shared/Mentors.jsx'));
 const GreenCampus = page(() => import('./pages/shared/GreenCampus.jsx'));
 const EventGreen = page(() => import('./pages/organizer/EventGreen.jsx'));
 const JudgingHome = page(() => import('./pages/shared/JudgingHome.jsx'));
@@ -165,6 +166,7 @@ export default function App() {
             <Route path="/staff" element={<StaffDuty />} />
             <Route path="/judging" element={<JudgingHome />} />
             <Route path="/green" element={<GreenCampus />} />
+            <Route path="/mentors" element={<Mentors />} />
             <Route path="/judging/:id" element={<JudgeSheet />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
