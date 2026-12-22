@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Trash2 } from 'lucide-react';
 import api from '../../services/api.js';
 import useFetch from '../../hooks/useFetch.js';
@@ -10,6 +11,26 @@ import { errMsg } from '../../utils/format.js';
 const DAYS = [[1, 'Monday'], [2, 'Tuesday'], [3, 'Wednesday'], [4, 'Thursday'], [5, 'Friday'], [6, 'Saturday'], [7, 'Sunday']];
 
 // A student's weekly classes. Event pages use it to warn when an event clashes with a class.
+function FreeTimeEvents() {
+  const { data } = useFetch('/timetable/fits');
+  if (!data?.hasTimetable) return null;
+  const fmt = (d) => new Date(d).toLocaleString([], { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  return (
+    <section className="card space-y-2">
+      <h2 className="text-sm font-semibold text-slate-900">Events that fit your free time</h2>
+      <p className="text-xs text-slate-500">Upcoming events in the next 30 days that do not clash with any class{data.skipped ? ` (${data.skipped} hidden because they clash)` : ''}.</p>
+      {data.events.length === 0 && <p className="text-sm text-slate-500">Nothing open right now that avoids your classes.</p>}
+      <ul className="divide-y divide-slate-100 text-sm">
+        {data.events.map((e) => (
+          <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-1.5">
+            <span><Link className="font-medium text-brand-700 hover:underline" to={`/events/${e.id}`}>{e.title}</Link> <span className="text-slate-500">{fmt(e.startsAt)} · {e.venue}</span></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function Timetable() {
   const toast = useToast();
   const { data, loading, error, reload } = useFetch('/timetable');
@@ -54,6 +75,7 @@ export default function Timetable() {
           );
         })}
       </div>
+      <FreeTimeEvents />
     </DashboardShell>
   );
 }
