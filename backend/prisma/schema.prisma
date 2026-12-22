@@ -152,6 +152,9 @@ model User {
   kudosGiven Kudos[] @relation("KudosGiven")
   kudosGot Kudos[] @relation("KudosGot")
   timeGroupsOwned TimeGroup[]
+  mentorProfile MentorProfile?
+  mentorRequestsGot MentorRequest[] @relation("MentorRequestsGot")
+  mentorRequestsMade MentorRequest[] @relation("MentorRequestsMade")
   timeGroupMemberships TimeGroupMember[]
   judgeScores JudgeScore[]
   needs RegistrationNeeds[]
@@ -1341,4 +1344,33 @@ model EventGreen {
   updatedAt     DateTime @default(now())
 
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+// A senior student or alumnus offering short chats to students.
+model MentorProfile {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique
+  headline  String
+  topics    Json     @default("[]")
+  bio       String   @default("")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model MentorRequest {
+  id          Int       @id @default(autoincrement())
+  mentorId    Int
+  studentId   Int
+  message     String
+  status      String    @default("PENDING")
+  createdAt   DateTime  @default(now())
+  respondedAt DateTime?
+
+  mentor  User @relation("MentorRequestsGot", fields: [mentorId], references: [id], onDelete: Cascade)
+  student User @relation("MentorRequestsMade", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([mentorId, studentId])
+  @@index([studentId, status])
 }
