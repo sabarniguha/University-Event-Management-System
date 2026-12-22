@@ -637,6 +637,10 @@ On the Timetable page, students see upcoming events (next 30 days) that do not c
 
 Students who were checked in at an event can send a short thank-you (up to 140 characters, 5 per event) to the organiser or another attendee once the event has started. The receiver gets a notification and sees all thank-yous on **My Kudos** (`/api/kudos`). New table `Kudos` (migration 20261230000000).
 
+## Icebreakers
+
+Students with a seat see a "Break the ice" card on the event page: three conversation starters and a six-item "find someone who" card, tailored to the event topic and different for each student. Worked out on the fly, nothing stored; ticks stay on the student's own device (`/api/icebreakers`).
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

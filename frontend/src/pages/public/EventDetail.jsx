@@ -17,6 +17,7 @@ import AttendanceBuddy from '../../components/events/AttendanceBuddy.jsx';
 import JudgingResults from '../../components/events/JudgingResults.jsx';
 import NeedsForm from '../../components/events/NeedsForm.jsx';
 import MaterialsBox from '../../components/events/MaterialsBox.jsx';
+import IcebreakerCard from '../../components/events/IcebreakerCard.jsx';
 import KudosBox from '../../components/events/KudosBox.jsx';
 import LostFoundBox from '../../components/events/LostFoundBox.jsx';
 import ClassClashWarning from '../../components/events/ClassClashWarning.jsx';
@@ -348,6 +349,7 @@ export default function EventDetail() {
           {published && user && <MaterialsBox eventId={event.id} />}
           {published && user && <LostFoundBox eventId={event.id} />}
           {published && user?.role === 'STUDENT' && <KudosBox eventId={event.id} />}
+          {published && user?.role === 'STUDENT' && <IcebreakerCard eventId={event.id} />}
 
           {published && <EventLuckyDraw eventId={event.id} />}
 
