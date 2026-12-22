@@ -151,6 +151,8 @@ model User {
   referredBy Referral? @relation("ReferredBy")
   kudosGiven Kudos[] @relation("KudosGiven")
   kudosGot Kudos[] @relation("KudosGot")
+  timeGroupsOwned TimeGroup[]
+  timeGroupMemberships TimeGroupMember[]
   judgeScores JudgeScore[]
   needs RegistrationNeeds[]
   lostFound LostFoundItem[]
@@ -1299,4 +1301,29 @@ model Kudos {
 
   @@unique([eventId, fromId, toId])
   @@index([toId, createdAt])
+}
+
+// Friends who share their class timetable (busy times only) to find events that suit everyone.
+model TimeGroup {
+  id        Int      @id @default(autoincrement())
+  code      String   @unique
+  name      String
+  ownerId   Int
+  createdAt DateTime @default(now())
+
+  owner   User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  members TimeGroupMember[]
+}
+
+model TimeGroupMember {
+  id       Int      @id @default(autoincrement())
+  groupId  Int
+  userId   Int
+  joinedAt DateTime @default(now())
+
+  group TimeGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+  @@index([userId])
 }

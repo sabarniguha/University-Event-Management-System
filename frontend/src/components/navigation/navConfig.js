@@ -25,6 +25,7 @@ export const NAV = {
     { to: '/student/timetable', label: 'My Timetable', icon: CalendarClock },
     { to: '/student/referrals', label: 'Invite Friends', icon: UserPlus },
     { to: '/student/kudos', label: 'My Kudos', icon: Heart },
+    { to: '/student/free-time', label: "Friends' Free Time", icon: Users },
     { to: '/student/quests', label: 'Weekly Quests', icon: Target },
     { to: '/student/reports', label: 'My Report (PDF)', icon: FileText },
     { to: '/student/transcript', label: 'Activity Transcript', icon: FileText },
