@@ -653,6 +653,10 @@ Organisers tick the sustainable habits they followed and log waste, recycling, f
 
 Seniors, organisers and alumni can offer short chats (headline, up to 6 topics, short bio). Students browse by topic and ask with a short message (up to 5 open requests). The mentor accepts or declines; contact details are shared only after an accept (`/api/mentors`). New tables `MentorProfile` and `MentorRequest` (migration 20270102000000).
 
+## My Journal
+
+Once an event they joined has started, students can keep a private note (up to 1500 characters) on its page. All notes are collected on **My Journal** (`/api/journal`). Notes are never shown to organisers or other students. New table `EventNote` (migration 20270103000000).
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
