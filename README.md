@@ -657,6 +657,10 @@ Seniors, organisers and alumni can offer short chats (headline, up to 6 topics, 
 
 Once an event they joined has started, students can keep a private note (up to 1500 characters) on its page. All notes are collected on **My Journal** (`/api/journal`). Notes are never shown to organisers or other students. New table `EventNote` (migration 20270103000000).
 
+## Quiet hours
+
+In Settings anyone can set a window (for example 23:00 to 07:00, campus time, may cross midnight) in which phone and browser pop-ups are held back. The in-app notification is still saved. Stored in `notificationPrefs` (`quietFrom`, `quietTo`), so no schema change.
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.

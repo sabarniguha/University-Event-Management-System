@@ -9,6 +9,7 @@ import PrivacyCard from '../../components/layout/PrivacyCard.jsx';
 import PushCard from '../../components/layout/PushCard.jsx';
 import TextReminderCard from '../../components/layout/TextReminderCard.jsx';
 import DigestCard from '../../components/layout/DigestCard.jsx';
+import QuietHoursCard from '../../components/layout/QuietHoursCard.jsx';
 import InstallButton from '../../components/layout/InstallButton.jsx';
 import DashboardShell from '../../components/DashboardShell.jsx';
 import PasswordInput from '../../components/forms/PasswordInput.jsx';
@@ -85,6 +86,7 @@ export default function Settings() {
         <PushCard />
         <TextReminderCard />
         <DigestCard />
+        <QuietHoursCard />
         <PrivacyCard />
         {(user?.role === 'ADMIN' || user?.role === 'ORGANIZER') && <TwoFactorCard />}
 

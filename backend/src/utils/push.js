@@ -1,4 +1,5 @@
 const prisma = require('./prismaClient');
+const { inQuietHours } = require('./quietHours');
 
 // Browser push is optional: it switches on when both VAPID keys are set. Generate them once with `npm run push:keys`.
 const enabled = () => Boolean(process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY);
@@ -28,7 +29,12 @@ async function pushToUsers(userIds, { title, message, link }) {
     if (ids.length === 0) return;
     const wp = webpush();
     if (!wp) return;
-    const subs = await prisma.pushSubscription.findMany({ where: { userId: { in: ids } }, take: 20000 });
+    let subs = await prisma.pushSubscription.findMany({ where: { userId: { in: ids } }, take: 20000 });
+    if (subs.length === 0) return;
+    // People's quiet hours: the in-app notification is still saved, only the phone buzz is skipped.
+    const prefs = await prisma.user.findMany({ where: { id: { in: [...new Set(subs.map((s) => s.userId))] } }, select: { id: true, notificationPrefs: true } });
+    const quiet = new Set(prefs.filter((u) => inQuietHours(u.notificationPrefs)).map((u) => u.id));
+    subs = subs.filter((s) => !quiet.has(s.userId));
     if (subs.length === 0) return;
     const payload = JSON.stringify({ title: trim(title, 80), body: trim(message, 160), url: link && String(link).startsWith('/') ? link : '/notifications' });
     await Promise.all(subs.map(async (s) => {

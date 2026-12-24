@@ -12,7 +12,7 @@ Module._resolveFilename = function (req, ...rest) { return req === 'web-push' ? 
 require.cache['web-push-fake'] = { id: 'web-push-fake', filename: 'web-push-fake', loaded: true, exports: {
   setVapidDetails() {}, sendNotification: async (sub, payload) => { if (failWith) throw failWith; sent.push({ sub, payload: JSON.parse(payload) }); },
 } };
-stub('utils/prismaClient.js', { pushSubscription: { findMany: async () => subs, deleteMany: async (a) => { removed.push(a.where); return {}; }, count: async () => 0, upsert: async () => ({}) } });
+stub('utils/prismaClient.js', { user: { findMany: async () => [] }, pushSubscription: { findMany: async () => subs, deleteMany: async (a) => { removed.push(a.where); return {}; }, count: async () => 0, upsert: async () => ({}) } });
 const push = require(R('utils/push.js'));
 
 test('does nothing unless both VAPID keys are set', async () => {
