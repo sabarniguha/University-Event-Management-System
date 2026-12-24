@@ -72,6 +72,8 @@ const profileSchema = z.object({
       sms: z.boolean().optional(),
       digest: z.boolean().optional(),
       whatsapp: z.boolean().optional(),
+      quietFrom: z.string().regex(/^\d{2}:\d{2}$/).nullable().optional(),
+      quietTo: z.string().regex(/^\d{2}:\d{2}$/).nullable().optional(),
     })
     .optional(),
 });
