@@ -153,6 +153,7 @@ model User {
   kudosGot Kudos[] @relation("KudosGot")
   timeGroupsOwned TimeGroup[]
   mentorProfile MentorProfile?
+  eventNotes EventNote[]
   mentorRequestsGot MentorRequest[] @relation("MentorRequestsGot")
   mentorRequestsMade MentorRequest[] @relation("MentorRequestsMade")
   timeGroupMemberships TimeGroupMember[]
@@ -257,6 +258,7 @@ model Event {
   materials EventMaterial[]
   equipmentBookings EquipmentBooking[]
   green EventGreen?
+  notes EventNote[]
   kudos Kudos[]
   lostFound LostFoundItem[]
   needs RegistrationNeeds[]
@@ -1373,4 +1375,18 @@ model MentorRequest {
 
   @@unique([mentorId, studentId])
   @@index([studentId, status])
+}
+
+// A student's private takeaway from an event.
+model EventNote {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  eventId   Int
+  text      String
+  updatedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
 }
