@@ -154,6 +154,7 @@ model User {
   timeGroupsOwned TimeGroup[]
   mentorProfile MentorProfile?
   eventNotes EventNote[]
+  guestPasses GuestPass[]
   mentorRequestsGot MentorRequest[] @relation("MentorRequestsGot")
   mentorRequestsMade MentorRequest[] @relation("MentorRequestsMade")
   timeGroupMemberships TimeGroupMember[]
@@ -259,6 +260,8 @@ model Event {
   equipmentBookings EquipmentBooking[]
   green EventGreen?
   notes EventNote[]
+  guestConfig EventGuestConfig?
+  guestPasses GuestPass[]
   kudos Kudos[]
   lostFound LostFoundItem[]
   needs RegistrationNeeds[]
@@ -1389,4 +1392,33 @@ model EventNote {
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@unique([userId, eventId])
+}
+
+// Whether an event lets registered students bring an outside guest.
+model EventGuestConfig {
+  id         Int     @id @default(autoincrement())
+  eventId    Int     @unique
+  enabled    Boolean @default(false)
+  perStudent Int     @default(1)
+  totalLimit Int?
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+model GuestPass {
+  id           Int       @id @default(autoincrement())
+  eventId      Int
+  hostId       Int
+  guestName    String
+  guestContact String?
+  code         String    @unique
+  status       String    @default("ISSUED")
+  checkedInAt  DateTime?
+  createdAt    DateTime  @default(now())
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  host  User  @relation(fields: [hostId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, status])
+  @@index([hostId])
 }

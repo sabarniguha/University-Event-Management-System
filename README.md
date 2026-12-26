@@ -661,6 +661,10 @@ Once an event they joined has started, students can keep a private note (up to 1
 
 In Settings anyone can set a window (for example 23:00 to 07:00, campus time, may cross midnight) in which phone and browser pop-ups are held back. The in-app notification is still saved. Stored in `notificationPrefs` (`quietFrom`, `quietTo`), so no schema change.
 
+## Guest passes
+
+Organisers can allow guests on an event (1 to 3 per student, optional total limit) from **Guest passes** on the registrations page. Students with a confirmed seat add a guest's name and get a pass with a QR code and code like `G-ABCD2345`; organisers check guests in at the door by code (`/api/guests`). Guests never use event seats and never appear in registrations, so existing capacity, payment and check-in rules are untouched. New tables `EventGuestConfig` and `GuestPass` (migration 20270104000000).
+
 ## Security and privacy
 
 - Public sign-up creates **students only**. Organiser access is requested and approved by an admin.
