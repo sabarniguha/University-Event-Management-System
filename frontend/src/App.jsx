@@ -62,6 +62,7 @@ const TimeCapsules = page(() => import('./pages/student/TimeCapsules.jsx'));
 const EventIdeas = page(() => import('./pages/shared/EventIdeas.jsx'));
 const Mentors = page(() => import('./pages/shared/Mentors.jsx'));
 const GreenCampus = page(() => import('./pages/shared/GreenCampus.jsx'));
+const EventGuests = page(() => import('./pages/organizer/EventGuests.jsx'));
 const EventGreen = page(() => import('./pages/organizer/EventGreen.jsx'));
 const JudgingHome = page(() => import('./pages/shared/JudgingHome.jsx'));
 const JudgeSheet = page(() => import('./pages/shared/JudgeSheet.jsx'));
@@ -228,6 +229,7 @@ export default function App() {
               <Route path="/organizer/events/:id/co-organisers" element={<EventCoOrganizers />} />
               <Route path="/organizer/events/:id/judging" element={<EventJudging />} />
               <Route path="/organizer/events/:id/green" element={<EventGreen />} />
+              <Route path="/organizer/events/:id/guests" element={<EventGuests />} />
               <Route path="/organizer/events/:id/needs" element={<EventNeeds />} />
               <Route path="/organizer/events/:id/equipment" element={<EventEquipment />} />
               <Route path="/organizer/events/:id/series" element={<EventSeries />} />

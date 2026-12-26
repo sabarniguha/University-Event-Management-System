@@ -17,6 +17,7 @@ import AttendanceBuddy from '../../components/events/AttendanceBuddy.jsx';
 import JudgingResults from '../../components/events/JudgingResults.jsx';
 import NeedsForm from '../../components/events/NeedsForm.jsx';
 import MaterialsBox from '../../components/events/MaterialsBox.jsx';
+import GuestPassBox from '../../components/events/GuestPassBox.jsx';
 import JournalBox from '../../components/events/JournalBox.jsx';
 import GreenBadge from '../../components/events/GreenBadge.jsx';
 import IcebreakerCard from '../../components/events/IcebreakerCard.jsx';
@@ -352,6 +353,7 @@ export default function EventDetail() {
           {published && <GreenBadge eventId={event.id} />}
           {published && user && <LostFoundBox eventId={event.id} />}
           {published && user?.role === 'STUDENT' && <KudosBox eventId={event.id} />}
+          {published && user?.role === 'STUDENT' && <GuestPassBox eventId={event.id} />}
           {published && user?.role === 'STUDENT' && <JournalBox eventId={event.id} />}
           {published && user?.role === 'STUDENT' && <IcebreakerCard eventId={event.id} />}
 
